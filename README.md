@@ -14,7 +14,7 @@ diagnostic and audit strata. The demo vintage here is **v9.1 (2026-09-17)**.
 
 | Path | What it is | Licence |
 |---|---|---|
-| `data/` | demo vintage: index values, frames, lineage, hash chain spine and attestation, uncertainty, fsQCA equifinality, BigQuery-ready exports | CC BY-NC 4.0 |
+| `data/` | demo vintage: index values, frames, lineage, hash chain spine and its chain summary, uncertainty, fsQCA equifinality, BigQuery-ready exports | CC BY-NC 4.0 |
 | `CODEBOOK.md`, `docs/`, `public/method.html`, `public/gaps.html` | axis definitions, dimensional mapping, fsQCA method, the published gap register | AGPL-3.0-or-later |
 | `scripts/verify_*.py`, `scripts/claim_gate.py`, `scripts/coupling.py`, `scripts/compute_fidelity.py`, `scripts/fsqca_*`, `scripts/run_fsqca.R`, `tests/` | verification and analysis scripts | AGPL-3.0-or-later |
 | `qesis_agents/`, `.claude/agents/`, `ops/AGENT_ACCEPTANCE_TESTS.md` | the six-agent registry (SCOUT, SENTINEL, ANALYST, ARCHITECT, HERALD, COUNSEL) with its gates and acceptance tests | AGPL-3.0-or-later |
@@ -30,7 +30,7 @@ list of files changed from their source are in [NOTICE](NOTICE). Full texts:
 Python 3.10 or later, standard library only:
 
 ```
-python3 scripts/verify_chain.py           # the attestation reproduces from the committed spine
+python3 scripts/verify_chain.py           # the chain summary reproduces from the committed spine
 python3 scripts/verify_index.py           # the index passes its publication gate
 python3 scripts/verify_vintage_pairing.py # the served vintage is recorded in the lineage
 python3 scripts/detect_fabrication.py     # no fabrication beyond the recorded baseline

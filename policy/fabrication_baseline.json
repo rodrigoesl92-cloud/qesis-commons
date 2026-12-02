@@ -1,0 +1,20 @@
+{
+  "note": "Accepted fabrication debt. Every entry is a known finding with a file and a reason. The gate fails on anything NOT in this list. Entries are removed as they are fixed and this file is expected to shrink; it is never appended to in order to silence a new finding.",
+  "generated_counts": {
+    "CRITICAL": 17,
+    "HIGH": 0,
+    "MEDIUM": 0
+  },
+  "accepted": [
+    "ASSERTED-LIVE-STATUS|data/qesis_v8.json|\"tier\": \"ACTIVE\",",
+    "MINTED-CREDENTIAL|scripts/append_chain_entry.py|ATTESTATION = ROOT / \"data\" / \"chain_attestation.json\"",
+    "MINTED-CREDENTIAL|scripts/append_chain_entry.py|ATTESTATION.write_text(json.dumps(att, indent=1) + \"\\n\", encoding=\"utf-8\")",
+    "MINTED-CREDENTIAL|scripts/append_chain_entry.py|att = json.loads(ATTESTATION.read_text(encoding=\"utf-8\"))",
+    "MINTED-CREDENTIAL|scripts/append_chain_entry.py|print(f\"\\nappended seq {entry['seq']}, attestation now {att['entries']} entries\")",
+    "MINTED-CREDENTIAL|scripts/verify_chain.py|Usage:  python scripts/verify_chain.py [--spine PATH] [--attestation PATH] [--quiet]",
+    "MINTED-CREDENTIAL|scripts/verify_chain.py|ap.add_argument(\"--attestation\", type=Path,",
+    "MINTED-CREDENTIAL|scripts/verify_chain.py|att = json.loads(args.attestation.read_text(encoding=\"utf-8\"))",
+    "MINTED-CREDENTIAL|scripts/verify_chain.py|failures.append(f\"C3 attestation {k}={att.get(k)!r} but the spine gives {v!r}\")",
+    "MINTED-CREDENTIAL|scripts/verify_chain.py|for p in (args.spine, args.attestation):"
+  ]
+}

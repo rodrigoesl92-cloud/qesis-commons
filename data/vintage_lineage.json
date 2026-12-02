@@ -1,0 +1,93 @@
+{
+ "register": "QESIS+ vintage lineage",
+ "authority": "G-01, ops/GOVERNANCE.md",
+ "note": "One row per vintage the public index has ever served. `vintage` is copied exactly as data/qesis_v8.json spells it. Mirrored into qesis-mcp as data/vintage_lineage.json so the public CI runner can check the pairing without reading a private repository.",
+ "commit_reference_rule": "Every commit hash here must be reachable from the default branch of the repository it names. Record the hash AFTER the merge, never the pre-merge branch hash. GitHub rewrites commit hashes on both squash and rebase merges, so a hash copied from a feature branch names a commit that ceases to exist the moment the pull request lands. This rule exists because that is exactly what happened on 2026-08-01: the v8.3 and v8.4 rows cited b318855, ed76c2f and 1e5918e, all four pull requests merged, and all three references became dangling. verify_vintage_pairing.py now resolves each hash with --resolve rather than only checking that the field is populated.",
+ "entries": [
+  {
+   "vintage": "v8.0 (2026-06)",
+   "qesis_mcp_commit": null,
+   "sovereign_infra_commit": null,
+   "single_repo_reason": "Predates both repositories. Retained as data/qesis_v8.0_superseded.json.",
+   "summary": "Frozen baseline. Served the spreadsheet column `QESIS Theory` as the composite; retired under D-101."
+  },
+  {
+   "vintage": "v8.2 (2026-07)",
+   "qesis_mcp_commit": "b224161",
+   "sovereign_infra_commit": null,
+   "single_repo_reason": "sovereign-infra carried no generated surface reading the index at that date, so there was nothing to pair.",
+   "summary": "Composite derived at build time rather than carried. BIG binds at aggregate level. ODI becomes the continuous Herfindahl measure (D-045)."
+  },
+  {
+   "vintage": "v8.3 (2026-07-31)",
+   "qesis_mcp_commit": "6088303",
+   "sovereign_infra_commit": "f679013",
+   "superseded_hashes": {
+    "sovereign_infra_commit": "1e5918e (pre-merge branch hash, rewritten by the 2026-08-01 rebase merge of sovereign-infra#7)"
+   },
+   "single_repo_reason": null,
+   "summary": "CRD renamed RGD and recomputed. FPE and ODI method blocks. CSovE gated as diagnostic. Effective weights by bootstrap."
+  },
+  {
+   "vintage": "v8.4 (2026-08-01)",
+   "qesis_mcp_commit": "5753e56",
+   "sovereign_infra_commit": "5d4363a",
+   "superseded_hashes": {
+    "qesis_mcp_commit": "b318855",
+    "sovereign_infra_commit": "ed76c2f",
+    "note": "pre-merge branch hashes, rewritten when qesis-mcp#8 and sovereign-infra#7 were rebase-merged on 2026-08-01"
+   },
+   "single_repo_reason": null,
+   "summary": "Provenance vintage. No axis value and no composite changes. Adds the verified chain attestation (C-01), separated BIG withholding causes (C-02), the citation concordance and the v6.6 errata D-101 to D-106 (C-04), and the dated semiconductor scope (C-05)."
+  },
+  {
+   "vintage": "v8.5 (2026-08-01)",
+   "qesis_mcp_commit": "df1472f",
+   "sovereign_infra_commit": "f67a824",
+   "single_repo_reason": null,
+   "summary": "fsQCA block replaced wholesale from the D-103 re-run. Conditions calibrated from the published axes, outcome derived from the composite; all five D-103 violations resolved. Solution consistency 0.9048, coverage 0.5807, n=32. The REE necessity claim of 0.916 is withdrawn on triviality grounds, not threshold failure: RoN 0.5766 primary and 0.195 under the sensitivity anchors, and REE tracks the negated outcome at least as closely as the outcome. The five v8.4 pathways are withdrawn rather than amended. No axis, composite, coverage, coupling, CSovE or withholding value changed."
+  },
+  {
+   "vintage": "v8.6 (2026-08-09)",
+   "qesis_mcp_commit": "9c76d0bf2c56b311096effd90209c2b4466809d6",
+   "sovereign_infra_commit": null,
+   "single_repo_reason": "Provenance relabel confined to qesis-mcp. No sovereign-infra generation step ran, so no commit there to pair. Chain seq 655 was appended to the exported spine here and awaits replay into the sovereign-infra log.",
+   "summary": "Provenance relabel of the SAU CSE component from EMODnet to the ITU Submarine Cable Map proxy under D-108. The EMODnet HA release 20230628 carries zero geometry attributable to SAU and EMODnet's remit is European seas, so the EMODnet label could not have produced 94.3. Key renamed to ITU_SCM_proxy and the composition rule restated. Verified across all 35 states: 0 axis or composite changes; fsQCA, coupling and withholding blocks byte-identical. SAU holds CSE 64.3 and composite 75.6. Artifact d78f39f7964eb6f49a7be97311b772ec552c46c0b6e29050eb9b0c52ff874325, bound at chain seq 655, entry_hash 3fd13431c16455ce."
+  },
+  {
+   "vintage": "v8.7 (2026-08-12)",
+   "qesis_mcp_commit": "ffac6a2c4c86df0274a8f2b1a895ca45d406f5d5",
+   "sovereign_infra_commit": null,
+   "single_repo_reason": "Concordance status correction confined to qesis-mcp. The declared mirror sovereign-infra/ops/CITATION_CONCORDANCE.md already carried the corrected status ('superseded, re-run 2026-08-01') and is unchanged by this release, so there is no paired generation step to record. The defect was the served payload drifting away from its own mirror, which is the finding CONC-1 records.",
+   "summary": "Citation concordance status correction under CONC-1. The D-103 rows and the D-103 erratum status are brought into line with fsqca.recalibration_required, which has read RESOLVED_DECLINED since 2026-08-01, and with the sovereign-infra mirror, which already read 'superseded, re-run 2026-08-01' and was therefore correct throughout. Adds citation_concordance.resolution_bindings and unbound_errata, the declarations that gates R1.22 and R1.23 read. No axis, composite, coverage, coupling, CSovE, fsQCA or withholding value changed. Artifact 6d790854010fab096e516116f9710c117ca06463a3af949231ce3c980e61b6f9."
+  },
+  {
+   "vintage": "v8.8 (2026-08-12)",
+   "qesis_mcp_commit": "e122c77dd669f57d3f12523bfd82a9d5d4822e47",
+   "sovereign_infra_commit": null,
+   "single_repo_reason": "Necessity rule and derived labels confined to qesis-mcp. No sovereign-infra generation step ran: the D-103 re-run output is unchanged and only the rule applied to it moved.",
+   "summary": "D-109 resolves CONC-2. One conjunctive necessity rule replaces the two contradictory rules v8.7 carried. Every verdict is now derived from the published measures by the declared thresholds rather than asserted beside them, and gates R1.24 and R1.25 recompute and refuse disagreement. No axis, composite, coverage, coupling, CSovE, withholding or fsQCA solution value changed: only necessity labels and the rule that produces them. Artifact 86a88d2f16c6fa607bbf3502efbbeb5bcf7f1632ed9ce691f270add59d946007."
+  },
+  {
+   "vintage": "v8.9 (2026-08-12)",
+   "qesis_mcp_commit": "a0f08a5c000e0a852550b2b4e5b7bdd37e93873d",
+   "sovereign_infra_commit": "09557dbbae47e7d916890d62b8d6f650ead46841",
+   "single_repo_reason": null,
+   "summary": "Successor annotation on the D-103 concordance rows, baseline statistics 0.9048 and 0.5807 retained unchanged as the historic record. Adds agent_reading_contract, which serves the theory-informed limitation, the trilemma demotion and the D-109 necessity rule as data with their statements rather than as prompt text, asserted by R1.26. Generator layer: necessity_gate now takes its thresholds as a parameter (L-085) and both solution-matrix printers refuse a missing key instead of rendering None (L-086). No axis, composite, coverage, coupling, CSovE or withholding value changed. Artifact f5c393b8e82bfdb9b4e982dd573fd0b64c0488481413ba99fec700f248625bdc."
+  },
+  {
+   "vintage": "v9.0 (2026-08-13)",
+   "qesis_mcp_commit": "865adcfdc8fa2053666374f9ded16981ec71d840",
+   "sovereign_infra_commit": "7a9da8c68a0b6cc361573c0c88625fc190f9080d",
+   "single_repo_reason": null,
+   "summary": "Provenance-complete vintage, cut by scripts/bump_vintage.py, which is the first generator the served index has had since v8.4. Metadata release: vintage, supersedes and change_log_vintages are the only keys that move, asserted by diffing every key before and after the write. No score, weight or axis value was recomputed, and this is checkable rather than asserted: the index was byte-identical to the v8.9 artifact f5c393b8e82bfdb9 immediately before the bump. Publishes work already recorded in the evidence plane and gated here: the SFC axis intake (scripts/scout_sfc_intake.py, data/axes/v9_sfc_scaffold.json) with the axis still WITHHELD at 0 of 35 and verify_axis_sfc.py enforcing that the declared status matches measured coverage; the EMODnet CSE evidence re-export against AUDIT-1; the chain spine re-export carrying the v9.0 binding; service identity declared once (data/domains.json, scripts/verify_domains.py); the pre-build deploy gate (scripts/vercel_gate.py) that refuses to build a tree whose gates fail; and the dashboard generator gate (scripts/verify_dashboard.py, R1.27). In the evidence plane, every retrieval chunk now carries a licence. Six Tier C quarantined tables remain open pending rights review and are NOT closed by this vintage."
+  },
+  {
+   "vintage": "v9.1 (2026-09-17)",
+   "qesis_mcp_commit": "2943eeefea6cf90d089a912ab36b0ede5071cb6e",
+   "sovereign_infra_commit": "f51e506287e257d3472b12045320451630e97a81",
+   "single_repo_reason": null,
+   "summary": "fsQCA PRI recomputed under the defined formula (D-134): complex solution PRI 0.836 to 0.8537, parsimonious 0.6759 to 0.7254; flag class changes on 1 path. Fit-oriented and case-oriented robustness computed (D-133): RF_cov 0.0993, RF_cons 0.9893, RCC_typ 0.0, RCC_Rank 4 over 111 test solutions. Consistency 0.9048, coverage 0.5807, terms and n=32 unchanged. No axis, composite, coverage, coupling, CSovE, withholding or necessity value changed. Artifact e94b1a03b81d2a0926950fdc9e78f479fb96e748a1aaa4de9951aed6fa50dc45."
+  }
+ ]
+}

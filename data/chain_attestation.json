@@ -1,0 +1,18 @@
+{
+ "entries": 756,
+ "link_breaks": 0,
+ "head_sha256": "778fd288a7aeb0ab0711d0174ec41895ff9d2e71e952fac175d863b9089185af",
+ "genesis_sha256": "c53c65edf1f0dd6ed78121b47a33f8afdd50e2ac00821a76edd703f150cb4528",
+ "verified_at_utc": "2026-09-17T10:06:34Z",
+ "verifier": "scripts/verify_chain.py",
+ "verified_from": "committed artefacts only",
+ "link_rule": "sha256(prev_hash | input_hash | output_hash | timestamp)",
+ "spine": "data/chain_spine.jsonl",
+ "reproduce": "python scripts/verify_chain.py in qesis-mcp recomputes every link from the committed spine and fails if these numbers do not follow from it.",
+ "independence": "Produced by a separate process from the one that appends. The link rule is reimplemented from its documented definition rather than imported from the writer, and the log is opened read-only.",
+ "source": {
+  "store": "qesis_audit_compliance_log",
+  "repo": "sovereign-infra (private)",
+  "note": "The live log is not public. The spine is the committed export that makes the verdict checkable without it."
+ }
+}

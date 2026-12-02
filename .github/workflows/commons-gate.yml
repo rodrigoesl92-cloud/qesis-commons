@@ -1,0 +1,83 @@
+name: commons-gate
+
+# Runs on every pull request and every push to main. Fails closed.
+# Actions are pinned by full commit SHA; the gitleaks binary is pinned by the
+# sha256 published in its release checksums file.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commons-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITLEAKS_VERSION: "8.29.1"
+      GITLEAKS_SHA256: "e4eb209d04e20339d77122a3bdf9cd41351255cfb27ebcb75e85325e04f88924"
+    steps:
+      - name: Check out with full history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Gate self-test (every check refuses one fixture and accepts one)
+        run: python3 -I scripts/commons_gate.py --self-test
+
+      - name: Commons gate over the tree and the full history
+        env:
+          COMMONS_PRIVATE_DENYLIST: ${{ secrets.COMMONS_PRIVATE_DENYLIST }}
+        run: python3 -I scripts/commons_gate.py --history
+
+      - name: Sign-off on every pull request commit
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 -I scripts/commons_gate.py --dco "${BASE_SHA}..${HEAD_SHA}"
+
+      - name: Install gitleaks (checksum verified)
+        run: |
+          set -euo pipefail
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "${RUNNER_TEMP}/${archive}" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "${GITLEAKS_SHA256}  ${RUNNER_TEMP}/${archive}" | sha256sum -c -
+          tar -xzf "${RUNNER_TEMP}/${archive}" -C "${RUNNER_TEMP}" gitleaks
+          "${RUNNER_TEMP}/gitleaks" version
+
+      - name: gitleaks over the full git history
+        run: |
+          "${RUNNER_TEMP}/gitleaks" git --redact --no-banner --exit-code 1 \
+            --report-format json --report-path "${RUNNER_TEMP}/gitleaks-git.json" .
+          python3 -c "import json,sys; print('gitleaks git findings:', len(json.load(open(sys.argv[1]))))" "${RUNNER_TEMP}/gitleaks-git.json"
+
+      - name: gitleaks over the working tree
+        run: |
+          "${RUNNER_TEMP}/gitleaks" dir --redact --no-banner --exit-code 1 \
+            --report-format json --report-path "${RUNNER_TEMP}/gitleaks-dir.json" .
+          python3 -c "import json,sys; print('gitleaks dir findings:', len(json.load(open(sys.argv[1]))))" "${RUNNER_TEMP}/gitleaks-dir.json"
+
+      - name: Index, hash chain and vintage pairing
+        run: |
+          python3 -I scripts/verify_chain.py
+          python3 -I scripts/verify_index.py
+          python3 -I scripts/verify_vintage_pairing.py
+
+      - name: Fabrication detector against its baseline
+        run: python3 -I scripts/detect_fabrication.py

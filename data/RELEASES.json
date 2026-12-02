@@ -1,0 +1,171 @@
+{
+ "v8.4 (2026-08-01)": {
+  "artifact_sha": "b8a5b5ad56129ada80421a0f952d6bb5fb8bfa8e5c35460fb95413f8fbca920c",
+  "bound_at": "2026-08-01T11:05:52Z",
+  "provenance": "provenance-only transformation of v8.3; no axis value changed",
+  "status": "superseded",
+  "superseded_by": "v8.5 (2026-08-01)",
+  "superseded_at": "2026-08-07T06:52:04Z",
+  "vintage_id": "v8.4",
+  "released_at": "2026-08-01T11:05:52Z",
+  "release_date_basis": "bound_at",
+  "release_date": "2026-08-01",
+  "chain_head": "d711807e60b1172c2a6d0e3a1f2fdf8cd60634b753a3226ff66466258513eac5",
+  "chain_seq": 652,
+  "chain_head_basis": "entry_hash of the spine entry that binds artifact_sha (data/chain_spine.jsonl)",
+  "source_hashes": null,
+  "source_hashes_basis": "UNMEASURED: the payload for this artifact_sha is not retained in this checkout"
+ },
+ "v8.5 (2026-08-01)": {
+  "artifact_sha": "f2a29747d6f269844b38369ae96120e2eb2bc5ba1441ef8b1022512a32693850",
+  "bound_at": "2026-08-07T07:03:30Z",
+  "provenance": "fsQCA block replaced wholesale from the D-103 re-run. No axis, composite, coverage, coupling, CSovE or withholding value changed. The REE necessity claim of 0.916 is withdrawn on triviality grounds and the five v8.4 pathways are withdrawn rather than amended.",
+  "status": "superseded",
+  "supersedes": [
+   "v8.4 (2026-08-01)"
+  ],
+  "binding_corrected": {
+   "superseded_artifact_sha": "d423c9e9780210b133538677881f26254e87e16b555201ce013b18ad8b9b370f",
+   "reason": "The first bind captured the CRLF form written under the platform default, making the artefact hash a function of the host. Corrected to the LF form before publication; the label was never committed or served under the superseded hash. Chain seq 653 records the superseded bind and is left in place, the chain being append-only."
+  },
+  "superseded_by": "v8.6 (2026-08-09)",
+  "superseded_at": "2026-08-09T04:05:00Z",
+  "vintage_id": "v8.5",
+  "released_at": "2026-08-07T06:52:04Z",
+  "release_date_basis": "supersedes[-1].superseded_at",
+  "release_date": "2026-08-07",
+  "chain_head": "6552ba782217dbb488f061c3c5167318e6084613caf1ea176ff4ad173dea6c6b",
+  "chain_seq": 654,
+  "chain_head_basis": "entry_hash of the spine entry that binds artifact_sha (data/chain_spine.jsonl)",
+  "source_hashes": null,
+  "source_hashes_basis": "UNMEASURED: the payload for this artifact_sha is not retained in this checkout"
+ },
+ "v8.6 (2026-08-09)": {
+  "artifact_sha": "d78f39f7964eb6f49a7be97311b772ec552c46c0b6e29050eb9b0c52ff874325",
+  "bound_at": "2026-08-09T03:45:46Z",
+  "provenance": "Provenance relabel of the SAU CSE component from EMODnet to the ITU Submarine Cable Map proxy under D-108. No axis, composite, coverage, coupling, CSovE, fsQCA or withholding value changed. Verified: 0 axis or composite changes across all 35 states.",
+  "status": "superseded",
+  "supersedes": [
+   "v8.5 (2026-08-01)"
+  ],
+  "served_from": "2026-08-09T04:05:00Z",
+  "superseded_by": "v8.7 (2026-08-12)",
+  "superseded_at": "2026-08-12T00:00:00Z",
+  "vintage_id": "v8.6",
+  "released_at": "2026-08-09T04:05:00Z",
+  "release_date_basis": "served_from",
+  "release_date": "2026-08-09",
+  "chain_head": null,
+  "chain_head_basis": "UNMEASURED: the committed spine holds no entry binding this artifact_sha",
+  "source_hashes": null,
+  "source_hashes_basis": "UNMEASURED: the payload for this artifact_sha is not retained in this checkout"
+ },
+ "v8.7 (2026-08-12)": {
+  "artifact_sha": "6d790854010fab096e516116f9710c117ca06463a3af949231ce3c980e61b6f9",
+  "bound_at": null,
+  "provenance": "Citation concordance status correction under CONC-1. The D-103 rows and the D-103 erratum status are brought into line with fsqca.recalibration_required, which has read RESOLVED_DECLINED since 2026-08-01, and with the sovereign-infra mirror, which already read 'superseded, re-run 2026-08-01' and was therefore correct throughout. Adds citation_concordance.resolution_bindings and unbound_errata, the declarations that gates R1.22 and R1.23 read. No axis, composite, coverage, coupling, CSovE, fsQCA or withholding value changed.",
+  "status": "superseded",
+  "supersedes": [
+   "v8.6 (2026-08-09)"
+  ],
+  "superseded_by": "v8.8 (2026-08-12)",
+  "superseded_at": "2026-08-12T18:00:00Z",
+  "vintage_id": "v8.7",
+  "released_at": "2026-08-12T00:00:00Z",
+  "release_date_basis": "supersedes[-1].superseded_at",
+  "release_date": "2026-08-12",
+  "chain_head": "5d47030e955689216e022d6645368f4d05d6d3cda42a460fa17219f2cc73c67f",
+  "chain_seq": 707,
+  "chain_head_basis": "entry_hash of the spine entry that binds artifact_sha (data/chain_spine.jsonl)",
+  "source_hashes": null,
+  "source_hashes_basis": "UNMEASURED: the payload for this artifact_sha is not retained in this checkout"
+ },
+ "v8.8 (2026-08-12)": {
+  "artifact_sha": "86a88d2f16c6fa607bbf3502efbbeb5bcf7f1632ed9ce691f270add59d946007",
+  "bound_at": null,
+  "provenance": "D-109 resolves CONC-2. One conjunctive necessity rule replaces the two contradictory rules v8.7 carried. Every verdict is now derived from the published measures by the declared thresholds rather than asserted beside them, and gates R1.24 and R1.25 recompute and refuse disagreement. No axis, composite, coverage, coupling, CSovE, withholding or fsQCA solution value changed: only necessity labels and the rule that produces them.",
+  "status": "superseded",
+  "supersedes": [
+   "v8.7 (2026-08-12)"
+  ],
+  "superseded_by": "v8.9 (2026-08-12)",
+  "superseded_at": "2026-08-12T19:00:00Z",
+  "vintage_id": "v8.8",
+  "released_at": "2026-08-12T18:00:00Z",
+  "release_date_basis": "supersedes[-1].superseded_at",
+  "release_date": "2026-08-12",
+  "chain_head": "c828d59916e017b7ff3a05842bb099b51dc80090689c64f1914155d2e926649e",
+  "chain_seq": 708,
+  "chain_head_basis": "entry_hash of the spine entry that binds artifact_sha (data/chain_spine.jsonl)",
+  "source_hashes": null,
+  "source_hashes_basis": "UNMEASURED: the payload for this artifact_sha is not retained in this checkout"
+ },
+ "v8.9 (2026-08-12)": {
+  "artifact_sha": "f5c393b8e82bfdb9b4e982dd573fd0b64c0488481413ba99fec700f248625bdc",
+  "bound_at": null,
+  "provenance": "Successor annotation on the D-103 concordance rows, baseline statistics 0.9048 and 0.5807 retained unchanged as the historic record. Adds agent_reading_contract, which serves the theory-informed limitation, the trilemma demotion and the D-109 necessity rule as data with their statements rather than as prompt text, asserted by R1.26. Generator layer: necessity_gate now takes its thresholds as a parameter (L-085) and both solution-matrix printers refuse a missing key instead of rendering None (L-086). No axis, composite, coverage, coupling, CSovE or withholding value changed.",
+  "status": "superseded",
+  "supersedes": [
+   "v8.8 (2026-08-12)"
+  ],
+  "superseded_by": "v9.0 (2026-08-13)",
+  "superseded_at": "2026-08-13T00:00:00Z",
+  "vintage_id": "v8.9",
+  "released_at": "2026-08-12T19:00:00Z",
+  "release_date_basis": "supersedes[-1].superseded_at",
+  "release_date": "2026-08-12",
+  "chain_head": "e70bb7eeefdc4fdc31a59d5b28890ef8e314eac0e047b7100205f28c6c9e3f58",
+  "chain_seq": 709,
+  "chain_head_basis": "entry_hash of the spine entry that binds artifact_sha (data/chain_spine.jsonl)",
+  "source_hashes": null,
+  "source_hashes_basis": "UNMEASURED: the payload for this artifact_sha is not retained in this checkout"
+ },
+ "v9.0 (2026-08-13)": {
+  "artifact_sha": "8009815e4c19132048bf285cf6622cc864e7bc090fc31627b09ce0145463647d",
+  "bound_at": null,
+  "provenance": "Provenance-complete vintage, and the first cut by a generator since v8.4: scripts/bump_vintage.py moves vintage, supersedes and change_log_vintages and asserts by key diff that nothing else moved. No score, weight or axis value was recomputed, which is checkable rather than asserted: the index was byte-identical to the v8.9 artifact f5c393b8e82bfdb9 immediately before the bump. Publishes work already in the evidence plane: the SFC axis intake with the axis still WITHHELD at 0 of 35, the EMODnet CSE evidence re-export against AUDIT-1, service identity declared once, the pre-build deploy gate, and the dashboard gate R1.27. Six Tier C quarantined tables remain open pending rights review and are not closed by this vintage.",
+  "status": "superseded",
+  "supersedes": [
+   "v8.9 (2026-08-12)"
+  ],
+  "binding_note": "The writer emitted CRLF on its first run under the Windows platform default, hashing to f99ca4b984e0 instead of the LF form recorded here. This is the second instance of the fault the v8.5 binding_corrected block records. It was caught before any commit, and the cause is now fixed in code rather than in the binding: bump_vintage.py writes with newline='\n' and re-reads the bytes to prove the sha256 it announces is the sha256 of what it wrote.",
+  "superseded_by": "v9.1 (2026-09-17)",
+  "superseded_at": "2026-09-17T09:45:17Z",
+  "vintage_id": "v9.0",
+  "released_at": "2026-08-13T00:00:00Z",
+  "release_date_basis": "supersedes[-1].superseded_at",
+  "release_date": "2026-08-13",
+  "chain_head": "af96057d43c1c2db2f6c91b01a61eb924f4f8b586c13dc0b8a7529ea27328f2c",
+  "chain_seq": 752,
+  "chain_head_basis": "entry_hash of the spine entry that binds artifact_sha (data/chain_spine.jsonl)",
+  "source_hashes": null,
+  "source_hashes_basis": "UNMEASURED: the payload for this artifact_sha is not retained in this checkout"
+ },
+ "v9.1 (2026-09-17)": {
+  "artifact_sha": "e94b1a03b81d2a0926950fdc9e78f479fb96e748a1aaa4de9951aed6fa50dc45",
+  "bound_at": "2026-09-17T10:06:34Z",
+  "provenance": "Analytical release limited to the fsQCA block. D-134: PRI recomputed under the defined formula min(X, Y, 1-Y); complex solution PRI 0.836 to 0.8537, parsimonious 0.6759 to 0.7254, one path flag class changes; the withdrawn values are carried under fsqca.solution.pri_erratum. D-133: fit-oriented and case-oriented robustness (Oana and Schneider 2021) computed for the first time over 111 test solutions and served under fsqca.robustness. No axis, composite, coverage, coupling, CSovE, withholding, necessity or solution-term value changed; 385 country values byte-identical to v9.0. Cut by scripts/stage_v91_fsqca.py (sovereign-infra), which asserts the blast radius by path before writing. Approved under Article 14 by the named human, ops/DECISION_LOG.md (sovereign-infra), 2026-09-17.",
+  "status": "bound",
+  "supersedes": [
+   "v9.0 (2026-08-13)"
+  ],
+  "approval": {
+   "gate": "Article 14",
+   "approved_by": "R. Batista Silva",
+   "record": "sovereign-infra ops/DECISION_LOG.md 2026-09-17"
+  },
+  "chain_seq": 756,
+  "chain_entry": "778fd288a7aeb0ab0711d0174ec41895ff9d2e71e952fac175d863b9089185af",
+  "vintage_id": "v9.1",
+  "released_at": "2026-09-17T09:45:17Z",
+  "release_date_basis": "supersedes[-1].superseded_at",
+  "release_date": "2026-09-17",
+  "chain_head": "778fd288a7aeb0ab0711d0174ec41895ff9d2e71e952fac175d863b9089185af",
+  "chain_head_basis": "entry_hash of the spine entry that binds artifact_sha (data/chain_spine.jsonl)",
+  "source_hashes": {
+   "v8_qesis_country_scores.csv": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121",
+   "cloud_regions_master.csv": "44d203ae4322b829f7a13e00abc5c722d87b008ffd9fd437d8b7b5cc54a8a423"
+  },
+  "source_hashes_basis": "DERIVED: lineage.sources of the committed index at this artifact_sha"
+ }
+}

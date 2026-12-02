@@ -1,0 +1,4892 @@
+{
+ "vintage": "v9.1 (2026-09-17)",
+ "supersedes": "v9.0 (2026-08-13)",
+ "license": "Demo vintage CC-BY-NC; institutional license required for commercial use",
+ "composite_model": {
+  "formula_id": "QESIS_THEORY_v3",
+  "expression": "0.3*WSE + 0.3*CSE + 0.17*ODI + 0.08*RGD + 0.15*REE",
+  "weights": {
+   "WSE": 0.3,
+   "CSE": 0.3,
+   "ODI": 0.17,
+   "REE": 0.15,
+   "RGD": 0.08
+  },
+  "weight_sum": 1.0,
+  "diagnostic_axes_excluded": [
+   "FPE",
+   "ESE"
+  ],
+  "big_coverage_min": 0.75,
+  "derivation": "Computed from published axes at build time. Never carried.",
+  "change_note": "v8.0 served the spreadsheet column `QESIS Theory`, computed against an earlier axis vintage. It was not reproducible from the axes published beside it: GBR dominates CHE on all seven axes yet carried composite 28.1 against 46.2, which no non-negative weighting admits. Every composite changed in v8.1."
+ },
+ "countries": {
+  "ARE": {
+   "name": "United Arab Emirates",
+   "axes": {
+    "WSE": 100.0,
+    "CSE": 22.2,
+    "REE": 63.1,
+    "FPE": 35.9,
+    "ODI": 55.6,
+    "ESE": 23.2,
+    "RGD": 11.1
+   },
+   "composite": 56.5,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 420,
+    "industrial_usd_kwh": 0.08,
+    "saidi_hours": 0.05
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 100.0,
+    "GCI_inv": 0.0,
+    "EFF_SOV_EXT": 0.42733,
+    "ESC_inv": 57.3,
+    "KEY_SOV_tier": "E-AU"
+   },
+   "csove": {
+    "claim": 72.0,
+    "verify": 74.0,
+    "gap": 73.0,
+    "tier": "EPIS",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 55.6,
+    "hhi": 0.5556,
+    "n_providers": 2,
+    "n_regions": 3,
+    "provider_shares": {
+     "Azure": 0.6667,
+     "AWS": 0.3333
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 66.7,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 22.2,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 3.0,
+    "providers": 2.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 84.4,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "AUS": {
+   "name": "Australia",
+   "axes": {
+    "WSE": 58.1,
+    "CSE": 29.2,
+    "REE": 55.5,
+    "FPE": 28.6,
+    "ODI": 30.9,
+    "ESE": 50.2,
+    "RGD": 44.4
+   },
+   "composite": 43.3,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 515,
+    "industrial_usd_kwh": 0.12,
+    "saidi_hours": 2.5
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 96.2,
+    "GCI_inv": 3.8,
+    "EFF_SOV_EXT": 0.82267,
+    "ESC_inv": 17.7,
+    "KEY_SOV_tier": "B-5E"
+   },
+   "csove": {
+    "claim": 52.0,
+    "verify": 45.0,
+    "gap": 48.0,
+    "tier": "ACTIVE",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 30.9,
+    "hhi": 0.3086,
+    "n_providers": 4,
+    "n_regions": 9,
+    "provider_shares": {
+     "Azure": 0.4444,
+     "AWS": 0.2222,
+     "OCI": 0.2222,
+     "GCP": 0.1111
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 0.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 29.2,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 55.5,
+    "ree_stress_2026": 62.5,
+    "regions": 9.0,
+    "providers": 4.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 59.8,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "AUT": {
+   "name": "Austria",
+   "axes": {
+    "WSE": 5.2,
+    "CSE": 0.0,
+    "REE": 84.1,
+    "FPE": 87.7,
+    "ODI": 100.0,
+    "ESE": 27.1,
+    "RGD": 0.0
+   },
+   "composite": 31.2,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 85,
+    "industrial_usd_kwh": 0.16,
+    "saidi_hours": 0.4
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 89.1,
+    "GCI_inv": 10.9,
+    "EFF_SOV_EXT": 0.822,
+    "ESC_inv": 17.8,
+    "KEY_SOV_tier": "A-EU"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 100.0,
+    "hhi": 1.0,
+    "n_providers": 1,
+    "n_regions": 1,
+    "provider_shares": {
+     "Azure": 1.0
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 100.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 0.0,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 84.1,
+    "ree_stress_2026": 93.6,
+    "regions": 1.0,
+    "providers": 1.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 56.8,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "BEL": {
+   "name": "Belgium",
+   "axes": {
+    "WSE": 88.2,
+    "CSE": 39.7,
+    "REE": 82.5,
+    "FPE": 33.9,
+    "ODI": 50.0,
+    "ESE": 28.4,
+    "RGD": 5.6
+   },
+   "composite": 59.7,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 140,
+    "industrial_usd_kwh": 0.15,
+    "saidi_hours": 0.4
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 96.8,
+    "GCI_inv": 3.2,
+    "EFF_SOV_EXT": 0.84333,
+    "ESC_inv": 15.7,
+    "KEY_SOV_tier": "A-EU"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 50.0,
+    "hhi": 0.5,
+    "n_providers": 2,
+    "n_regions": 2,
+    "provider_shares": {
+     "Azure": 0.5,
+     "GCP": 0.5
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 66.7,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": 62.4,
+     "SubmarineMap": 5.6,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 82.5,
+    "ree_stress_2026": 91.5,
+    "regions": 2.0,
+    "providers": 2.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 66.6,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "BHR": {
+   "name": "Bahrain",
+   "axes": {
+    "WSE": 100.0,
+    "CSE": 5.6,
+    "REE": 63.1,
+    "FPE": 92.1,
+    "ODI": 100.0,
+    "ESE": 34.5,
+    "RGD": 0.0
+   },
+   "composite": 58.1,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 560,
+    "industrial_usd_kwh": 0.05,
+    "saidi_hours": 0.3
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 97.9,
+    "GCI_inv": 2.1,
+    "EFF_SOV_EXT": 0.398,
+    "ESC_inv": 60.2,
+    "KEY_SOV_tier": "E-AU"
+   },
+   "csove": {
+    "claim": 88.0,
+    "verify": 82.0,
+    "gap": 85.0,
+    "tier": "INFR",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 100.0,
+    "hhi": 1.0,
+    "n_providers": 1,
+    "n_regions": 1,
+    "provider_shares": {
+     "AWS": 1.0
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": true,
+    "odi_hhi_az_weighted": 100.0
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 100.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 5.6,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 1.0,
+    "providers": 1.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 90.0,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "BRA": {
+   "name": "Brazil",
+   "axes": {
+    "WSE": 20.8,
+    "CSE": 16.7,
+    "REE": 63.1,
+    "FPE": 19.9,
+    "ODI": 36.0,
+    "ESE": 39.3,
+    "RGD": 22.2
+   },
+   "composite": 28.6,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 95,
+    "industrial_usd_kwh": 0.13,
+    "saidi_hours": 10.0
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 96.5,
+    "GCI_inv": 3.5,
+    "EFF_SOV_EXT": 0.694,
+    "ESC_inv": 30.6,
+    "KEY_SOV_tier": "D-BR"
+   },
+   "csove": {
+    "claim": 62.0,
+    "verify": 60.0,
+    "gap": 61.0,
+    "tier": "EPIS",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 36.0,
+    "hhi": 0.36,
+    "n_providers": 3,
+    "n_regions": 5,
+    "provider_shares": {
+     "Azure": 0.4,
+     "OCI": 0.4,
+     "AWS": 0.2
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 33.3,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 16.7,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 5.0,
+    "providers": 3.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 51.2,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "CAN": {
+   "name": "Canada",
+   "axes": {
+    "WSE": 24.7,
+    "CSE": 9.7,
+    "REE": 55.5,
+    "FPE": 25.0,
+    "ODI": 25.0,
+    "ESE": 29.0,
+    "RGD": 38.9
+   },
+   "composite": 26.0,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 125,
+    "industrial_usd_kwh": 0.07,
+    "saidi_hours": 3.5
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 93.2,
+    "GCI_inv": 6.8,
+    "EFF_SOV_EXT": 0.80667,
+    "ESC_inv": 19.3,
+    "KEY_SOV_tier": "B-5E"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 25.0,
+    "hhi": 0.25,
+    "n_providers": 4,
+    "n_regions": 8,
+    "provider_shares": {
+     "AWS": 0.25,
+     "Azure": 0.25,
+     "GCP": 0.25,
+     "OCI": 0.25
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 0.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 9.7,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 55.5,
+    "ree_stress_2026": 62.5,
+    "regions": 8.0,
+    "providers": 4.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 47.5,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "CHE": {
+   "name": "Switzerland",
+   "axes": {
+    "WSE": 8.1,
+    "CSE": 0.0,
+    "REE": 63.1,
+    "FPE": 35.6,
+    "ODI": 37.5,
+    "ESE": 20.4,
+    "RGD": 16.7
+   },
+   "composite": 19.6,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 35,
+    "industrial_usd_kwh": 0.14,
+    "saidi_hours": 0.25
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 91.3,
+    "GCI_inv": 8.7,
+    "EFF_SOV_EXT": 0.84867,
+    "ESC_inv": 15.1,
+    "KEY_SOV_tier": "B-NA"
+   },
+   "csove": {
+    "claim": 40.0,
+    "verify": 25.0,
+    "gap": 32.0,
+    "tier": "ACTIVE",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 37.5,
+    "hhi": 0.375,
+    "n_providers": 3,
+    "n_regions": 4,
+    "provider_shares": {
+     "Azure": 0.5,
+     "AWS": 0.25,
+     "GCP": 0.25
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 33.3,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 0.0,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 4.0,
+    "providers": 3.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 46.2,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "CHL": {
+   "name": "Chile",
+   "axes": {
+    "WSE": 89.4,
+    "CSE": 8.3,
+    "REE": 63.1,
+    "FPE": 13.9,
+    "ODI": 50.0,
+    "ESE": 43.3,
+    "RGD": 5.6
+   },
+   "composite": 47.7,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 270,
+    "industrial_usd_kwh": 0.13,
+    "saidi_hours": 4.5
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 70.2,
+    "GCI_inv": 29.8,
+    "EFF_SOV_EXT": 0.72267,
+    "ESC_inv": 27.7,
+    "KEY_SOV_tier": "C-HY"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 50.0,
+    "hhi": 0.5,
+    "n_providers": 2,
+    "n_regions": 2,
+    "provider_shares": {
+     "Azure": 0.5,
+     "OCI": 0.5
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 66.7,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 8.3,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 2.0,
+    "providers": 2.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 80.2,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "DEU": {
+   "name": "Germany",
+   "axes": {
+    "WSE": 40.8,
+    "CSE": 7.3,
+    "REE": 82.5,
+    "FPE": 27.9,
+    "ODI": 28.0,
+    "ESE": 40.8,
+    "RGD": 22.2
+   },
+   "composite": 33.3,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 370,
+    "industrial_usd_kwh": 0.2,
+    "saidi_hours": 0.2
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 97.9,
+    "GCI_inv": 2.1,
+    "EFF_SOV_EXT": 0.87,
+    "ESC_inv": 13.0,
+    "KEY_SOV_tier": "A-EU"
+   },
+   "csove": {
+    "claim": 38.0,
+    "verify": 22.0,
+    "gap": 30.0,
+    "tier": "ACTIVE",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 28.0,
+    "hhi": 0.28,
+    "n_providers": 4,
+    "n_regions": 5,
+    "provider_shares": {
+     "Azure": 0.4,
+     "AWS": 0.2,
+     "GCP": 0.2,
+     "OCI": 0.2
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 0.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": 2.9,
+     "SubmarineMap": 13.9,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 82.5,
+    "ree_stress_2026": 91.5,
+    "regions": 5.0,
+    "providers": 4.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 17.5,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "DNK": {
+   "name": "Denmark",
+   "axes": {
+    "WSE": 19.0,
+    "CSE": 29.1,
+    "REE": 84.1,
+    "FPE": 87.7,
+    "ODI": 100.0,
+    "ESE": 23.1,
+    "RGD": 0.0
+   },
+   "composite": 44.0,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 120,
+    "industrial_usd_kwh": 0.14,
+    "saidi_hours": 0.2
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 100.0,
+    "GCI_inv": 0.0,
+    "EFF_SOV_EXT": 0.83,
+    "ESC_inv": 17.0,
+    "KEY_SOV_tier": "A-EU"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 100.0,
+    "hhi": 1.0,
+    "n_providers": 1,
+    "n_regions": 1,
+    "provider_shares": {
+     "Azure": 1.0
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 100.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": 25.4,
+     "SubmarineMap": 34.7,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 84.1,
+    "ree_stress_2026": 93.6,
+    "regions": 1.0,
+    "providers": 1.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 35.6,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "ESP": {
+   "name": "Spain",
+   "axes": {
+    "WSE": 78.8,
+    "CSE": 58.7,
+    "REE": 82.5,
+    "FPE": 33.3,
+    "ODI": 33.3,
+    "ESE": 27.7,
+    "RGD": 11.1
+   },
+   "composite": 60.2,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 140,
+    "industrial_usd_kwh": 0.12,
+    "saidi_hours": 0.7
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 99.7,
+    "GCI_inv": 0.3,
+    "EFF_SOV_EXT": 0.83,
+    "ESC_inv": 17.0,
+    "KEY_SOV_tier": "A-EU"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 33.3,
+    "hhi": 0.3333,
+    "n_providers": 3,
+    "n_regions": 3,
+    "provider_shares": {
+     "AWS": 0.3333,
+     "Azure": 0.3333,
+     "GCP": 0.3333
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 33.3,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": 78.3,
+     "SubmarineMap": 29.2,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 82.5,
+    "ree_stress_2026": 91.5,
+    "regions": 3.0,
+    "providers": 3.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 62.8,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "FIN": {
+   "name": "Finland",
+   "axes": {
+    "WSE": 16.2,
+    "CSE": 15.3,
+    "REE": 82.5,
+    "FPE": 100.0,
+    "ODI": 100.0,
+    "ESE": 22.5,
+    "RGD": 0.0
+   },
+   "composite": 38.8,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 60,
+    "industrial_usd_kwh": 0.09,
+    "saidi_hours": 1.0
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 100.0,
+    "GCI_inv": 0.0,
+    "EFF_SOV_EXT": 0.83,
+    "ESC_inv": 17.0,
+    "KEY_SOV_tier": "A-EU"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 100.0,
+    "hhi": 1.0,
+    "n_providers": 1,
+    "n_regions": 1,
+    "provider_shares": {
+     "GCP": 1.0
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": true,
+    "odi_hhi_az_weighted": 100.0
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 100.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 15.3,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 82.5,
+    "ree_stress_2026": 91.5,
+    "regions": 1.0,
+    "providers": 1.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 60.7,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "FRA": {
+   "name": "France",
+   "axes": {
+    "WSE": 38.3,
+    "CSE": 40.3,
+    "REE": 82.5,
+    "FPE": 27.9,
+    "ODI": 28.0,
+    "ESE": 25.0,
+    "RGD": 22.2
+   },
+   "composite": 42.5,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 40,
+    "industrial_usd_kwh": 0.13,
+    "saidi_hours": 0.8
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 99.0,
+    "GCI_inv": 1.0,
+    "EFF_SOV_EXT": 0.87,
+    "ESC_inv": 13.0,
+    "KEY_SOV_tier": "A-EU"
+   },
+   "csove": {
+    "claim": 35.0,
+    "verify": 20.0,
+    "gap": 27.0,
+    "tier": "ACTIVE",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 28.0,
+    "hhi": 0.28,
+    "n_providers": 4,
+    "n_regions": 5,
+    "provider_shares": {
+     "Azure": 0.4,
+     "AWS": 0.2,
+     "GCP": 0.2,
+     "OCI": 0.2
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 0.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 40.3,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 82.5,
+    "ree_stress_2026": 91.5,
+    "regions": 5.0,
+    "providers": 4.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 50.6,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "GBR": {
+   "name": "United Kingdom",
+   "axes": {
+    "WSE": 26.0,
+    "CSE": 51.6,
+    "REE": 74.0,
+    "FPE": 35.6,
+    "ODI": 37.5,
+    "ESE": 44.3,
+    "RGD": 16.7
+   },
+   "composite": 42.1,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 180,
+    "industrial_usd_kwh": 0.26,
+    "saidi_hours": 0.6
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 100.0,
+    "GCI_inv": 0.0,
+    "EFF_SOV_EXT": 0.82267,
+    "ESC_inv": 17.7,
+    "KEY_SOV_tier": "B-5E"
+   },
+   "csove": {
+    "claim": 32.0,
+    "verify": 20.0,
+    "gap": 26.0,
+    "tier": "ACTIVE",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 37.5,
+    "hhi": 0.375,
+    "n_providers": 3,
+    "n_regions": 4,
+    "provider_shares": {
+     "Azure": 0.5,
+     "AWS": 0.25,
+     "GCP": 0.25
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 33.3,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": 30.4,
+     "SubmarineMap": 83.3,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 74.0,
+    "ree_stress_2026": 82.0,
+    "regions": 4.0,
+    "providers": 3.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 28.1,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "HKG": {
+   "name": "Hong Kong",
+   "axes": {
+    "WSE": null,
+    "CSE": 0.0,
+    "REE": 63.1,
+    "FPE": 33.3,
+    "ODI": 50.0,
+    "ESE": 38.0,
+    "RGD": 5.6
+   },
+   "composite": null,
+   "composite_status": "EPIS",
+   "coverage": 0.7,
+   "big_flags": [
+    "WSE"
+   ],
+   "ese_components": {
+    "carbon_gco2_kwh": 580,
+    "industrial_usd_kwh": 0.15,
+    "saidi_hours": 0.03
+   },
+   "fsqca_conditions": {
+    "GCI_2024": null,
+    "GCI_inv": null,
+    "EFF_SOV_EXT": 0.35333,
+    "ESC_inv": 64.7,
+    "KEY_SOV_tier": "E-SI"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 50.0,
+    "hhi": 0.5,
+    "n_providers": 2,
+    "n_regions": 2,
+    "provider_shares": {
+     "AWS": 0.5,
+     "GCP": 0.5
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": true,
+    "odi_hhi_az_weighted": 50.0
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 33.3,
+    "ODI_ordinal_manual_override": true,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 0.0,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 2.0,
+    "providers": 2.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 75.2,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "IDN": {
+   "name": "Indonesia",
+   "axes": {
+    "WSE": 53.4,
+    "CSE": 27.8,
+    "REE": 63.1,
+    "FPE": 33.3,
+    "ODI": 33.3,
+    "ESE": 57.4,
+    "RGD": 11.1
+   },
+   "composite": 40.4,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 680,
+    "industrial_usd_kwh": 0.07,
+    "saidi_hours": 8.0
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 100.0,
+    "GCI_inv": 0.0,
+    "EFF_SOV_EXT": 0.63533,
+    "ESC_inv": 36.5,
+    "KEY_SOV_tier": "C-HY"
+   },
+   "csove": {
+    "claim": 82.0,
+    "verify": 72.0,
+    "gap": 77.0,
+    "tier": "INFR",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 33.3,
+    "hhi": 0.3333,
+    "n_providers": 3,
+    "n_regions": 3,
+    "provider_shares": {
+     "AWS": 0.3333,
+     "Azure": 0.3333,
+     "GCP": 0.3333
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 33.3,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 27.8,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 3.0,
+    "providers": 3.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 61.5,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "IND": {
+   "name": "India",
+   "axes": {
+    "WSE": 82.2,
+    "CSE": 22.2,
+    "REE": 63.1,
+    "FPE": 31.3,
+    "ODI": 30.6,
+    "ESE": 63.9,
+    "RGD": 33.3
+   },
+   "composite": 48.7,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 655,
+    "industrial_usd_kwh": 0.1,
+    "saidi_hours": 20.0
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 98.5,
+    "GCI_inv": 1.5,
+    "EFF_SOV_EXT": 0.61533,
+    "ESC_inv": 38.5,
+    "KEY_SOV_tier": "D-EM"
+   },
+   "csove": {
+    "claim": 55.0,
+    "verify": 55.0,
+    "gap": 55.0,
+    "tier": "EPIS",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 30.6,
+    "hhi": 0.3061,
+    "n_providers": 4,
+    "n_regions": 7,
+    "provider_shares": {
+     "Azure": 0.4286,
+     "AWS": 0.2857,
+     "GCP": 0.1429,
+     "OCI": 0.1429
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 0.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 22.2,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 7.0,
+    "providers": 4.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 67.1,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "ISR": {
+   "name": "Israel",
+   "axes": {
+    "WSE": 98.8,
+    "CSE": 6.9,
+    "REE": 63.1,
+    "FPE": 25.0,
+    "ODI": 25.0,
+    "ESE": 42.5,
+    "RGD": 16.7
+   },
+   "composite": 46.8,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 420,
+    "industrial_usd_kwh": 0.11,
+    "saidi_hours": 1.5
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 93.8,
+    "GCI_inv": 6.2,
+    "EFF_SOV_EXT": 0.75467,
+    "ESC_inv": 24.5,
+    "KEY_SOV_tier": "C-HY"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 25.0,
+    "hhi": 0.25,
+    "n_providers": 4,
+    "n_regions": 4,
+    "provider_shares": {
+     "AWS": 0.25,
+     "Azure": 0.25,
+     "GCP": 0.25,
+     "OCI": 0.25
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 0.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 6.9,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 4.0,
+    "providers": 4.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 71.3,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "ITA": {
+   "name": "Italy",
+   "axes": {
+    "WSE": 66.9,
+    "CSE": 15.0,
+    "REE": 84.1,
+    "FPE": 25.0,
+    "ODI": 25.0,
+    "ESE": 44.1,
+    "RGD": 16.7
+   },
+   "composite": 42.8,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 270,
+    "industrial_usd_kwh": 0.21,
+    "saidi_hours": 0.8
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 100.0,
+    "GCI_inv": 0.0,
+    "EFF_SOV_EXT": 0.76867,
+    "ESC_inv": 23.1,
+    "KEY_SOV_tier": "A-EU"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 25.0,
+    "hhi": 0.25,
+    "n_providers": 4,
+    "n_regions": 4,
+    "provider_shares": {
+     "AWS": 0.25,
+     "Azure": 0.25,
+     "GCP": 0.25,
+     "OCI": 0.25
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 0.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": 0.0,
+     "SubmarineMap": 37.5,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 84.1,
+    "ree_stress_2026": 93.6,
+    "regions": 4.0,
+    "providers": 4.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 25.1,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "JPN": {
+   "name": "Japan",
+   "axes": {
+    "WSE": 39.4,
+    "CSE": 30.6,
+    "REE": 70.0,
+    "FPE": 29.8,
+    "ODI": 26.5,
+    "ESE": 39.6,
+    "RGD": 33.3
+   },
+   "composite": 38.7,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 445,
+    "industrial_usd_kwh": 0.15,
+    "saidi_hours": 0.25
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 97.6,
+    "GCI_inv": 2.4,
+    "EFF_SOV_EXT": 0.79067,
+    "ESC_inv": 20.9,
+    "KEY_SOV_tier": "C-HY"
+   },
+   "csove": {
+    "claim": 65.0,
+    "verify": 52.0,
+    "gap": 58.0,
+    "tier": "EPIS",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 26.5,
+    "hhi": 0.2653,
+    "n_providers": 4,
+    "n_regions": 7,
+    "provider_shares": {
+     "AWS": 0.2857,
+     "Azure": 0.2857,
+     "GCP": 0.2857,
+     "OCI": 0.1429
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 0.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 30.6,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 70.0,
+    "ree_stress_2026": 78.0,
+    "regions": 7.0,
+    "providers": 4.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 52.1,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "KOR": {
+   "name": "South Korea",
+   "axes": {
+    "WSE": 47.6,
+    "CSE": 0.0,
+    "REE": 70.0,
+    "FPE": 35.6,
+    "ODI": 50.0,
+    "ESE": 31.4,
+    "RGD": 5.6
+   },
+   "composite": 33.7,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 425,
+    "industrial_usd_kwh": 0.105,
+    "saidi_hours": 0.15
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 100.0,
+    "GCI_inv": 0.0,
+    "EFF_SOV_EXT": 0.77467,
+    "ESC_inv": 22.5,
+    "KEY_SOV_tier": "C-HY"
+   },
+   "csove": {
+    "claim": 62.0,
+    "verify": 45.0,
+    "gap": 53.0,
+    "tier": "EPIS",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 50.0,
+    "hhi": 0.5,
+    "n_providers": 2,
+    "n_regions": 2,
+    "provider_shares": {
+     "AWS": 0.5,
+     "GCP": 0.5
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": true,
+    "odi_hhi_az_weighted": 51.0
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 33.3,
+    "ODI_ordinal_manual_override": true,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 0.0,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 70.0,
+    "ree_stress_2026": 78.0,
+    "regions": 2.0,
+    "providers": 2.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 65.6,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "MEX": {
+   "name": "Mexico",
+   "axes": {
+    "WSE": 79.9,
+    "CSE": 5.6,
+    "REE": 63.1,
+    "FPE": 19.9,
+    "ODI": 33.3,
+    "ESE": 45.4,
+    "RGD": 11.1
+   },
+   "composite": 41.7,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 420,
+    "industrial_usd_kwh": 0.1,
+    "saidi_hours": 3.5
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 85.8,
+    "GCI_inv": 14.2,
+    "EFF_SOV_EXT": 0.63533,
+    "ESC_inv": 36.5,
+    "KEY_SOV_tier": "D-EM"
+   },
+   "csove": {
+    "claim": 78.0,
+    "verify": 65.0,
+    "gap": 72.0,
+    "tier": "EPIS",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 33.3,
+    "hhi": 0.3333,
+    "n_providers": 3,
+    "n_regions": 3,
+    "provider_shares": {
+     "AWS": 0.3333,
+     "Azure": 0.3333,
+     "OCI": 0.3333
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 33.3,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 5.6,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 3.0,
+    "providers": 3.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 70.7,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "MYS": {
+   "name": "Malaysia",
+   "axes": {
+    "WSE": 20.7,
+    "CSE": 26.4,
+    "REE": 63.1,
+    "FPE": 29.9,
+    "ODI": 50.0,
+    "ESE": 44.5,
+    "RGD": 5.6
+   },
+   "composite": 32.5,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 570,
+    "industrial_usd_kwh": 0.095,
+    "saidi_hours": 0.8
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 98.8,
+    "GCI_inv": 1.2,
+    "EFF_SOV_EXT": 0.65133,
+    "ESC_inv": 34.9,
+    "KEY_SOV_tier": "C-HY"
+   },
+   "csove": {
+    "claim": 62.0,
+    "verify": 62.0,
+    "gap": 62.0,
+    "tier": "EPIS",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 50.0,
+    "hhi": 0.5,
+    "n_providers": 2,
+    "n_regions": 2,
+    "provider_shares": {
+     "AWS": 0.5,
+     "Azure": 0.5
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 66.7,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 26.4,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 2.0,
+    "providers": 2.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 56.1,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "NLD": {
+   "name": "Netherlands",
+   "axes": {
+    "WSE": 31.6,
+    "CSE": 24.0,
+    "REE": 82.5,
+    "FPE": 13.9,
+    "ODI": 100.0,
+    "ESE": 33.3,
+    "RGD": 0.0
+   },
+   "composite": 46.1,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 240,
+    "industrial_usd_kwh": 0.16,
+    "saidi_hours": 0.35
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 99.2,
+    "GCI_inv": 0.8,
+    "EFF_SOV_EXT": 0.85133,
+    "ESC_inv": 14.9,
+    "KEY_SOV_tier": "A-EU"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 100.0,
+    "hhi": 1.0,
+    "n_providers": 1,
+    "n_regions": 1,
+    "provider_shares": {
+     "OCI": 1.0
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": true,
+    "odi_hhi_az_weighted": 100.0
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 66.7,
+    "ODI_ordinal_manual_override": true,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": 24.3,
+     "SubmarineMap": 23.6,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 82.5,
+    "ree_stress_2026": 91.5,
+    "regions": 1.0,
+    "providers": 1.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 39.6,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "NOR": {
+   "name": "Norway",
+   "axes": {
+    "WSE": 3.8,
+    "CSE": 5.6,
+    "REE": 63.1,
+    "FPE": 87.7,
+    "ODI": 100.0,
+    "ESE": 16.3,
+    "RGD": 5.6
+   },
+   "composite": 29.7,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 25,
+    "industrial_usd_kwh": 0.07,
+    "saidi_hours": 0.6
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 97.0,
+    "GCI_inv": 3.0,
+    "EFF_SOV_EXT": 0.83267,
+    "ESC_inv": 16.7,
+    "KEY_SOV_tier": "B-NA"
+   },
+   "csove": {
+    "claim": 28.0,
+    "verify": 18.0,
+    "gap": 23.0,
+    "tier": "ACTIVE",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 100.0,
+    "hhi": 1.0,
+    "n_providers": 1,
+    "n_regions": 2,
+    "provider_shares": {
+     "Azure": 1.0
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 100.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 5.6,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 2.0,
+    "providers": 1.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 56.9,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "NZL": {
+   "name": "New Zealand",
+   "axes": {
+    "WSE": 1.0,
+    "CSE": 6.9,
+    "REE": 63.1,
+    "FPE": 29.9,
+    "ODI": 50.0,
+    "ESE": 29.1,
+    "RGD": 5.6
+   },
+   "composite": 20.8,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 110,
+    "industrial_usd_kwh": 0.1,
+    "saidi_hours": 2.0
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 82.6,
+    "GCI_inv": 17.4,
+    "EFF_SOV_EXT": 0.78533,
+    "ESC_inv": 21.5,
+    "KEY_SOV_tier": "B-5E"
+   },
+   "csove": {
+    "claim": 50.0,
+    "verify": 38.0,
+    "gap": 44.0,
+    "tier": "ACTIVE",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 50.0,
+    "hhi": 0.5,
+    "n_providers": 2,
+    "n_regions": 2,
+    "provider_shares": {
+     "AWS": 0.5,
+     "Azure": 0.5
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 66.7,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 6.9,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 2.0,
+    "providers": 2.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 49.2,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "POL": {
+   "name": "Poland",
+   "axes": {
+    "WSE": 33.2,
+    "CSE": 59.3,
+    "REE": 82.5,
+    "FPE": 33.9,
+    "ODI": 50.0,
+    "ESE": 59.3,
+    "RGD": 5.6
+   },
+   "composite": 49.1,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 610,
+    "industrial_usd_kwh": 0.18,
+    "saidi_hours": 1.7
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 93.5,
+    "GCI_inv": 6.5,
+    "EFF_SOV_EXT": 0.79867,
+    "ESC_inv": 20.1,
+    "KEY_SOV_tier": "A-EU"
+   },
+   "csove": {
+    "claim": 55.0,
+    "verify": 38.0,
+    "gap": 46.0,
+    "tier": "ACTIVE",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 50.0,
+    "hhi": 0.5,
+    "n_providers": 2,
+    "n_regions": 2,
+    "provider_shares": {
+     "Azure": 0.5,
+     "GCP": 0.5
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 66.7,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": 96.9,
+     "SubmarineMap": 2.8,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 82.5,
+    "ree_stress_2026": 91.5,
+    "regions": 2.0,
+    "providers": 2.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 59.4,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "QAT": {
+   "name": "Qatar",
+   "axes": {
+    "WSE": 100.0,
+    "CSE": 8.3,
+    "REE": 63.1,
+    "FPE": 33.9,
+    "ODI": 50.0,
+    "ESE": 28.4,
+    "RGD": 5.6
+   },
+   "composite": 50.9,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 490,
+    "industrial_usd_kwh": 0.04,
+    "saidi_hours": 0.2
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 100.0,
+    "GCI_inv": 0.0,
+    "EFF_SOV_EXT": 0.414,
+    "ESC_inv": 58.6,
+    "KEY_SOV_tier": "E-AU"
+   },
+   "csove": {
+    "claim": 85.0,
+    "verify": 78.0,
+    "gap": 82.0,
+    "tier": "INFR",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 50.0,
+    "hhi": 0.5,
+    "n_providers": 2,
+    "n_regions": 2,
+    "provider_shares": {
+     "Azure": 0.5,
+     "GCP": 0.5
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 66.7,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 8.3,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 2.0,
+    "providers": 2.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 83.9,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "SAU": {
+   "name": "Saudi Arabia",
+   "axes": {
+    "WSE": 99.6,
+    "CSE": 64.3,
+    "REE": 63.1,
+    "FPE": 60.0,
+    "ODI": 100.0,
+    "ESE": 42.3,
+    "RGD": 0.0
+   },
+   "composite": 75.6,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 610,
+    "industrial_usd_kwh": 0.05,
+    "saidi_hours": 1.0
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 100.0,
+    "GCI_inv": 0.0,
+    "EFF_SOV_EXT": 0.41667,
+    "ESC_inv": 58.3,
+    "KEY_SOV_tier": "E-AU"
+   },
+   "csove": {
+    "claim": 92.0,
+    "verify": 80.0,
+    "gap": 86.0,
+    "tier": "INFR",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 100.0,
+    "hhi": 1.0,
+    "n_providers": 1,
+    "n_regions": 1,
+    "provider_shares": {
+     "OCI": 1.0
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": true,
+    "odi_hhi_az_weighted": 100.0
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 100.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "SubmarineMap": 19.4,
+     "rule": "0.6*ITU_SCM_proxy + 0.4*SubmarineMap",
+     "ITU_SCM_proxy": 94.3,
+     "provenance_note": "D-108. The value is sourced from the ITU Submarine Cable Map used as a Middle East proxy, not from EMODnet: the EMODnet HA release 20230628 contains zero geometry attributable to SAU and EMODnet's remit is European seas. Relabel only; CSE and composite unchanged."
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 1.0,
+    "providers": 1.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 87.9,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "SGP": {
+   "name": "Singapore",
+   "axes": {
+    "WSE": null,
+    "CSE": 29.2,
+    "REE": 63.1,
+    "FPE": 25.0,
+    "ODI": 33.3,
+    "ESE": 36.5,
+    "RGD": 11.1
+   },
+   "composite": null,
+   "composite_status": "EPIS",
+   "coverage": 0.7,
+   "big_flags": [
+    "WSE"
+   ],
+   "ese_components": {
+    "carbon_gco2_kwh": 470,
+    "industrial_usd_kwh": 0.18,
+    "saidi_hours": 0.02
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 99.9,
+    "GCI_inv": 0.1,
+    "EFF_SOV_EXT": 0.75267,
+    "ESC_inv": 24.7,
+    "KEY_SOV_tier": "D-AS"
+   },
+   "csove": {
+    "claim": 58.0,
+    "verify": 42.0,
+    "gap": 50.0,
+    "tier": "EPIS",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 33.3,
+    "hhi": 0.3333,
+    "n_providers": 3,
+    "n_regions": 3,
+    "provider_shares": {
+     "AWS": 0.3333,
+     "GCP": 0.3333,
+     "OCI": 0.3333
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": true,
+    "odi_hhi_az_weighted": 38.8
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 0.0,
+    "ODI_ordinal_manual_override": true,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 29.2,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 3.0,
+    "providers": 3.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 1.7,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "SWE": {
+   "name": "Sweden",
+   "axes": {
+    "WSE": 15.6,
+    "CSE": 45.7,
+    "REE": 82.5,
+    "FPE": 29.9,
+    "ODI": 50.0,
+    "ESE": 18.2,
+    "RGD": 5.6
+   },
+   "composite": 39.7,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 25,
+    "industrial_usd_kwh": 0.07,
+    "saidi_hours": 0.9
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 99.3,
+    "GCI_inv": 0.7,
+    "EFF_SOV_EXT": 0.84333,
+    "ESC_inv": 15.7,
+    "KEY_SOV_tier": "A-EU"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 50.0,
+    "hhi": 0.5,
+    "n_providers": 2,
+    "n_regions": 2,
+    "provider_shares": {
+     "AWS": 0.5,
+     "Azure": 0.5
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 66.7,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": 55.7,
+     "SubmarineMap": 30.6,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 82.5,
+    "ree_stress_2026": 91.5,
+    "regions": 2.0,
+    "providers": 2.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 38.9,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "TWN": {
+   "name": "Taiwan",
+   "axes": {
+    "WSE": null,
+    "CSE": 15.3,
+    "REE": 63.1,
+    "FPE": 36.1,
+    "ODI": 50.0,
+    "ESE": 41.1,
+    "RGD": 5.6
+   },
+   "composite": null,
+   "composite_status": "EPIS",
+   "coverage": 0.7,
+   "big_flags": [
+    "WSE"
+   ],
+   "ese_components": {
+    "carbon_gco2_kwh": 560,
+    "industrial_usd_kwh": 0.11,
+    "saidi_hours": 0.3
+   },
+   "fsqca_conditions": {
+    "GCI_2024": null,
+    "GCI_inv": null,
+    "EFF_SOV_EXT": 0.62467,
+    "ESC_inv": 37.5,
+    "KEY_SOV_tier": "E-SI"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 50.0,
+    "hhi": 0.5,
+    "n_providers": 2,
+    "n_regions": 2,
+    "provider_shares": {
+     "AWS": 0.5,
+     "GCP": 0.5
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": true,
+    "odi_hhi_az_weighted": 50.0
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 66.7,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 15.3,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 2.0,
+    "providers": 2.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 75.2,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "USA": {
+   "name": "United States",
+   "axes": {
+    "WSE": 52.1,
+    "CSE": 100.0,
+    "REE": 55.5,
+    "FPE": 35.7,
+    "ODI": 36.8,
+    "ESE": 43.1,
+    "RGD": 100.0
+   },
+   "composite": 68.2,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 370,
+    "industrial_usd_kwh": 0.08,
+    "saidi_hours": 5.5
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 99.9,
+    "GCI_inv": 0.1,
+    "EFF_SOV_EXT": 0.87,
+    "ESC_inv": 13.0,
+    "KEY_SOV_tier": "B-5E"
+   },
+   "csove": {
+    "claim": null,
+    "verify": null,
+    "gap": null,
+    "tier": null
+   },
+   "odi_continuous": {
+    "odi_hhi": 36.8,
+    "hhi": 0.3684,
+    "n_providers": 3,
+    "n_regions": 19,
+    "provider_shares": {
+     "Azure": 0.4737,
+     "GCP": 0.3158,
+     "AWS": 0.2105
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 33.3,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 100.0,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 55.5,
+    "ree_stress_2026": 62.5,
+    "regions": 19.0,
+    "providers": 3.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 69.9,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  },
+  "ZAF": {
+   "name": "South Africa",
+   "axes": {
+    "WSE": 83.4,
+    "CSE": 9.7,
+    "REE": 63.1,
+    "FPE": 27.9,
+    "ODI": 28.0,
+    "ESE": 75.1,
+    "RGD": 22.2
+   },
+   "composite": 43.9,
+   "composite_status": "DORM",
+   "coverage": 1.0,
+   "big_flags": [],
+   "ese_components": {
+    "carbon_gco2_kwh": 700,
+    "industrial_usd_kwh": 0.115,
+    "saidi_hours": 100.0
+   },
+   "fsqca_conditions": {
+    "GCI_2024": 86.2,
+    "GCI_inv": 13.8,
+    "EFF_SOV_EXT": 0.63533,
+    "ESC_inv": 36.5,
+    "KEY_SOV_tier": "D-EM"
+   },
+   "csove": {
+    "claim": 62.0,
+    "verify": 55.0,
+    "gap": 58.0,
+    "tier": "EPIS",
+    "tier_rule": "INFR>=75; EPIS 50-74.99; ACTIVE<50 (applied deterministically)"
+   },
+   "odi_continuous": {
+    "odi_hhi": 28.0,
+    "hhi": 0.28,
+    "n_providers": 4,
+    "n_regions": 5,
+    "provider_shares": {
+     "Azure": 0.4,
+     "AWS": 0.2,
+     "GCP": 0.2,
+     "OCI": 0.2
+    },
+    "weighting": "one unit per active cloud region",
+    "az_weighted_available": false
+   },
+   "audit": {
+    "ODI_source": "continuous",
+    "ODI_ordinal_rule": "100*(4-n_providers)/3, 4-level count proxy",
+    "ODI_ordinal_value": 0.0,
+    "ODI_ordinal_manual_override": false,
+    "source_row": "v8_qesis_country_scores.csv",
+    "cse_components": {
+     "EMODnet": null,
+     "SubmarineMap": 9.7,
+     "rule": "0.6*EMO + 0.4*SCM; non-EU = SCM"
+    },
+    "ree_base_2026": 63.1,
+    "ree_stress_2026": 70.2,
+    "regions": 5.0,
+    "providers": 4.0
+   },
+   "legacy_v8_0": {
+    "composite_published": 66.4,
+    "source_column": "QESIS Theory",
+    "status": "SUPERSEDED: stale axis vintage, not reproducible from v8 axes"
+   }
+  }
+ },
+ "epis_findings": [
+  {
+   "iso3": "HKG",
+   "name": "Hong Kong",
+   "coverage": 0.7,
+   "missing_weighted_axes": [
+    "WSE"
+   ],
+   "finding": "Composite withheld under BIG. Coverage 0.70 < 0.75; axes ['WSE'] absent.",
+   "withholding_cause": "SOURCE_RESOLUTION",
+   "cause_statement": "Aqueduct 4.0 catchment resolution does not resolve a city-territory of this extent; no WSE value exists at source."
+  },
+  {
+   "iso3": "SGP",
+   "name": "Singapore",
+   "coverage": 0.7,
+   "missing_weighted_axes": [
+    "WSE"
+   ],
+   "finding": "Composite withheld under BIG. Coverage 0.70 < 0.75; axes ['WSE'] absent.",
+   "withholding_cause": "SOURCE_RESOLUTION",
+   "cause_statement": "As with Hong Kong: a city-state with no resolvable catchment at the source's grid resolution; no WSE value exists at source."
+  },
+  {
+   "iso3": "TWN",
+   "name": "Taiwan",
+   "coverage": 0.7,
+   "missing_weighted_axes": [
+    "WSE"
+   ],
+   "finding": "Composite withheld under BIG. Coverage 0.70 < 0.75; axes ['WSE'] absent.",
+   "withholding_cause": "SOURCE_POLITICAL_COVERAGE",
+   "cause_statement": "Aqueduct 4.0 does not publish a separate entry for Taiwan owing to its contested status in the source's territorial schema."
+  }
+ ],
+ "uncertainty_ledger": {
+  "generated": true,
+  "note": "Every known limitation of this vintage, derived from the index at build time. Read it before citing anything.",
+  "by_severity": {
+   "high": 2,
+   "medium": 4,
+   "low": 2
+  },
+  "entries": [
+   {
+    "id": "U-01",
+    "severity": "high",
+    "domain": "coverage",
+    "statement": "3 of 35 states carry no composite: HKG, SGP, TWN. Water stress is absent and coverage falls to 0.70 against the declared 0.75 threshold. The absence has two distinct causes, published per state as withholding_cause.",
+    "effect": "Those states cannot be ranked or compared on composite.",
+    "remedy": "Scoped as permanently out of coverage against Aqueduct 4.0 rather than pending. HKG and SGP carry SOURCE_RESOLUTION: no WSE value exists at source for a catchment of that extent, so no amount of access produces one. TWN carries SOURCE_POLITICAL_COVERAGE: the source's territorial schema does not publish a separate entry. Reopening this requires a different water-stress source with city-territory resolution and its own territorial schema, which would be a new axis input and not a gap-fill.",
+    "scope_status": "PERMANENT against the current source",
+    "causes": {
+     "HKG": "SOURCE_RESOLUTION",
+     "SGP": "SOURCE_RESOLUTION",
+     "TWN": "SOURCE_POLITICAL_COVERAGE"
+    },
+    "authority": "C-02 and Phase 1 exit criterion 6, remediation spec 2026-08-01"
+   },
+   {
+    "id": "U-02",
+    "severity": "high",
+    "domain": "configurational",
+    "statement": "The published fsQCA is not a calibration of the published axes. Five independent violations are recorded as D-103: identical raw values with divergent fuzzy membership, an inverted order between GBR and DEU on WSE, a near-constant condition present in every sufficient path, solution statistics that are internally inconsistent, and an outcome variable that contradicts the index it is meant to explain.",
+    "effect": "Pathway memberships, solution statistics and necessity results in vintages through v8.4 are not derived from the axes published beside them. The reported consistency of 1.000 on all three paths is an artefact of the near-constant condition, not a result.",
+    "remedy": "Re-run complete, and the necessity claim is no longer withheld pending a computation. The computation was run and the claim did not survive it. REE returns necessity consistency 0.7033 with Relevance of Necessity 0.5766 and coverage of necessity 0.5763, holds above 0.5 in 29 of 32 cases, and scores 0.7268 against the negated outcome, which is higher than it scores against the outcome itself. The gate returns TRIVIAL. Publish the four measures rather than a bare consistency figure, and withdraw the necessity claim rather than restating it at a lower number.",
+    "supersedes_note": "Through v8.3 this entry read as affecting only the HYPER condition's calibration against the ordinal ODI. That understated it: HYPER is one of five violations and not the most serious. Through v8.4 the claim was described as withheld pending a re-run, which invited the reading that a number was still owed. No number is owed. See errata D-103.",
+    "authority": "D-103, remediation spec 2026-08-01; necessity gate added 2026-08-01 (Relevance of Necessity, coverage of necessity, prevalence, negated outcome)"
+   },
+   {
+    "id": "U-03",
+    "severity": "medium",
+    "domain": "fidelity",
+    "statement": "Fidelity is computed for 3 of 35 states (DEU, ESP, GBR).",
+    "effect": "Structural Lack is unavailable for the rest of the sample, so no fidelity ranking exists.",
+    "remedy": "Extend the Bhattacharyya computation to the full sample or state the three-state scope wherever fidelity is cited."
+   },
+   {
+    "id": "U-04",
+    "severity": "medium",
+    "domain": "measurement",
+    "statement": "Availability-zone counts are missing for 27 of 35 states, so the ODI Herfindahl is weighted one unit per active cloud region rather than by capacity.",
+    "effect": "Operator concentration is measured by region count, which treats a one-zone and a six-zone region alike.",
+    "remedy": "Complete intra_region_fault_domains in cloud_regions_master.csv; the capacity-weighted value is already published where the source records it."
+   },
+   {
+    "id": "U-05",
+    "severity": "medium",
+    "domain": "scope",
+    "statement": "FPE, ESE are published per state and enter no composite (D-044).",
+    "effect": "The headline number omits the only fully component-audited axis (ESE) and the platform-exposure axis (FPE).",
+    "remedy": "Derive a weight from something, or keep stating the exclusion wherever the composite is presented. Do not assert a weight."
+   },
+   {
+    "id": "U-06",
+    "severity": "medium",
+    "domain": "scope",
+    "statement": "No semiconductor axis exists. The February 2026 roadmap named semiconductor capacity as the Infrastructure Pillar. Scoped as a declared roadmap item, target vintage v9.0, 2026-12-31, contingent on identifying a 35-state fabrication-capacity source. Until that date the roadmap claim is stated as pending, not delivered.",
+    "effect": "Compute-fabrication dependency is unmeasured. The roadmap claim is scoped rather than unsupported: it carries a target vintage, a date and the condition that would let it ship.",
+    "remedy": "Identify a 35-state fabrication-capacity source before 2026-12-31 and derive a weight, or record the item as retired on that date. An undated roadmap item is indistinguishable from an abandoned one.",
+    "target_vintage": "v9.0",
+    "target_date": "2026-12-31",
+    "status": "PENDING",
+    "contingent_on": "a 35-state fabrication-capacity source",
+    "authority": "C-05, remediation spec 2026-08-01"
+   },
+   {
+    "id": "U-07",
+    "severity": "low",
+    "domain": "lineage",
+    "statement": "The v8.0 ordinal ODI carried four manual overrides (NLD, HKG, KOR, SGP), each one step below its own stated rule, recorded in no export.",
+    "effect": "Any analysis reproducing the v8.0 ODI from its documented rule will disagree on those four states.",
+    "remedy": "Superseded by D-045. Retained here so the v8.0 discrepancy is explainable rather than mysterious."
+   },
+   {
+    "id": "U-08",
+    "severity": "low",
+    "domain": "measurement",
+    "statement": "CSE composes EMODnet and SubmarineMap at 0.6/0.4 for EU states and uses SubmarineMap alone elsewhere.",
+    "effect": "The axis is not constructed identically inside and outside the EU, so cross-region CSE comparisons carry a method difference.",
+    "remedy": "State the split wherever CSE is compared across regions."
+   }
+  ]
+ },
+ "coupling": {
+  "global": {
+   "n": 32,
+   "CR": 0.124,
+   "S_nats": 1.57,
+   "dominant_eigenmode": 0.4,
+   "frobenius": 1.698,
+   "matrix": {
+    "WSE": {
+     "WSE": 1.0,
+     "CSE": 0.07,
+     "REE": -0.259,
+     "FPE": -0.211,
+     "ODI": -0.179,
+     "ESE": 0.36
+    },
+    "CSE": {
+     "WSE": 0.07,
+     "CSE": 1.0,
+     "REE": 0.114,
+     "FPE": -0.095,
+     "ODI": -0.072,
+     "ESE": 0.137
+    },
+    "REE": {
+     "WSE": -0.259,
+     "CSE": 0.114,
+     "REE": 1.0,
+     "FPE": 0.197,
+     "ODI": 0.245,
+     "ESE": -0.281
+    },
+    "FPE": {
+     "WSE": -0.211,
+     "CSE": -0.095,
+     "REE": 0.197,
+     "FPE": 1.0,
+     "ODI": 0.783,
+     "ESE": -0.385
+    },
+    "ODI": {
+     "WSE": -0.179,
+     "CSE": -0.072,
+     "REE": 0.245,
+     "FPE": 0.783,
+     "ODI": 1.0,
+     "ESE": -0.423
+    },
+    "ESE": {
+     "WSE": 0.36,
+     "CSE": 0.137,
+     "REE": -0.281,
+     "FPE": -0.385,
+     "ODI": -0.423,
+     "ESE": 1.0
+    }
+   },
+   "axes": [
+    "WSE",
+    "CSE",
+    "REE",
+    "FPE",
+    "ODI",
+    "ESE"
+   ]
+  },
+  "core": {
+   "n": 26,
+   "CR": 0.176,
+   "S_nats": 1.476,
+   "dominant_eigenmode": 0.472,
+   "frobenius": 2.126,
+   "matrix": {
+    "WSE": {
+     "WSE": 1.0,
+     "CSE": 0.089,
+     "REE": -0.16,
+     "FPE": -0.49,
+     "ODI": -0.509,
+     "ESE": 0.576
+    },
+    "CSE": {
+     "WSE": 0.089,
+     "CSE": 1.0,
+     "REE": 0.138,
+     "FPE": -0.105,
+     "ODI": -0.148,
+     "ESE": 0.099
+    },
+    "REE": {
+     "WSE": -0.16,
+     "CSE": 0.138,
+     "REE": 1.0,
+     "FPE": 0.295,
+     "ODI": 0.387,
+     "ESE": -0.304
+    },
+    "FPE": {
+     "WSE": -0.49,
+     "CSE": -0.105,
+     "REE": 0.295,
+     "FPE": 1.0,
+     "ODI": 0.755,
+     "ESE": -0.445
+    },
+    "ODI": {
+     "WSE": -0.509,
+     "CSE": -0.148,
+     "REE": 0.387,
+     "FPE": 0.755,
+     "ODI": 1.0,
+     "ESE": -0.485
+    },
+    "ESE": {
+     "WSE": 0.576,
+     "CSE": 0.099,
+     "REE": -0.304,
+     "FPE": -0.445,
+     "ODI": -0.485,
+     "ESE": 1.0
+    }
+   },
+   "axes": [
+    "WSE",
+    "CSE",
+    "REE",
+    "FPE",
+    "ODI",
+    "ESE"
+   ]
+  },
+  "excluded_from_global": [
+   "HKG",
+   "SGP",
+   "TWN"
+  ],
+  "excluded_from_core": [
+   "ARE",
+   "BHR",
+   "IDN",
+   "MYS",
+   "QAT",
+   "SAU"
+  ],
+  "exclusion_rule": "The global matrix requires a complete vector over the six coupling axes. The states omitted are exactly those carrying a BIG coverage flag, not a discretionary selection.",
+  "interpretation": "Substrate entanglement is geopolitical, not universal: energy-rich states decouple via cheap, reliable, carbon-heavy power; coupling concentrates in the import-dependent core.",
+  "derivation": "Recomputed at build time from the published axes. rho = C/6 trace-normalised; CR = 1 - S(rho)/ln 6. Implementation verified against the published v8.0 values before use.",
+  "odi_source": "continuous",
+  "change_note": "ODI now carries the continuous Herfindahl measure, so these correlations differ from the v8.0 published block, which was computed on the ordinal proxy. v8.0 reported global CR 0.11 and core 0.163.",
+  "construct_validity_warning": "The FPE-ODI cell is definitional (FPE is 0.6*HHI, ODI is 100*HHI). Independent-measurement axes are WSE, CSE, REE and ESE only; their intercorrelations are the interpretable structure."
+ },
+ "fsqca": {
+  "model": "WSE, CABLE, REE, HYPER, ESC_inv, GCI_inv -> HIGH_SOV_VULN (n=32; freq>=1; incl>=0.80; conservative; one absorption pass)",
+  "conditions_source": {
+   "WSE/CABLE/REE/HYPER": "axes WSE, CSE, REE, ODI",
+   "ESC_inv": "100*(1 - EFF_SOV_EXT); per country under fsqca_conditions",
+   "GCI_inv": "100 - GCI_2024; per country under fsqca_conditions",
+   "note": "Both previously unqueryable (gap G2); exposed from v8.1."
+  },
+  "outcome_derivation": "Calibrated from the published composite. The v6.6 outcome was not derived from the index it was meant to explain and gave DEU, ESP and GBR one shared value of 0.99 (D-103 violation E).",
+  "calibration": {
+   "rule": "Ragin direct method, two-sided logistic, sample percentiles 80/50/20",
+   "anchors": {
+    "WSE": {
+     "x_in": 83.4,
+     "x_cross": 44.2,
+     "x_out": 19.0
+    },
+    "CABLE": {
+     "x_in": 39.7,
+     "x_cross": 19.45,
+     "x_out": 6.9
+    },
+    "REE": {
+     "x_in": 84.1,
+     "x_cross": 63.1,
+     "x_out": 55.5
+    },
+    "HYPER": {
+     "x_in": 55.6,
+     "x_cross": 43.75,
+     "x_out": 28.0
+    },
+    "ESC_inv": {
+     "x_in": 36.5,
+     "x_cross": 20.5,
+     "x_out": 15.7
+    },
+    "GCI_inv": {
+     "x_in": 6.5,
+     "x_cross": 1.8,
+     "x_out": 0.0
+    },
+    "HIGH_SOV_VULN": {
+     "x_in": 49.1,
+     "x_cross": 42.65,
+     "x_out": 32.5
+    }
+   },
+   "declared_because": "The terms are anchor-sensitive. A sensitivity run at fixed 75/50/25 reproduces the v6.6 trivial-driver failure through REE, so anchors are part of the result rather than a setting."
+  },
+  "sample": {
+   "n": 32,
+   "excluded": [
+    "HKG",
+    "SGP",
+    "TWN"
+   ],
+   "exclusion_rule": "States withheld under BIG carry no composite and are excluded, never imputed (D-007). Causes are published under withholding_causes."
+  },
+  "solution": {
+   "type": "conservative",
+   "sufficient_configurations": 10,
+   "consistency": 0.9048,
+   "coverage": 0.5807,
+   "terms": [
+    "CABLE * REE * HYPER * ~ESC_inv * GCI_inv",
+    "WSE * REE * ~HYPER * ESC_inv * ~GCI_inv",
+    "WSE * ~CABLE * REE * ESC_inv * GCI_inv",
+    "WSE * ~CABLE * REE * ~HYPER * ESC_inv",
+    "WSE * CABLE * ~HYPER * ~ESC_inv * ~GCI_inv",
+    "WSE * CABLE * ~REE * ~HYPER * ~ESC_inv",
+    "WSE * CABLE * REE * ESC_inv * ~GCI_inv",
+    "WSE * CABLE * REE * ~HYPER * ~GCI_inv"
+   ],
+   "per_path": [
+    {
+     "expression": "~WSE * CABLE * REE * HYPER * ~ESC_inv * GCI_inv",
+     "raw_consistency": 0.8841,
+     "pri": 0.7455,
+     "raw_coverage": 0.1043,
+     "n_cases": 1,
+     "pri_flag": "below the 0.75 working convention",
+     "consistency_pri_gap": 0.1386
+    },
+    {
+     "expression": "WSE * ~CABLE * REE * ~HYPER * ESC_inv * ~GCI_inv",
+     "raw_consistency": 0.8613,
+     "pri": 0.6727,
+     "raw_coverage": 0.1143,
+     "n_cases": 1,
+     "pri_flag": "below the 0.75 working convention",
+     "consistency_pri_gap": 0.1886
+    },
+    {
+     "expression": "WSE * ~CABLE * REE * ~HYPER * ESC_inv * GCI_inv",
+     "raw_consistency": 0.9347,
+     "pri": 0.8499,
+     "raw_coverage": 0.1586,
+     "n_cases": 3,
+     "pri_flag": "clears the 0.75 working convention",
+     "consistency_pri_gap": 0.0848
+    },
+    {
+     "expression": "WSE * ~CABLE * REE * HYPER * ESC_inv * GCI_inv",
+     "raw_consistency": 0.9535,
+     "pri": 0.9187,
+     "raw_coverage": 0.1157,
+     "n_cases": 2,
+     "pri_flag": "clears the 0.75 working convention",
+     "consistency_pri_gap": 0.0348
+    },
+    {
+     "expression": "WSE * CABLE * ~REE * ~HYPER * ~ESC_inv * ~GCI_inv",
+     "raw_consistency": 0.9322,
+     "pri": 0.8534,
+     "raw_coverage": 0.109,
+     "n_cases": 1,
+     "pri_flag": "clears the 0.75 working convention",
+     "consistency_pri_gap": 0.0788
+    },
+    {
+     "expression": "WSE * CABLE * ~REE * ~HYPER * ~ESC_inv * GCI_inv",
+     "raw_consistency": 0.8273,
+     "pri": 0.491,
+     "raw_coverage": 0.1016,
+     "n_cases": 1,
+     "pri_flag": "DISQUALIFYING: PRI below 0.50",
+     "consistency_pri_gap": 0.3363
+    },
+    {
+     "expression": "WSE * CABLE * REE * ~HYPER * ~ESC_inv * ~GCI_inv",
+     "raw_consistency": 0.9179,
+     "pri": 0.8334,
+     "raw_coverage": 0.1477,
+     "n_cases": 1,
+     "pri_flag": "clears the 0.75 working convention",
+     "consistency_pri_gap": 0.0845
+    },
+    {
+     "expression": "WSE * CABLE * REE * ~HYPER * ESC_inv * ~GCI_inv",
+     "raw_consistency": 0.8426,
+     "pri": 0.6488,
+     "raw_coverage": 0.1218,
+     "n_cases": 2,
+     "pri_flag": "below the 0.75 working convention",
+     "consistency_pri_gap": 0.1938
+    },
+    {
+     "expression": "WSE * CABLE * REE * HYPER * ~ESC_inv * GCI_inv",
+     "raw_consistency": 0.9568,
+     "pri": 0.9179,
+     "raw_coverage": 0.1193,
+     "n_cases": 1,
+     "pri_flag": "clears the 0.75 working convention",
+     "consistency_pri_gap": 0.0389
+    },
+    {
+     "expression": "WSE * CABLE * REE * HYPER * ESC_inv * ~GCI_inv",
+     "raw_consistency": 0.9602,
+     "pri": 0.9371,
+     "raw_coverage": 0.1232,
+     "n_cases": 2,
+     "pri_flag": "clears the 0.75 working convention",
+     "consistency_pri_gap": 0.0231
+    }
+   ],
+   "pri_note": "PRI is published beside raw consistency per path because the two diverge exactly where the result is weakest. A large gap means the path is consistent with the outcome and with its negation at once, which is a simultaneous subset relation rather than a finding. PRI below 0.50 disqualifies a path; 0.75 is the working convention.",
+   "suite": {
+    "complex": {
+     "solution_type": "complex",
+     "terms": [
+      "-11101",
+      "1-1010",
+      "101-11",
+      "11-000",
+      "11000-",
+      "111-10"
+     ],
+     "expressions": [
+      "CABLE * REE * HYPER * ~ESC_inv * GCI_inv",
+      "WSE * REE * ~HYPER * ESC_inv * ~GCI_inv",
+      "WSE * ~CABLE * REE * ESC_inv * GCI_inv",
+      "WSE * CABLE * ~HYPER * ~ESC_inv * ~GCI_inv",
+      "WSE * CABLE * ~REE * ~HYPER * ~ESC_inv",
+      "WSE * CABLE * REE * ESC_inv * ~GCI_inv"
+     ],
+     "per_term": [
+      {
+       "term": "-11101",
+       "expression": "CABLE * REE * HYPER * ~ESC_inv * GCI_inv",
+       "consistency": 0.9155,
+       "coverage": 0.1481,
+       "pri": 0.8556
+      },
+      {
+       "term": "1-1010",
+       "expression": "WSE * REE * ~HYPER * ESC_inv * ~GCI_inv",
+       "consistency": 0.8072,
+       "coverage": 0.1478,
+       "pri": 0.5887
+      },
+      {
+       "term": "101-11",
+       "expression": "WSE * ~CABLE * REE * ESC_inv * GCI_inv",
+       "consistency": 0.9514,
+       "coverage": 0.2167,
+       "pri": 0.9104
+      },
+      {
+       "term": "11-000",
+       "expression": "WSE * CABLE * ~HYPER * ~ESC_inv * ~GCI_inv",
+       "consistency": 0.9361,
+       "coverage": 0.1938,
+       "pri": 0.8851
+      },
+      {
+       "term": "11000-",
+       "expression": "WSE * CABLE * ~REE * ~HYPER * ~ESC_inv",
+       "consistency": 0.8686,
+       "coverage": 0.1403,
+       "pri": 0.7241
+      },
+      {
+       "term": "111-10",
+       "expression": "WSE * CABLE * REE * ESC_inv * ~GCI_inv",
+       "consistency": 0.8926,
+       "coverage": 0.1891,
+       "pri": 0.8168
+      }
+     ],
+     "consistency": 0.9048,
+     "coverage": 0.5807,
+     "pri": 0.8537,
+     "remainders_used": 0
+    },
+    "intermediate": {
+     "solution_type": "intermediate",
+     "produced": false,
+     "reason": "No directional expectations declared. An intermediate solution is the complex solution plus the logical remainders that theory says are plausible, so it cannot be computed without that theory. Declare directional_expectations per condition to produce it.",
+     "coverage": null,
+     "consistency": null
+    },
+    "parsimonious": {
+     "solution_type": "parsimonious",
+     "terms": [
+      "---010",
+      "-1--01",
+      "1----1",
+      "11----"
+     ],
+     "expressions": [
+      "~HYPER * ESC_inv * ~GCI_inv",
+      "CABLE * ~ESC_inv * GCI_inv",
+      "WSE * GCI_inv",
+      "WSE * CABLE"
+     ],
+     "per_term": [
+      {
+       "term": "---010",
+       "expression": "~HYPER * ESC_inv * ~GCI_inv",
+       "consistency": 0.6757,
+       "coverage": 0.1648,
+       "pri": 0.4218
+      },
+      {
+       "term": "-1--01",
+       "expression": "CABLE * ~ESC_inv * GCI_inv",
+       "consistency": 0.8226,
+       "coverage": 0.2049,
+       "pri": 0.6715
+      },
+      {
+       "term": "1----1",
+       "expression": "WSE * GCI_inv",
+       "consistency": 0.7937,
+       "coverage": 0.4003,
+       "pri": 0.6972
+      },
+      {
+       "term": "11----",
+       "expression": "WSE * CABLE",
+       "consistency": 0.9086,
+       "coverage": 0.4573,
+       "pri": 0.8686
+      }
+     ],
+     "consistency": 0.7961,
+     "coverage": 0.7032,
+     "pri": 0.7254,
+     "remainders_used": 43
+    },
+    "directional_expectations": null,
+    "coverage_ordering": {
+     "parsimonious": 0.7032,
+     "intermediate": null,
+     "complex": 0.5807,
+     "assertion": "coverage(parsimonious) >= coverage(complex)",
+     "holds": true,
+     "note": "Two-term check only: no intermediate solution was produced, because no directional expectations were declared."
+    }
+   },
+   "limit": "The complex and parsimonious solutions are computed. The intermediate solution is not, because it requires declared directional expectations, which are a theoretical input rather than a computed one. Defaulting them would publish a theoretical claim as a result.",
+   "v6_6_reporting_error": "v6.6 reported intermediate 0.920 against parsimonious 0.76. Coverage cannot fall as logical remainders are added, because each solution is a superset of the one below it, so no single truth table can produce that pair. It is a reporting error. The assertion that catches it is now in the pipeline and holds on this run: parsimonious 0.7032 against complex 0.5807.",
+   "pri_erratum": {
+    "decision": "D-134",
+    "recorded": "2026-09-17",
+    "withdrawn_from": [
+     "data/qesis_v8.json fsqca.solution.per_path[].pri, vintages v8.5 (2026-08-01) through v9.0 (2026-08-13)",
+     "data/qesis_v8.json fsqca.solution.suite.complex.pri and .parsimonious.pri, and their per_term[].pri, same vintages"
+    ],
+    "finding": "qesis_agents/fsqca.py::consistency_coverage subtracted min(X, 1-Y), the membership in X AND ~Y, where the defined measure subtracts min(X, Y, 1-Y), the membership in X AND Y AND ~Y (Ragin 2008; QCA::pof; SetMethods::QCAfit). Every PRI served through v9.0 was therefore lower than the defined measure. No consistency, coverage, term, anchor, necessity measure, sensitivity figure or composite is affected; the flag class changes on one path.",
+    "formula_superseded": "PRI = (sum min(X,Y) - sum min(X,1-Y)) / (sum X - sum min(X,1-Y))",
+    "formula_applied": "PRI = (sum min(X,Y) - sum min(X,Y,1-Y)) / (sum X - sum min(X,Y,1-Y))",
+    "per_path": [
+     {
+      "expression": "~WSE * CABLE * REE * HYPER * ~ESC_inv * GCI_inv",
+      "withdrawn_pri": 0.6587,
+      "superseding_pri": 0.7455,
+      "withdrawn_flag": "below the 0.75 working convention",
+      "superseding_flag": "below the 0.75 working convention",
+      "flag_changed": false
+     },
+     {
+      "expression": "WSE * ~CABLE * REE * ~HYPER * ESC_inv * ~GCI_inv",
+      "withdrawn_pri": 0.5804,
+      "superseding_pri": 0.6727,
+      "withdrawn_flag": "below the 0.75 working convention",
+      "superseding_flag": "below the 0.75 working convention",
+      "flag_changed": false
+     },
+     {
+      "expression": "WSE * ~CABLE * REE * ~HYPER * ESC_inv * GCI_inv",
+      "withdrawn_pri": 0.8234,
+      "superseding_pri": 0.8499,
+      "withdrawn_flag": "clears the 0.75 working convention",
+      "superseding_flag": "clears the 0.75 working convention",
+      "flag_changed": false
+     },
+     {
+      "expression": "WSE * ~CABLE * REE * HYPER * ESC_inv * GCI_inv",
+      "withdrawn_pri": 0.9115,
+      "superseding_pri": 0.9187,
+      "withdrawn_flag": "clears the 0.75 working convention",
+      "superseding_flag": "clears the 0.75 working convention",
+      "flag_changed": false
+     },
+     {
+      "expression": "WSE * CABLE * ~REE * ~HYPER * ~ESC_inv * ~GCI_inv",
+      "withdrawn_pri": 0.8282,
+      "superseding_pri": 0.8534,
+      "withdrawn_flag": "clears the 0.75 working convention",
+      "superseding_flag": "clears the 0.75 working convention",
+      "flag_changed": false
+     },
+     {
+      "expression": "WSE * CABLE * ~REE * ~HYPER * ~ESC_inv * GCI_inv",
+      "withdrawn_pri": 0.3032,
+      "superseding_pri": 0.491,
+      "withdrawn_flag": "DISQUALIFYING: PRI below 0.50",
+      "superseding_flag": "DISQUALIFYING: PRI below 0.50",
+      "flag_changed": false
+     },
+     {
+      "expression": "WSE * CABLE * REE * ~HYPER * ~ESC_inv * ~GCI_inv",
+      "withdrawn_pri": 0.8001,
+      "superseding_pri": 0.8334,
+      "withdrawn_flag": "clears the 0.75 working convention",
+      "superseding_flag": "clears the 0.75 working convention",
+      "flag_changed": false
+     },
+     {
+      "expression": "WSE * CABLE * REE * ~HYPER * ESC_inv * ~GCI_inv",
+      "withdrawn_pri": 0.4587,
+      "superseding_pri": 0.6488,
+      "withdrawn_flag": "DISQUALIFYING: PRI below 0.50",
+      "superseding_flag": "below the 0.75 working convention",
+      "flag_changed": true
+     },
+     {
+      "expression": "WSE * CABLE * REE * HYPER * ~ESC_inv * GCI_inv",
+      "withdrawn_pri": 0.9106,
+      "superseding_pri": 0.9179,
+      "withdrawn_flag": "clears the 0.75 working convention",
+      "superseding_flag": "clears the 0.75 working convention",
+      "flag_changed": false
+     },
+     {
+      "expression": "WSE * CABLE * REE * HYPER * ESC_inv * ~GCI_inv",
+      "withdrawn_pri": 0.9328,
+      "superseding_pri": 0.9371,
+      "withdrawn_flag": "clears the 0.75 working convention",
+      "superseding_flag": "clears the 0.75 working convention",
+      "flag_changed": false
+     }
+    ],
+    "suite": {
+     "complex": {
+      "withdrawn_pri": 0.836,
+      "superseding_pri": 0.8537,
+      "per_term": [
+       {
+        "expression": "CABLE * REE * HYPER * ~ESC_inv * GCI_inv",
+        "withdrawn_pri": 0.8312,
+        "superseding_pri": 0.8556
+       },
+       {
+        "expression": "WSE * REE * ~HYPER * ESC_inv * ~GCI_inv",
+        "withdrawn_pri": 0.3759,
+        "superseding_pri": 0.5887
+       },
+       {
+        "expression": "WSE * ~CABLE * REE * ESC_inv * GCI_inv",
+        "withdrawn_pri": 0.9016,
+        "superseding_pri": 0.9104
+       },
+       {
+        "expression": "WSE * CABLE * ~HYPER * ~ESC_inv * ~GCI_inv",
+        "withdrawn_pri": 0.8702,
+        "superseding_pri": 0.8851
+       },
+       {
+        "expression": "WSE * CABLE * ~REE * ~HYPER * ~ESC_inv",
+        "withdrawn_pri": 0.6769,
+        "superseding_pri": 0.7241
+       },
+       {
+        "expression": "WSE * CABLE * REE * ESC_inv * ~GCI_inv",
+        "withdrawn_pri": 0.7758,
+        "superseding_pri": 0.8168
+       }
+      ]
+     },
+     "parsimonious": {
+      "withdrawn_pri": 0.6759,
+      "superseding_pri": 0.7254,
+      "per_term": [
+       {
+        "expression": "~HYPER * ESC_inv * ~GCI_inv",
+        "withdrawn_pri": 0.0,
+        "superseding_pri": 0.4218
+       },
+       {
+        "expression": "CABLE * ~ESC_inv * GCI_inv",
+        "withdrawn_pri": 0.5694,
+        "superseding_pri": 0.6715
+       },
+       {
+        "expression": "WSE * GCI_inv",
+        "withdrawn_pri": 0.651,
+        "superseding_pri": 0.6972
+       },
+       {
+        "expression": "WSE * CABLE",
+        "withdrawn_pri": 0.8538,
+        "superseding_pri": 0.8686
+       }
+      ]
+     }
+    },
+    "paths_whose_flag_changes": [
+     "WSE * CABLE * REE * ~HYPER * ESC_inv * ~GCI_inv"
+    ],
+    "gate": "scripts/verify_fsqca_pri.py (known-answer fixture; --selftest refuses the superseded formula)",
+    "evidence": "ops/analysis/D-134_pri_correction.json",
+    "reproduce": "scripts/rerun_fsqca_d103.py in sovereign-infra against this vintage's axes",
+    "note": "PRI is a sufficiency measure and takes no part in the D-109 necessity rule, so no necessity verdict moves with it.",
+    "evidence_sha256_of_index_analysed": "8009815e4c19132048bf285cf6622cc864e7bc090fc31627b09ce0145463647d"
+   }
+  },
+  "necessity": {
+   "WSE": {
+    "necessity_consistency": 0.7896,
+    "necessity_coverage": 0.8174
+   },
+   "~WSE": {
+    "necessity_consistency": 0.3449,
+    "necessity_coverage": 0.3598
+   },
+   "CABLE": {
+    "necessity_consistency": 0.6521,
+    "necessity_coverage": 0.7149
+   },
+   "~CABLE": {
+    "necessity_consistency": 0.4714,
+    "necessity_coverage": 0.4656
+   },
+   "REE": {
+    "necessity_consistency": 0.7033,
+    "necessity_coverage": 0.5763,
+    "erratum": {
+     "withdrawn_value": 0.916,
+     "withdrawn_from": [
+      "data/qesis_v8.json fsqca.necessity.REE, vintages through v8.4 (2026-08-01)",
+      "thesis section 4.5",
+      "ops/VINTAGE_LINEAGE.md and its JSON mirror",
+      "uncertainty ledger entry U-02"
+     ],
+     "superseding_value": 0.7033,
+     "verdict": "TRIVIAL",
+     "ground": "triviality, not threshold failure",
+     "why_not_threshold": "Under the sensitivity anchors REE returns consistency_N 0.9672, which is above 0.90. A withdrawal grounded on the 0.90 bar would be reversible by citing that regime. The disqualifying measure is Relevance of Necessity, below the 0.60 publishable bar under both regimes: 0.5766 primary and 0.195 sensitivity.",
+     "counterproof_negated_outcome": "REE returns necessity consistency 0.727 against the negated outcome against 0.703 against the outcome, so it tracks the absence of the result more closely than the result. Under the sensitivity anchors it is necessary for the outcome and its negation alike, which discriminates nothing.",
+     "prevalence": "Above the crossover in 29 of 32 cases under the primary anchors and 32 of 32 under the sensitivity anchors: a near-universal baseline state.",
+     "authority": "Schneider, C. Q., and Wagemann, C. (2012), ch. 5.",
+     "note": "PRI is a sufficiency measure and is not evidence for or against necessity. It appears in this block only under solution.per_path."
+    }
+   },
+   "~REE": {
+    "necessity_consistency": 0.4516,
+    "necessity_coverage": 0.6412
+   },
+   "HYPER": {
+    "necessity_consistency": 0.584,
+    "necessity_coverage": 0.5979
+   },
+   "~HYPER": {
+    "necessity_consistency": 0.4979,
+    "necessity_coverage": 0.5253
+   },
+   "ESC_inv": {
+    "necessity_consistency": 0.5999,
+    "necessity_coverage": 0.6573
+   },
+   "~ESC_inv": {
+    "necessity_consistency": 0.5146,
+    "necessity_coverage": 0.5085
+   },
+   "GCI_inv": {
+    "necessity_consistency": 0.454,
+    "necessity_coverage": 0.4972
+   },
+   "~GCI_inv": {
+    "necessity_consistency": 0.6447,
+    "necessity_coverage": 0.6374
+   }
+  },
+  "necessity_gate": {
+   "WSE": {
+    "condition": "WSE",
+    "consistency_N": 0.7896,
+    "coverage_N": 0.8174,
+    "relevance_of_necessity": 0.8446,
+    "cases_above_half": 16,
+    "n": 32,
+    "prevalence": 0.5,
+    "negated_outcome": {
+     "consistency_N": 0.3363,
+     "coverage_N": 0.3218,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": false
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "LABEL-DECLINED",
+    "reading": "Report the values and decline the necessity label: consistency_N 0.7896 below 0.9. D-109 is conjunctive, so one failing measure declines the label."
+   },
+   "~WSE": {
+    "condition": "~WSE",
+    "consistency_N": 0.3449,
+    "coverage_N": 0.3598,
+    "relevance_of_necessity": 0.6115,
+    "cases_above_half": 16,
+    "n": 32,
+    "prevalence": 0.5,
+    "negated_outcome": {
+     "consistency_N": 0.8092,
+     "coverage_N": 0.7805,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": true
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "TRIVIAL",
+    "reading": "~WSE scores 0.8092 against the negated outcome against 0.3449 against the outcome, so it tracks the negation at least as closely as the result. Report as trivial."
+   },
+   "CABLE": {
+    "condition": "CABLE",
+    "consistency_N": 0.6521,
+    "coverage_N": 0.7149,
+    "relevance_of_necessity": 0.7956,
+    "cases_above_half": 16,
+    "n": 32,
+    "prevalence": 0.5,
+    "negated_outcome": {
+     "consistency_N": 0.4148,
+     "coverage_N": 0.4205,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": false
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "LABEL-DECLINED",
+    "reading": "Report the values and decline the necessity label: consistency_N 0.6521 below 0.9. D-109 is conjunctive, so one failing measure declines the label."
+   },
+   "~CABLE": {
+    "condition": "~CABLE",
+    "consistency_N": 0.4714,
+    "coverage_N": 0.4656,
+    "relevance_of_necessity": 0.6277,
+    "cases_above_half": 16,
+    "n": 32,
+    "prevalence": 0.5,
+    "negated_outcome": {
+     "consistency_N": 0.7187,
+     "coverage_N": 0.6564,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": true
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "TRIVIAL",
+    "reading": "~CABLE scores 0.7187 against the negated outcome against 0.4714 against the outcome, so it tracks the negation at least as closely as the result. Report as trivial."
+   },
+   "REE": {
+    "condition": "REE",
+    "consistency_N": 0.7033,
+    "coverage_N": 0.5763,
+    "relevance_of_necessity": 0.5766,
+    "cases_above_half": 29,
+    "n": 32,
+    "prevalence": 0.9062,
+    "negated_outcome": {
+     "consistency_N": 0.7268,
+     "coverage_N": 0.5506,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": true
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "TRIVIAL",
+    "reading": "REE scores 0.7268 against the negated outcome against 0.7033 against the outcome, so it tracks the negation at least as closely as the result. Report as trivial."
+   },
+   "~REE": {
+    "condition": "~REE",
+    "consistency_N": 0.4516,
+    "coverage_N": 0.6412,
+    "relevance_of_necessity": 0.8285,
+    "cases_above_half": 3,
+    "n": 32,
+    "prevalence": 0.0938,
+    "negated_outcome": {
+     "consistency_N": 0.4407,
+     "coverage_N": 0.5787,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": false
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "LABEL-DECLINED",
+    "reading": "Report the values and decline the necessity label: consistency_N 0.4516 below 0.9. D-109 is conjunctive, so one failing measure declines the label."
+   },
+   "HYPER": {
+    "condition": "HYPER",
+    "consistency_N": 0.584,
+    "coverage_N": 0.5979,
+    "relevance_of_necessity": 0.707,
+    "cases_above_half": 16,
+    "n": 32,
+    "prevalence": 0.5,
+    "negated_outcome": {
+     "consistency_N": 0.5134,
+     "coverage_N": 0.486,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": false
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "LABEL-DECLINED",
+    "reading": "Report the values and decline the necessity label: consistency_N 0.584 below 0.9; coverage_N 0.5979 below 0.6. D-109 is conjunctive, so one failing measure declines the label."
+   },
+   "~HYPER": {
+    "condition": "~HYPER",
+    "consistency_N": 0.4979,
+    "coverage_N": 0.5253,
+    "relevance_of_necessity": 0.6847,
+    "cases_above_half": 16,
+    "n": 32,
+    "prevalence": 0.5,
+    "negated_outcome": {
+     "consistency_N": 0.5752,
+     "coverage_N": 0.5611,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": true
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "TRIVIAL",
+    "reading": "~HYPER scores 0.5752 against the negated outcome against 0.4979 against the outcome, so it tracks the negation at least as closely as the result. Report as trivial."
+   },
+   "ESC_inv": {
+    "condition": "ESC_inv",
+    "consistency_N": 0.5999,
+    "coverage_N": 0.6573,
+    "relevance_of_necessity": 0.7639,
+    "cases_above_half": 16,
+    "n": 32,
+    "prevalence": 0.5,
+    "negated_outcome": {
+     "consistency_N": 0.4621,
+     "coverage_N": 0.4681,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": false
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "LABEL-DECLINED",
+    "reading": "Report the values and decline the necessity label: consistency_N 0.5999 below 0.9. D-109 is conjunctive, so one failing measure declines the label."
+   },
+   "~ESC_inv": {
+    "condition": "~ESC_inv",
+    "consistency_N": 0.5146,
+    "coverage_N": 0.5085,
+    "relevance_of_necessity": 0.6473,
+    "cases_above_half": 16,
+    "n": 32,
+    "prevalence": 0.5,
+    "negated_outcome": {
+     "consistency_N": 0.6617,
+     "coverage_N": 0.6046,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": true
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "TRIVIAL",
+    "reading": "~ESC_inv scores 0.6617 against the negated outcome against 0.5146 against the outcome, so it tracks the negation at least as closely as the result. Report as trivial."
+   },
+   "GCI_inv": {
+    "condition": "GCI_inv",
+    "consistency_N": 0.454,
+    "coverage_N": 0.4972,
+    "relevance_of_necessity": 0.6878,
+    "cases_above_half": 16,
+    "n": 32,
+    "prevalence": 0.5,
+    "negated_outcome": {
+     "consistency_N": 0.6033,
+     "coverage_N": 0.6109,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": true
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "TRIVIAL",
+    "reading": "GCI_inv scores 0.6033 against the negated outcome against 0.454 against the outcome, so it tracks the negation at least as closely as the result. Report as trivial."
+   },
+   "~GCI_inv": {
+    "condition": "~GCI_inv",
+    "consistency_N": 0.6447,
+    "coverage_N": 0.6374,
+    "relevance_of_necessity": 0.7134,
+    "cases_above_half": 16,
+    "n": 32,
+    "prevalence": 0.5,
+    "negated_outcome": {
+     "consistency_N": 0.5035,
+     "coverage_N": 0.4602,
+     "also_necessary_for_negation": false,
+     "no_better_than_negation": false
+    },
+    "thresholds": {
+     "consistency_N_publishable": 0.9,
+     "RoN_publishable": 0.6,
+     "RoN_trivial_below": 0.5,
+     "coverage_N_publishable": 0.6
+    },
+    "verdict": "LABEL-DECLINED",
+    "reading": "Report the values and decline the necessity label: consistency_N 0.6447 below 0.9. D-109 is conjunctive, so one failing measure declines the label."
+   }
+  },
+  "necessity_gate_method": "D-109, 2026-08-12. Necessity is decided by one conjunctive rule and the verdict is derived from the measures, never asserted alongside them. A condition is publishable as necessary only if consistency_N >= 0.90 AND Relevance of Necessity >= 0.60 AND coverage_N >= 0.60, and only if it does not track the negated outcome at least as closely as the outcome. RoN below 0.50 is reported as trivial. Otherwise the values are reported and the label is declined. Four measures are published per condition and per negation: consistency_N, coverage_N as sum(min(X,Y))/sum(X), Relevance of Necessity as sum(1-X)/sum(1-min(X,Y)), and the count of cases holding the condition above 0.5. Why conjunctive: consistency alone cannot establish necessity, because a condition held by almost every case is a superset of almost every outcome and scores high without carrying information (Schneider and Wagemann 2012, ch. 5). Under a bare consistency bar REE returns 0.9672 against the fixed 75/50/25 sensitivity anchors and would be relabelled necessary, readmitting the withdrawn section 4.5 claim through the sensitivity regime. RoN 0.195 is the only measure that refuses it. Supersedes the RoN-only rule, which labelled ~REE necessary at consistency_N 0.4516, a condition present in under half the outcome cases. That contradiction is recorded as CONC-2.",
+  "necessity_verdict": "No condition or negation is publishable as necessary under D-109. The highest consistency_N in the set is WSE at 0.7896, below the 0.90 bar, so the conjunctive rule is not reached by any condition. REE, published at 0.916 in thesis section 4.5, returns 0.7033 under the primary anchors with RoN 0.5766 and coverage_N 0.5763, and holds above 0.5 in 29 of 32 cases. It also scores 0.7268 against the negated outcome, higher than against the outcome, so it tracks the absence of the result more closely than the result. The sensitivity run is the demonstration: under fixed 75/50/25 anchors REE's consistency rises to 0.9672 while RoN falls to 0.195 and coverage_N to 0.389. The consistency figure rises precisely because the condition becomes near-constant, which is the artefact a bare threshold cannot show and the reason D-109 is conjunctive.",
+  "diagnostics": {
+   "near_constancy": {
+    "WSE": {
+     "stdev": 0.4012,
+     "min": 0.0064,
+     "max": 0.9851,
+     "share_above_0.8": 0.375,
+     "near_constant": false
+    },
+    "CABLE": {
+     "stdev": 0.4001,
+     "min": 0.0103,
+     "max": 1.0,
+     "share_above_0.8": 0.344,
+     "near_constant": false
+    },
+    "REE": {
+     "stdev": 0.2727,
+     "min": 0.05,
+     "max": 0.95,
+     "share_above_0.8": 0.375,
+     "near_constant": false
+    },
+    "HYPER": {
+     "stdev": 0.4098,
+     "min": 0.0292,
+     "max": 1.0,
+     "share_above_0.8": 0.5,
+     "near_constant": false
+    },
+    "ESC_inv": {
+     "stdev": 0.3894,
+     "min": 0.0099,
+     "max": 0.9993,
+     "share_above_0.8": 0.312,
+     "near_constant": false
+    },
+    "GCI_inv": {
+     "stdev": 0.3904,
+     "min": 0.05,
+     "max": 1.0,
+     "share_above_0.8": 0.281,
+     "near_constant": false
+    }
+   },
+   "present_in_every_sufficient_path": [],
+   "why_published": "A condition that is high almost everywhere and present in every path yields consistency 1.000 trivially. Publishing the diagnostic is what lets a reader separate a result from an artefact."
+  },
+  "sensitivity": {
+   "anchors": "fixed substantive 75/50/25",
+   "sufficient_configurations": 6,
+   "consistency": 0.8954,
+   "coverage": 0.6528,
+   "check_failed": "C_no_trivial_constant_driver",
+   "finding": "REE becomes near-constant and appears in every sufficient path, which is structurally the v6.6 failure arriving through a different condition."
+  },
+  "robustness": {
+   "protocol": "Oana and Schneider (2021), SetMethods 4.1 (rob.fit, rob.cases, rob.calibrange, rob.inclrange, rob.ncutrange)",
+   "status": "COMPUTED. All three families are computed on the complex solution (the D-103 initial solution) against the axes of the vintage this block supersedes; recorded as D-133.",
+   "decision": "D-133",
+   "analysed": {
+    "vintage": "v9.0 (2026-08-13)",
+    "index_sha256": "8009815e4c19132048bf285cf6622cc864e7bc090fc31627b09ce0145463647d"
+   },
+   "initial_solution": {
+    "solution_type": "complex (no logical remainders)",
+    "consistency": 0.9048,
+    "coverage": 0.5807,
+    "terms": [
+     "CABLE * REE * HYPER * ~ESC_inv * GCI_inv",
+     "WSE * REE * ~HYPER * ESC_inv * ~GCI_inv",
+     "WSE * ~CABLE * REE * ESC_inv * GCI_inv",
+     "WSE * CABLE * ~HYPER * ~ESC_inv * ~GCI_inv",
+     "WSE * CABLE * ~REE * ~HYPER * ~ESC_inv",
+     "WSE * CABLE * REE * ESC_inv * ~GCI_inv"
+    ],
+    "reproduction_check": "passed: engine complex 0.9048 / 0.5807 with the 6 expected terms; own membership recomputation agrees to 4 dp"
+   },
+   "test_set": {
+    "design": "one factor at a time from the declared perturbation space; every scan point except the IS point is a test solution",
+    "declared": 111,
+    "included": 111,
+    "excluded": 0,
+    "exclusion_rules": [
+     "empty solution (no truth-table row passes both cutoffs): excluded, mirroring minimize() failing in R and rob.inclrange breaking on try-error",
+     "infeasible anchors (non-distinct after the max/median/min fallback): excluded",
+     "test solutions identical to the IS are kept; they do not move minTS or maxTS"
+    ],
+    "consistency_threshold_values": [
+     0.7,
+     0.71,
+     0.72,
+     0.73,
+     0.74,
+     0.75,
+     0.76,
+     0.77,
+     0.78,
+     0.79,
+     0.81,
+     0.82,
+     0.83,
+     0.84,
+     0.85,
+     0.86,
+     0.87,
+     0.88,
+     0.89,
+     0.9,
+     0.91,
+     0.92,
+     0.93,
+     0.94,
+     0.95
+    ],
+    "frequency_cutoff_values": [
+     2,
+     3
+    ],
+    "calibration_anchor_scan": {
+     "p_in_values": [
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.85,
+      0.9,
+      0.95
+     ],
+     "p_out_values": [
+      0.05,
+      0.1,
+      0.15,
+      0.25,
+      0.3,
+      0.35,
+      0.4
+     ],
+     "crossover": "sample median"
+    }
+   },
+   "families": {
+    "sensitivity_ranges": {
+     "status": "COMPUTED",
+     "what": "Vary the calibration anchors, the raw consistency threshold and the frequency threshold, and report the range over which the solution holds rather than one point estimate.",
+     "anchor_regimes": "Two anchor regimes are run: sample percentiles 80/50/20 as primary and fixed substantive 75/50/25 as sensitivity. They disagree, and the disagreement is the finding: REE becomes near-constant under the fixed anchors and its necessity consistency rises from 0.703 to 0.967 while RoN falls from 0.577 to 0.195.",
+     "ranges_over_which_the_term_set_is_unchanged": {
+      "definition": "Contiguous interval around the initial value over which the complex solution's term set is identical to the IS term set (SetMethods setequal on the term list). A bound at the scan edge means no change was found inside the scan, the analogue of NA in rob.inclrange / rob.ncutrange / rob.calibrange.",
+      "raw_consistency_threshold": {
+       "initial_value": 0.8,
+       "lower_bound": 0.79,
+       "upper_bound": 0.82,
+       "lower_bound_is_edge_of_scan": false,
+       "upper_bound_is_edge_of_scan": false
+      },
+      "frequency_cutoff": {
+       "initial_value": 1,
+       "lower_bound": 1,
+       "upper_bound": 1,
+       "lower_bound_is_edge_of_scan": true,
+       "upper_bound_is_edge_of_scan": false
+      },
+      "calibration_anchors": {
+       "CABLE": {
+        "crossover_held_at": 19.45,
+        "x_in_percentile_position": {
+         "initial_value": 0.8,
+         "lower_bound": 0.65,
+         "upper_bound": 0.9,
+         "lower_bound_is_edge_of_scan": false,
+         "upper_bound_is_edge_of_scan": false
+        },
+        "x_out_percentile_position": {
+         "initial_value": 0.2,
+         "lower_bound": 0.05,
+         "upper_bound": 0.4,
+         "lower_bound_is_edge_of_scan": true,
+         "upper_bound_is_edge_of_scan": true
+        }
+       },
+       "ESC_inv": {
+        "crossover_held_at": 20.5,
+        "x_in_percentile_position": {
+         "initial_value": 0.8,
+         "lower_bound": 0.6,
+         "upper_bound": 0.9,
+         "lower_bound_is_edge_of_scan": true,
+         "upper_bound_is_edge_of_scan": false
+        },
+        "x_out_percentile_position": {
+         "initial_value": 0.2,
+         "lower_bound": 0.05,
+         "upper_bound": 0.4,
+         "lower_bound_is_edge_of_scan": true,
+         "upper_bound_is_edge_of_scan": true
+        }
+       },
+       "GCI_inv": {
+        "crossover_held_at": 1.8,
+        "x_in_percentile_position": {
+         "initial_value": 0.8,
+         "lower_bound": 0.6,
+         "upper_bound": 0.95,
+         "lower_bound_is_edge_of_scan": true,
+         "upper_bound_is_edge_of_scan": true
+        },
+        "x_out_percentile_position": {
+         "initial_value": 0.2,
+         "lower_bound": 0.05,
+         "upper_bound": 0.4,
+         "lower_bound_is_edge_of_scan": true,
+         "upper_bound_is_edge_of_scan": true
+        }
+       },
+       "HYPER": {
+        "crossover_held_at": 43.75,
+        "x_in_percentile_position": {
+         "initial_value": 0.8,
+         "lower_bound": 0.6,
+         "upper_bound": 0.8,
+         "lower_bound_is_edge_of_scan": true,
+         "upper_bound_is_edge_of_scan": false
+        },
+        "x_out_percentile_position": {
+         "initial_value": 0.2,
+         "lower_bound": 0.05,
+         "upper_bound": 0.4,
+         "lower_bound_is_edge_of_scan": true,
+         "upper_bound_is_edge_of_scan": true
+        }
+       },
+       "REE": {
+        "crossover_held_at": 63.1,
+        "x_in_percentile_position": {
+         "initial_value": 0.8,
+         "lower_bound": 0.6,
+         "upper_bound": 0.95,
+         "lower_bound_is_edge_of_scan": true,
+         "upper_bound_is_edge_of_scan": true
+        },
+        "x_out_percentile_position": {
+         "initial_value": 0.2,
+         "lower_bound": 0.05,
+         "upper_bound": 0.4,
+         "lower_bound_is_edge_of_scan": true,
+         "upper_bound_is_edge_of_scan": true
+        }
+       },
+       "WSE": {
+        "crossover_held_at": 44.2,
+        "x_in_percentile_position": {
+         "initial_value": 0.8,
+         "lower_bound": 0.6,
+         "upper_bound": 0.95,
+         "lower_bound_is_edge_of_scan": true,
+         "upper_bound_is_edge_of_scan": true
+        },
+        "x_out_percentile_position": {
+         "initial_value": 0.2,
+         "lower_bound": 0.15,
+         "upper_bound": 0.4,
+         "lower_bound_is_edge_of_scan": false,
+         "upper_bound_is_edge_of_scan": true
+        }
+       }
+      }
+     }
+    },
+    "fit_oriented_robustness": {
+     "status": "COMPUTED on the complex solution",
+     "what": "Compare parameters of fit across the test solutions: consistency, coverage and PRI under each perturbation, and report whether the solution's fit degrades gracefully or collapses.",
+     "test_set": "all included test solutions",
+     "RF_cov": 0.0993,
+     "RF_cons": 0.9893,
+     "RF_cons_exceeds_1": false,
+     "RF_SC_minTS": 0.0982,
+     "RF_SC_maxTS": 0.674,
+     "robust_core": {
+      "consistency": 0.9145,
+      "coverage": 0.0577,
+      "note": null,
+      "sum_membership": 1.0483
+     },
+     "initial_solution": {
+      "consistency": 0.9048,
+      "coverage": 0.5807
+     }
+    },
+    "case_oriented_robustness": {
+     "status": "COMPUTED on the complex solution",
+     "what": "Compare which cases are typical, deviant consistency and deviant coverage across the test solutions. A solution whose fit survives while its case membership churns is not robust in the sense that matters for interpretation.",
+     "test_set": "all included test solutions",
+     "RCC_Rank": 4,
+     "RCC_Rank_reading": "both shaky and possible cases",
+     "RCC_typ": 0.0,
+     "RCC_dev": 0.0,
+     "code_column_names": {
+      "RCC_Rank": "RCC_Rank",
+      "RCC_dev": "RCR_dev",
+      "RCC_typ": "RCR_typ"
+     },
+     "counts": {
+      "extreme deviant coverage": 0,
+      "irrelevant": 10,
+      "possible deviant consistency": 4,
+      "possible typical": 3,
+      "robust deviant consistency": 0,
+      "robust typical": 0,
+      "shaky deviant consistency": 2,
+      "shaky typical": 13,
+      "unclassified": 0
+     },
+     "shaky_cases_any_outcome": 15,
+     "possible_cases_any_outcome": 7,
+     "cases": [
+      {
+       "iso3": "ARE",
+       "status": "shaky typical",
+       "IS_membership": 0.501,
+       "outcome_membership": 0.9982,
+       "robust_core_membership": 0.05
+      },
+      {
+       "iso3": "AUS",
+       "status": "shaky typical",
+       "IS_membership": 0.7396,
+       "outcome_membership": 0.5736,
+       "robust_core_membership": 0.05
+      },
+      {
+       "iso3": "AUT",
+       "status": "irrelevant",
+       "IS_membership": 0.0104,
+       "outcome_membership": 0.0348,
+       "robust_core_membership": 0.0
+      },
+      {
+       "iso3": "BEL",
+       "status": "shaky typical",
+       "IS_membership": 0.7062,
+       "outcome_membership": 0.9996,
+       "robust_core_membership": 0.05
+      },
+      {
+       "iso3": "BHR",
+       "status": "shaky typical",
+       "IS_membership": 0.501,
+       "outcome_membership": 0.9991,
+       "robust_core_membership": 0.0
+      },
+      {
+       "iso3": "BRA",
+       "status": "irrelevant",
+       "IS_membership": 0.1349,
+       "outcome_membership": 0.0167,
+       "robust_core_membership": 0.061
+      },
+      {
+       "iso3": "CAN",
+       "status": "irrelevant",
+       "IS_membership": 0.0922,
+       "outcome_membership": 0.0079,
+       "robust_core_membership": 0.0292
+      },
+      {
+       "iso3": "CHE",
+       "status": "irrelevant",
+       "IS_membership": 0.0145,
+       "outcome_membership": 0.0012,
+       "robust_core_membership": 0.0103
+      },
+      {
+       "iso3": "CHL",
+       "status": "shaky typical",
+       "IS_membership": 0.501,
+       "outcome_membership": 0.9093,
+       "robust_core_membership": 0.1747
+      },
+      {
+       "iso3": "DEU",
+       "status": "irrelevant",
+       "IS_membership": 0.0547,
+       "outcome_membership": 0.0622,
+       "robust_core_membership": 0.0099
+      },
+      {
+       "iso3": "DNK",
+       "status": "possible typical",
+       "IS_membership": 0.05,
+       "outcome_membership": 0.6494,
+       "robust_core_membership": 0.0
+      },
+      {
+       "iso3": "ESP",
+       "status": "shaky typical",
+       "IS_membership": 0.8758,
+       "outcome_membership": 0.9997,
+       "robust_core_membership": 0.0033
+      },
+      {
+       "iso3": "FIN",
+       "status": "irrelevant",
+       "IS_membership": 0.05,
+       "outcome_membership": 0.2466,
+       "robust_core_membership": 0.0
+      },
+      {
+       "iso3": "FRA",
+       "status": "possible deviant consistency",
+       "IS_membership": 0.3342,
+       "outcome_membership": 0.4891,
+       "robust_core_membership": 0.0099
+      },
+      {
+       "iso3": "GBR",
+       "status": "possible deviant consistency",
+       "IS_membership": 0.1065,
+       "outcome_membership": 0.4602,
+       "robust_core_membership": 0.0092
+      },
+      {
+       "iso3": "IDN",
+       "status": "shaky deviant consistency",
+       "IS_membership": 0.501,
+       "outcome_membership": 0.3424,
+       "robust_core_membership": 0.05
+      },
+      {
+       "iso3": "IND",
+       "status": "shaky typical",
+       "IS_membership": 0.501,
+       "outcome_membership": 0.9406,
+       "robust_core_membership": 0.0788
+      },
+      {
+       "iso3": "ISR",
+       "status": "shaky typical",
+       "IS_membership": 0.501,
+       "outcome_membership": 0.8693,
+       "robust_core_membership": 0.0292
+      },
+      {
+       "iso3": "ITA",
+       "status": "shaky typical",
+       "IS_membership": 0.6174,
+       "outcome_membership": 0.5171,
+       "robust_core_membership": 0.0292
+      },
+      {
+       "iso3": "JPN",
+       "status": "irrelevant",
+       "IS_membership": 0.3634,
+       "outcome_membership": 0.2412,
+       "robust_core_membership": 0.0382
+      },
+      {
+       "iso3": "KOR",
+       "status": "possible deviant consistency",
+       "IS_membership": 0.1747,
+       "outcome_membership": 0.0694,
+       "robust_core_membership": 0.05
+      },
+      {
+       "iso3": "MEX",
+       "status": "shaky deviant consistency",
+       "IS_membership": 0.501,
+       "outcome_membership": 0.4315,
+       "robust_core_membership": 0.1242
+      },
+      {
+       "iso3": "MYS",
+       "status": "irrelevant",
+       "IS_membership": 0.066,
+       "outcome_membership": 0.05,
+       "robust_core_membership": 0.0603
+      },
+      {
+       "iso3": "NLD",
+       "status": "possible typical",
+       "IS_membership": 0.163,
+       "outcome_membership": 0.8285,
+       "robust_core_membership": 0.0
+      },
+      {
+       "iso3": "NOR",
+       "status": "irrelevant",
+       "IS_membership": 0.0373,
+       "outcome_membership": 0.0228,
+       "robust_core_membership": 0.0
+      },
+      {
+       "iso3": "NZL",
+       "status": "irrelevant",
+       "IS_membership": 0.05,
+       "outcome_membership": 0.0018,
+       "robust_core_membership": 0.0064
+      },
+      {
+       "iso3": "POL",
+       "status": "shaky typical",
+       "IS_membership": 0.561,
+       "outcome_membership": 0.95,
+       "robust_core_membership": 0.003
+      },
+      {
+       "iso3": "QAT",
+       "status": "possible typical",
+       "IS_membership": 0.1747,
+       "outcome_membership": 0.9774,
+       "robust_core_membership": 0.05
+      },
+      {
+       "iso3": "SAU",
+       "status": "shaky typical",
+       "IS_membership": 0.501,
+       "outcome_membership": 1.0,
+       "robust_core_membership": 0.0
+      },
+      {
+       "iso3": "SWE",
+       "status": "possible deviant consistency",
+       "IS_membership": 0.1419,
+       "outcome_membership": 0.2982,
+       "robust_core_membership": 0.0215
+      },
+      {
+       "iso3": "USA",
+       "status": "shaky typical",
+       "IS_membership": 0.6441,
+       "outcome_membership": 1.0,
+       "robust_core_membership": 0.0
+      },
+      {
+       "iso3": "ZAF",
+       "status": "shaky typical",
+       "IS_membership": 0.501,
+       "outcome_membership": 0.6389,
+       "robust_core_membership": 0.05
+      }
+     ]
+    }
+   },
+   "by_family": {
+    "calibration_anchors": {
+     "n_test_solutions": 84,
+     "n_identical_to_IS": 76,
+     "RF_cov": 0.7737,
+     "RF_cons": 0.924,
+     "RF_SC_minTS": 0.715,
+     "RF_SC_maxTS": 0.732,
+     "RCC_Rank": 4,
+     "RCC_typ": 0.5625,
+     "RCC_dev": 0.25
+    },
+    "calibration_anchors:CABLE": {
+     "n_test_solutions": 14,
+     "n_identical_to_IS": 12,
+     "RF_cov": 0.9565,
+     "RF_cons": 0.9693,
+     "RF_SC_minTS": 0.9272,
+     "RF_SC_maxTS": 0.9123,
+     "RCC_Rank": 4,
+     "RCC_typ": 0.8571,
+     "RCC_dev": 0.6667
+    },
+    "calibration_anchors:ESC_inv": {
+     "n_test_solutions": 14,
+     "n_identical_to_IS": 13,
+     "RF_cov": 0.9423,
+     "RF_cons": 0.9851,
+     "RF_SC_minTS": 0.9282,
+     "RF_SC_maxTS": 0.9711,
+     "RCC_Rank": 3,
+     "RCC_typ": 0.9231,
+     "RCC_dev": 1.0
+    },
+    "calibration_anchors:GCI_inv": {
+     "n_test_solutions": 14,
+     "n_identical_to_IS": 14,
+     "RF_cov": 0.9633,
+     "RF_cons": 0.9951,
+     "RF_SC_minTS": 0.9585,
+     "RF_SC_maxTS": 0.989,
+     "RCC_Rank": 1,
+     "RCC_typ": 1.0,
+     "RCC_dev": 1.0
+    },
+    "calibration_anchors:HYPER": {
+     "n_test_solutions": 14,
+     "n_identical_to_IS": 11,
+     "RF_cov": 0.97,
+     "RF_cons": 0.9856,
+     "RF_SC_minTS": 0.9561,
+     "RF_SC_maxTS": 0.8071,
+     "RCC_Rank": 2,
+     "RCC_typ": 0.8667,
+     "RCC_dev": 0.6667
+    },
+    "calibration_anchors:REE": {
+     "n_test_solutions": 14,
+     "n_identical_to_IS": 14,
+     "RF_cov": 1.0,
+     "RF_cons": 1.0,
+     "RF_SC_minTS": 1.0,
+     "RF_SC_maxTS": 1.0,
+     "RCC_Rank": 1,
+     "RCC_typ": 1.0,
+     "RCC_dev": 1.0
+    },
+    "calibration_anchors:WSE": {
+     "n_test_solutions": 14,
+     "n_identical_to_IS": 12,
+     "RF_cov": 0.8577,
+     "RF_cons": 0.9372,
+     "RF_SC_minTS": 0.8038,
+     "RF_SC_maxTS": 0.9379,
+     "RCC_Rank": 3,
+     "RCC_typ": 0.7692,
+     "RCC_dev": 0.5
+    },
+    "consistency_threshold": {
+     "n_test_solutions": 25,
+     "n_identical_to_IS": 3,
+     "RF_cov": 0.4464,
+     "RF_cons": 0.9244,
+     "RF_SC_minTS": 0.4127,
+     "RF_SC_maxTS": 0.7216,
+     "RCC_Rank": 4,
+     "RCC_typ": 0.3125,
+     "RCC_dev": 0.0
+    },
+    "frequency_cutoff": {
+     "n_test_solutions": 2,
+     "n_identical_to_IS": 0,
+     "RF_cov": 0.2732,
+     "RF_cons": 0.9679,
+     "RF_SC_minTS": 0.2644,
+     "RF_SC_maxTS": 0.5627,
+     "RCC_Rank": 3,
+     "RCC_typ": 0.1538,
+     "RCC_dev": 0.5
+    }
+   },
+   "reading": "Calibration-stable and threshold-fragile. The term set survives most anchor choices in the scan and collapses when the consistency bar or the frequency cutoff is pushed hard, which on n=32 empties the truth table. Under the full grid no typical case of the initial solution keeps robust typical status (RCC_typ 0.0) and the robust core keeps almost none of the initial coverage (RF_cov 0.0993); by family, calibration anchors alone give RF_SC_minTS 0.715 and RCC_typ 0.5625. The full-grid figures are the ones to publish beside the solution.",
+   "limits": {
+    "PRI": "Not part of rob.fit or rob.cases and enters no measure here; reported per test solution for information only. D-134: through v9.0 qesis_agents.fsqca.consistency_coverage subtracted min(X, 1 - Y) where SetMethods QCAfit and Ragin (2008) use min(X, Y, 1 - Y); the engine is corrected and gated by scripts/verify_fsqca_pri.py. On the IS the engine now gives 0.8537 and the QCAfit formula gives 0.8537; the served v9.0 block still carries 0.8360 until the next vintage.",
+    "RF_cons_bound": "RF_cons is a ratio of two consistencies and is not bounded by 1 in the code; it is reported as computed with a flag.",
+    "crossover_anchor_range": "Not computed. rob.calibrange also walks the crossover; D-103 fixes the crossover at the sample median, so only x_in and x_out positions are scanned.",
+    "intermediate_solution": "Not used in any family. The served block declares no directional expectations and solution_suite refuses to produce an intermediate solution without them; all families are computed on the complex solution, which is also the D-103 IS.",
+    "minTS_maxTS_loop": "SetMethods 4.1 rob.fit / rob.evaluation loop over `length(test_sol)` only, combining the first and last test solution; the all-solutions intersection and union (as rob.corefit does, and as the abstract defines the test set) is implemented here and stated as the definition.",
+    "outcome_anchor_range": "Not computed. The declared scan covers the six conditions; the outcome anchors are held at 80/50/20 throughout.",
+    "paper_prose_formulas": "The paper body is paywalled to this container; every formula is taken from the authors' SetMethods 4.1 code and the abstract. If the paper defines a measure differently from the code, that difference is not captured.",
+    "raw_unit_steps": "rob.calibrange steps anchors in raw units; here anchors move by percentile position because the D-103 rule is percentile-based. Several positions map to the same raw value where the series has ties, and the max/median/min fallback returns the IS anchors for some perturbations; both are flagged per scan point (fallback_max_median_min, anchors_identical_to_IS).",
+    "robust_rank": "the helper `robust.rank` (1 to 7) is computed inside rob.fit but never returned by it; not reported.",
+    "rounding": "R rounds the measures to 3 decimals; 4 are reported here. Memberships are the engine's 4 dp calibrated scores.",
+    "served_term_list": "The served block lists 8 terms from the one-pass absorption (fsqca.minimise); the IS here is the 6-term prime-implicant complex solution from solution_suite as the task defines it. Both carry consistency 0.9048 and coverage 0.5807."
+   },
+   "definitions": "ROBUSTNESS_DEFINITIONS.md (formulas quoted from SetMethods 4.1 R source, CRAN, sha256 c5fb600b3d3c5edc00fab29762ab11c2815158bdb38ee41d5f67f0cfbc252571)",
+   "evidence": {
+    "json": "ops/analysis/D-133_fsqca_robustness.json",
+    "md": "ops/analysis/D-133_fsqca_robustness.md",
+    "definitions": "ops/analysis/D-133_ROBUSTNESS_DEFINITIONS.md",
+    "script": "scripts/fsqca_robustness.py (deterministic; two runs byte-identical)"
+   },
+   "supersedes": "The v8.5 through v9.0 block declared fit-oriented and case-oriented robustness as not yet computed. Both are now computed; the declaration is withdrawn in favour of the measures.",
+   "not_to_be_confused_with": {
+    "model_specification_robustness": "The 6-condition to 7-condition respecification, published in vintages through v8.4 as `robustness_7cond`, is MODEL-SPECIFICATION robustness: it asks whether the result survives a different condition set. The Oana and Schneider protocol asks whether the result survives different analytic choices on one specification. They answer different questions and neither substitutes for the other. Labelling the respecification as the robustness protocol would overstate what was tested."
+   }
+  },
+  "conceptual_independence_test": {
+   "renamed_from": "anticircularity",
+   "status": "AD HOC. Not an established named procedure and not to be cited as one.",
+   "what_it_does": "Re-runs the analysis against a variant outcome that is not derived from the composite, and reports how far the solution deflates. Through v8.3 this was recorded as `anticircularity: variant outcome deflates solution to 0.708`.",
+   "why_renamed": "The former name implied a standard test with an accepted specification and an accepted threshold. There is neither. It is a conceptual-independence probe devised for this study, it is useful, and it carries no external authority. Citing it as an established procedure would borrow authority it does not have.",
+   "standing_limitation": "The outcome is calibrated from the published composite, so the analysis explains the index using the axes the index is built from. That is coherent and it is circular, and the chapter states it plainly rather than resolving it with a test name."
+  },
+  "recalibration_required": {
+   "status": "RESOLVED_DECLINED",
+   "resolved_at": "2026-08-01",
+   "label_outcome": "The re-run completed and the necessity label is declined. HYPER returns RoN 0.707 with coverage_N 0.598 under the primary anchors and RoN 0.756 with coverage_N 0.547 under the sensitivity anchors: consistency_N 0.584 and 0.650 respectively, both far below any necessity bar. Executing the instruction is not the same as recovering the claim.",
+   "supersedes": "The v8.4 block scoped this to the HYPER condition alone, which understated D-103 exactly as ledger entry U-02 did.",
+   "scope_as_found": "All six conditions and the outcome, per D-103 violations A to E.",
+   "resolution": "Full re-run against the published axes with every anchor re-derived. Reproduce with scripts/rerun_fsqca_d103.py in sovereign-infra.",
+   "evidence": "ops/analysis/D-103_fsqca_rerun.json"
+  },
+  "supersedes_pathways": "The five v8.4 pathways were carried from the v6.6 calibration and are withdrawn. Pathway membership from any vintage at or before v8.4 is not citable."
+ },
+ "fidelity": {
+  "anchors": {
+   "WSE": 10,
+   "CSE": 10,
+   "REE": 40,
+   "FPE": 30,
+   "ODI": "P10",
+   "ESE": "P10=22.7"
+  },
+  "scores": {
+   "DEU": 0.943,
+   "ESP": 0.782,
+   "GBR": 0.833
+  },
+  "method": "Bhattacharyya fidelity between trace-normalised stress distributions; Structural Lack = 1-F"
+ },
+ "ese_method": {
+  "weights": {
+   "grid": 0.4,
+   "carbon": 0.3,
+   "cost": 0.3
+  },
+  "bounds": {
+   "carbon_gco2_kwh": [
+    20,
+    700
+   ],
+   "industrial_usd_kwh": [
+    0.03,
+    0.3
+   ],
+   "saidi_hours_logscale": [
+    0.05,
+    250
+   ]
+  },
+  "sources": [
+   "Ember Yearly Electricity Data 2024",
+   "IEA End-use Prices / Eurostat nrg_pc_205",
+   "World Bank IC.ELC.OUTG SAIDI + ENTSO-E ERAA"
+  ]
+ },
+ "odi_method": {
+  "active": "continuous",
+  "ordinal": "100*(4-n_providers)/3, a 4-level count proxy. v8.0 legacy, retained per country under audit.ODI_ordinal_value. Carried four manual overrides (NLD, HKG, KOR, SGP) that appear in no export.",
+  "continuous": "100 * HHI over operator shares of active cloud regions per country. 35 of 35 states covered, spanning 25.6 to 100.0 against the four levels of the proxy.",
+  "decision": "D-045 resolved 2026-07-29: the composite and the coupling matrix consume the continuous measure. A macro polycrisis model runs time evolution and a Lindblad generator over these axes, and neither is defined on a step function.",
+  "scale_note": "The measures do not share a zero. Four evenly split operators give ordinal 0 but HHI 25, because four hyperscalers is concentration rather than its absence. Composites therefore rise slightly against v8.1; the shift is a scale change, not a data revision.",
+  "source": "cloud_regions_master.csv",
+  "limitation": "ODI computes HHI over an UNWEIGHTED COUNT of active cloud regions (one unit per region), not over market shares. This is not the HHI of competition economics. AWS us-east-1 (6 AZs, dominant workload volume) contributes exactly one unit, identical to a single-AZ minor region. Capacity-weighted and AZ-weighted variants are not available (az_weighted_available: false). This limitation must be stated in the methods of any publication, not footnoted.",
+  "prior_art": "HHI-based cloud sovereignty measurement is not novel. Published Cloud Adoption Index constructions weight HHI supplier diversification at 40%; published EU cloud HHI estimates run 2500-3450. Any novelty claim must be narrowed to substrate-linked facility-level concentration and argued against this prior art."
+ },
+ "lineage": {
+  "generated_at_utc": "2026-08-01T12:20:25Z",
+  "generator": "scripts/build_v8_4.py applied to v8.3; see sovereign-infra/ops/CITATION_CONCORDANCE.md",
+  "formula_id": "QESIS_THEORY_v3",
+  "derived_from": {
+   "vintage": "v8.3 (2026-07-31)",
+   "generated_at_utc": "2026-07-30T23:57:00Z",
+   "generator": "v8.3 remediation transform T-1..T-5, F-11 applied to v8.2; see ops/VALIDATION_REPORT_CSOVE_AND_V83_2026-07-31.md",
+   "derived_from": {
+    "vintage": "v8.2 (2026-07)",
+    "sha256": "1911a13ae9fdb056020f7afbcad7eecf0849fa3af565df6c8482103555519538",
+    "generated_at_utc": "2026-07-29T13:56:21Z",
+    "generator": "scripts/build_index.py"
+   },
+   "note": "Provenance transform. No axis value, composite or coverage figure changed, so the source hashes carried here remain the provenance of every number served in v8.4.",
+   "sources": {
+    "v8_qesis_country_scores.csv": {
+     "sha256": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121",
+     "bytes": 8516
+    },
+    "cloud_regions_master.csv": {
+     "sha256": "44d203ae4322b829f7a13e00abc5c722d87b008ffd9fd437d8b7b5cc54a8a423",
+     "bytes": 114774
+    }
+   }
+  },
+  "sources": {
+   "v8_qesis_country_scores.csv": {
+    "sha256": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121",
+    "bytes": 8516
+   },
+   "cloud_regions_master.csv": {
+    "sha256": "44d203ae4322b829f7a13e00abc5c722d87b008ffd9fd437d8b7b5cc54a8a423",
+    "bytes": 114774
+   }
+  },
+  "n_countries": 35,
+  "n_ranked": 32,
+  "n_epis": 3
+ },
+ "rgd_method": {
+  "renamed_from": "CRD (Cloud Reliance Density)",
+  "definition": "RGD = 100*(n_regions-1)/(19-1). A min-max normalised count of active cloud regions, anchored on the USA at 19.",
+  "reason": "D-049. The axis never measured reliance, workload or density. It is a normalised region count and is now named as one. The prior label invited a causal reading of an arithmetic quantity.",
+  "warning": "RGD is algebraically coupled to ODI. ODI = 100*HHI over provider shares of the same regions, so ODI >= 100/n_providers >= 100/n_regions = 10000/(100+18*RGD). Any bivariate ODI-RGD result is bounded by this identity and must not be reported as an empirical relationship.",
+  "source": "cloud_regions_master.csv"
+ },
+ "fpe_method": {
+  "construction": "FPE = 0.6*provider_concentration + 0.4*capex_exposure, where provider_concentration is the same HHI that defines ODI.",
+  "warning": "FPE contains ODI as a 0.6-weighted component by construction. The reported coupling r(FPE,ODI)=0.783 is definitional, not empirical. FPE and ODI must never be interpreted as independent evidence of the same phenomenon.",
+  "status": "diagnostic axis, excluded from the composite",
+  "source": "CTPI_Auditability_SSI_fzQCA_Aligned_v2 :: fpe_country_inputs"
+ },
+ "csove_method": {
+  "definition": "CSovE_GAP = (CSovE_CLAIM + CSovE_VERIFY)/2. Claim-versus-verify epistemic gap on carbon.",
+  "sources": [
+   "UNFCCC NDC Registry",
+   "Climate Watch (WRI)",
+   "Climate Action Tracker 2025",
+   "Climate TRACE v5.4",
+   "ICVCM Dec 2025",
+   "World Bank Carbon Pricing Dashboard Aug 2025"
+  ],
+  "coverage": 0.6,
+  "coverage_finding": "CSovE is sourced for 21 of 35 QESIS states. Coverage 0.60 is BELOW the BIG gate of 0.75. Under D-007 this is a finding, not a gap to fill. The source dataset covers a different 35-state population (14 states in CSovE are absent from QESIS; 14 QESIS states have no CSovE source document). The 14 unsourced states are correctly held NULL. No imputation was performed.",
+  "status": "DIAGNOSTIC AXIS. Excluded from the weighted composite.",
+  "extended_formula_rejected": "The source methodology proposes QESIS_EXTENDED = QESIS_Theory*0.88 + CSovE_GAP*0.12. REJECTED on two independent grounds. (1) Coverage 0.60 < 0.75 BIG gate. (2) On the 20 complete cases the correlation-ratio main effect of CSovE_GAP is 0.521 against a nominal weight of 0.12, a 4.3x inflation, which reproduces the nominal-versus-effective weight pathology documented in the 2026-07-31 audit. The source doc also states the weight is 'equivalent to CRD weight'; CRD/RGD nominal weight is 0.08, not 0.12.",
+  "tier_defect_corrected": "9 of 21 published tier labels contradicted the stated boundaries and have been recomputed deterministically. The defect was a systematic boundary-rounding error."
+ },
+ "effective_weights": {
+  "method": "Pearson correlation ratio (main effect Si), Paruolo, Saisana and Saltelli (2013), JRSS-A 176(3), 609-634. For a linear aggregation with approximately jointly normal inputs, Si = rho(Xi,Y)^2.",
+  "n_complete": 32,
+  "bootstrap_resamples": 4000,
+  "axes": {
+   "WSE": {
+    "nominal": 0.3,
+    "main_effect": 0.539,
+    "ci95": [
+     0.331,
+     0.724
+    ],
+    "nominal_in_ci": false
+   },
+   "CSE": {
+    "nominal": 0.3,
+    "main_effect": 0.407,
+    "ci95": [
+     0.108,
+     0.637
+    ],
+    "nominal_in_ci": true
+   },
+   "ODI": {
+    "nominal": 0.17,
+    "main_effect": 0.024,
+    "ci95": [
+     0.0,
+     0.248
+    ],
+    "nominal_in_ci": true
+   },
+   "REE": {
+    "nominal": 0.15,
+    "main_effect": 0.0,
+    "ci95": [
+     0.0,
+     0.172
+    ],
+    "nominal_in_ci": true
+   },
+   "RGD": {
+    "nominal": 0.08,
+    "main_effect": 0.022,
+    "ci95": [
+     0.0,
+     0.297
+    ],
+    "nominal_in_ci": true
+   }
+  },
+  "reduction_test": {
+   "spearman_vs_WSE_CSE_only": 0.9329,
+   "note": "Deleting ODI, RGD and REE entirely (40% of nominal weight) leaves a ranking correlating at this level with the published one."
+  },
+  "finding": "Nominal and realised weights diverge. WSE realises roughly 1.8x its declared weight. ODI, RGD and REE together carry 40% of nominal weight and realise close to zero. REE is simultaneously quasi-necessary under fsQCA (consistency 0.916) and effectively weightless in the composite built from the same data.",
+  "honesty_caveat": "At n=32 the bootstrap intervals are wide. Only WSE's inflation is distinguishable from its nominal weight at 95%. The point estimates for ODI, RGD and REE are near zero but their intervals do not exclude the nominal values. The defensible claim is that nominal weights are not identified at this sample size."
+ },
+ "change_log_v8_3": [
+  {
+   "id": "T-1",
+   "change": "CRD recomputed from v8.2 n_regions for all 35; 4 states corrected: HKG 11.1->5.6 (n_regions=2), KOR 16.7->5.6 (n_regions=2), NLD 5.6->0.0 (n_regions=1), SGP 16.7->11.1 (n_regions=3)"
+  },
+  {
+   "id": "T-2",
+   "change": "CRD renamed RGD across axes, composite_model and weights. rgd_method block added with the ODI coupling identity stated."
+  },
+  {
+   "id": "T-3",
+   "change": "fpe_method block added; coupling matrix carries an explicit construct-validity warning."
+  },
+  {
+   "id": "T-4",
+   "change": "odi_method carries the unweighted-count limitation and the prior-art constraint on novelty claims."
+  },
+  {
+   "id": "T-1b",
+   "change": "composites recomputed under corrected RGD; 2 changed: KOR 34.6->33.7, NLD 46.5->46.1"
+  },
+  {
+   "id": "T-5",
+   "change": "CSovE gated as diagnostic (coverage 0.60 < 0.75); EXTENDED formula rejected; 9 tier labels corrected."
+  },
+  {
+   "id": "F-11",
+   "change": "effective_weights block added (n=32, 4000 bootstrap resamples)."
+  }
+ ],
+ "approval": {
+  "status": "APPROVED",
+  "approved_by": "R. Batista Silva",
+  "approved_utc": "2026-07-31T00:09:47.953627+00:00",
+  "gate": "Article 14",
+  "decisions_ratified": [
+   "D-050",
+   "D-051"
+  ],
+  "basis": "ops/GRID_AUDIT_AND_PROPOSAL_ASSESSMENT_2026-07-31.md and ops/VALIDATION_REPORT_CSOVE_AND_V83_2026-07-31.md",
+  "note": "Approved by named human. No agent signed."
+ },
+ "withholding_causes": {
+  "note": "The coverage arithmetic is what triggers the withholding. The cause explains why the coverage is missing and is not itself the trigger. Both are published because a reviewer told only the arithmetic cannot tell a measurement limit from a political one.",
+  "codes": {
+   "SOURCE_RESOLUTION": "The source measures at a resolution that does not resolve this territory. The value is absent for a measurement reason, and no amount of access would produce it.",
+   "SOURCE_POLITICAL_COVERAGE": "The source's territorial schema does not carry this entity as a separate entry. The value is absent for a coverage reason that is political in origin, not measurement error and not missing data."
+  },
+  "why_not_one_label": "Recording all three as geopolitical data-accessibility exclusions would be accurate for Taiwan and wrong for Hong Kong and Singapore, whose absence is a catchment resolution limit that no access would resolve. One label over three different causes is the kind of claim a reviewer checks once and then distrusts throughout.",
+  "authority": "C-02, remediation spec 2026-08-01"
+ },
+ "citation_concordance": {
+  "why": "Thesis figures and the served index now differ. A reader reproducing a published figure against this endpoint is told which vintage each number belongs to before concluding that the numbers are wrong. Under G-02 the served index is authoritative on any disagreement, and the published artefact is never silently retro-fitted.",
+  "mirror": "sovereign-infra/ops/CITATION_CONCORDANCE.md",
+  "publication_lineage": [
+   {
+    "year": 2017,
+    "work": "Bachelor research (PIBIC)",
+    "id": "doi:10.19146/pibic-2017-77921"
+   },
+   {
+    "year": 2026,
+    "work": "Master's thesis, “Ontological Blind Spots”, MIRGE/ESIC, June 2026",
+    "id": null
+   },
+   {
+    "year": 2026,
+    "work": "SSRN working paper",
+    "id": "doi:10.2139/ssrn.6277938"
+   },
+   {
+    "year": 2026,
+    "work": "Sovereign_Infra_Intelligence v6.6, thesis dataset of record",
+    "id": null
+   },
+   {
+    "year": 2026,
+    "work": "v8.0 to v8.1 to v8.2 to v8.3 to v8.4",
+    "id": null
+   }
+  ],
+  "framing": "The post-thesis vintages are the methodological improvement following from the thesis's own stated limitations at §8.6. The SSRN deposit is the copyright instrument of record for the STIR ecosystem.",
+  "title_note": "The deposited thesis record is the authority for the thesis title. What v8.0 metadata withdrew was the hyphenated form of that title used as a DATASET citation; the dataset is cited as Sovereign_Infra_Intelligence at its vintage, and the work as Batista Silva, R. (2026). The withdrawal was never a statement about the thesis.",
+  "rows": [
+   {
+    "figure": "§4.2 DEU composite 17.5",
+    "thesis_value": "17.5",
+    "vintage": "v6.6",
+    "live": "recomputed",
+    "status": "superseded",
+    "erratum": "D-101"
+   },
+   {
+    "figure": "§4.2 Δ(REE) = 74.0",
+    "thesis_value": "74.0",
+    "vintage": "v6.6",
+    "live": "invalid",
+    "status": "superseded, depends on 17.5",
+    "erratum": "D-101"
+   },
+   {
+    "figure": "§4.3 ODI EU 54.6 / global 44.8",
+    "thesis_value": null,
+    "vintage": "v6.6 ordinal",
+    "live": "continuous",
+    "status": "superseded",
+    "erratum": "D-045"
+   },
+   {
+    "figure": "§4.5 necessity REE 0.916",
+    "thesis_value": "0.916",
+    "vintage": "v6.6 fsQCA",
+    "live": "withdrawn",
+    "status": "withdrawn; re-run complete 2026-08-01 and the figure is not recovered. Superseded by necessity consistency 0.7033 under the primary anchors, verdict TRIVIAL on relevance of necessity 0.5766, not on threshold failure",
+    "erratum": "D-103",
+    "successor_specification": "D-109",
+    "successor_evidence": "sovereign-infra/ops/analysis/D-109_fsqca_5cond.json",
+    "successor_note": "A five-condition successor specification was executed 2026-08-12 with ESC_inv dropped, returning complex consistency 0.8719 and coverage 0.5782 over four terms at n=32. It does NOT supersede the figures in this row. D-103 violation C is defined about ESC_inv, so a model without ESC_inv cannot demonstrate C is closed, and the six-condition run remains the standing evidence for that. The two specifications are reported side by side and neither replaces the other.",
+    "baseline_status": "RETAINED as the historic record. Do not overwrite."
+   },
+   {
+    "figure": "§4.5 consistency 1.000 / coverage 0.920",
+    "thesis_value": null,
+    "vintage": "v6.6 fsQCA",
+    "live": "withdrawn",
+    "status": "withdrawn; re-run complete 2026-08-01 and the figures are not recovered. Superseded by the complex solution at consistency 0.9048 and coverage 0.5807, n=32. The published pair was additionally impossible: coverage cannot fall as logical remainders are added",
+    "erratum": "D-103",
+    "violations": [
+     "C",
+     "D"
+    ],
+    "successor_specification": "D-109",
+    "successor_evidence": "sovereign-infra/ops/analysis/D-109_fsqca_5cond.json",
+    "successor_note": "A five-condition successor specification was executed 2026-08-12 with ESC_inv dropped, returning complex consistency 0.8719 and coverage 0.5782 over four terms at n=32. It does NOT supersede the figures in this row. D-103 violation C is defined about ESC_inv, so a model without ESC_inv cannot demonstrate C is closed, and the six-condition run remains the standing evidence for that. The two specifications are reported side by side and neither replaces the other.",
+    "baseline_status": "RETAINED as the historic record. Do not overwrite."
+   },
+   {
+    "figure": "§4.4 “27% substrate-adjusted compliance”",
+    "thesis_value": "27%",
+    "vintage": "v6.6",
+    "live": "method unspecified",
+    "status": "not reproducible",
+    "erratum": "D-104"
+   },
+   {
+    "figure": "§4.4 “36% of states face collapse”",
+    "thesis_value": "36%",
+    "vintage": "v6.6",
+    "live": "threshold unspecified",
+    "status": "not reproducible",
+    "erratum": "D-104"
+   },
+   {
+    "figure": "§4.2 ESP WSE 78.8 to 91.2 by 2050",
+    "thesis_value": "78.8",
+    "vintage": "v6.6",
+    "live": "carried",
+    "status": "stands",
+    "erratum": null
+   },
+   {
+    "figure": "§4.1 CSovE gap DEU 30% / GBR 26%",
+    "thesis_value": "30/26",
+    "vintage": "v6.6",
+    "live": "carried",
+    "status": "stands",
+    "erratum": null
+   },
+   {
+    "figure": "§3.2 cable source attributed to TeleGeography",
+    "thesis_value": null,
+    "vintage": "v6.6",
+    "live": "EMODnet + SubmarineMap, 0.6/0.4 for EU states",
+    "status": "thesis text is the outlier; correct the paper, not the index",
+    "erratum": "U-08"
+   },
+   {
+    "figure": "§3.3 six axes: WSE, ESE, CSE, REE, CRD, ODI",
+    "thesis_value": "6",
+    "vintage": "v6.6",
+    "live": "seven: WSE, CSE, REE, FPE, ODI, RGD, ESE",
+    "status": "renamed and re-slotted",
+    "erratum": "D-106"
+   }
+  ],
+  "errata": [
+   {
+    "id": "D-101",
+    "severity": "blocking",
+    "scope": "v6.6 and v8.0 composite",
+    "title": "The QESIS Theory column is not the declared formula",
+    "finding": "The v6.6 sheet header declares WSE 0.30, CSE 0.30, ODI 0.17, CRD 0.08, REE 0.15. Recomputing that formula from the axis columns in the same sheet disagrees with the published column on 30 of 32 rows by more than 2 points. The deviation is sign-ordered: high-composite states inflated, low-composite states deflated. The column behaves as a rank-stretched transform, not a weighted sum.",
+    "evidence": [
+     {
+      "iso3": "BHR",
+      "published": 90.0,
+      "recomputed": 59.2,
+      "delta": 30.8
+     },
+     {
+      "iso3": "KOR",
+      "published": 65.6,
+      "recomputed": 33.0,
+      "delta": 32.6
+     },
+     {
+      "iso3": "CHE",
+      "published": 46.2,
+      "recomputed": 20.0,
+      "delta": 26.2
+     },
+     {
+      "iso3": "ESP",
+      "published": 62.8,
+      "recomputed": 61.5,
+      "delta": 1.3
+     },
+     {
+      "iso3": "USA",
+      "published": 69.9,
+      "recomputed": 68.7,
+      "delta": 1.2
+     },
+     {
+      "iso3": "GBR",
+      "published": 28.1,
+      "recomputed": 42.6,
+      "delta": -14.5
+     },
+     {
+      "iso3": "ITA",
+      "published": 25.1,
+      "recomputed": 39.9,
+      "delta": -14.8
+     },
+     {
+      "iso3": "DEU",
+      "published": 17.5,
+      "recomputed": 29.9,
+      "delta": -12.4
+     }
+    ],
+    "consequence": "Every composite figure in the thesis derived from QESIS Theory is unciteable as a weighted index, including Germany at 17.5 and its rank of 34 of 35.",
+    "action": "The v6.6 and v8.0 composite is retired. Already done in the served index: v8.1 onward recomputes at build time. This record exists so the thesis figures stay explainable rather than mysterious.",
+    "status": "RECORDED, index already corrected"
+   },
+   {
+    "id": "D-102",
+    "severity": "blocking",
+    "scope": "v6.6 missing-data handling",
+    "title": "Missing WSE handled two contradictory ways",
+    "finding": "WSE is blank for HKG, SGP and TWN in v6.6. The resulting composites are HKG 75.2 at rank 6, TWN 75.2 at rank 6, and SGP 1.7 at rank 35. Identical missingness produced both the sixth-most-vulnerable and the least-vulnerable position in the sample. HKG and TWN additionally share a byte-identical composite and rank, which is a fill value rather than a computation.",
+    "consequence": "Any ranking of those three states in the thesis is an artefact of how the blank was filled, not a measurement.",
+    "action": "None needed in the served index: BIG withholds all three from v8.1 onward. This record justifies the withholding to a reviewer who asks why three states carry no composite.",
+    "status": "RECORDED, index already correct"
+   },
+   {
+    "id": "D-103",
+    "severity": "blocking",
+    "scope": "v6.6 fsQCA chapter",
+    "title": "The fsQCA condition set is not a calibration of the published axes",
+    "finding": "Direct calibration is a monotonic transform of the raw value. Five results in the published set are impossible under it.",
+    "violations": [
+     {
+      "id": "A",
+      "kind": "identical raw, divergent fuzzy",
+      "detail": "DEU and ESP both carry REE Stress 2026 of 91.5; fuzzy REE is 0.95 for DEU and 0.30 for ESP."
+     },
+     {
+      "id": "B",
+      "kind": "inverted order",
+      "detail": "GBR carries WSE 26.0 with fuzzy 0.40; DEU carries WSE 40.8 with fuzzy 0.20. The UK has lower water stress than Germany and higher fuzzy membership."
+     },
+     {
+      "id": "C",
+      "kind": "near-constant condition in every path",
+      "detail": "ESC_inv across the sample: DEU 0.95, ESP 0.95, GBR 0.96, FRA 0.90, JPN 0.94, IND 0.942, POL 0.90, ITA 0.85. It appears in all three sufficient paths. A condition that is high almost everywhere and present in every path yields consistency 1.000 trivially. That is the mechanism behind the reported Consistency 1.000 and PRI 1.000 on all three paths: an artefact, not a result."
+     },
+     {
+      "id": "D",
+      "kind": "solution statistics inverted",
+      "detail": "Reported intermediate coverage 0.920 against parsimonious coverage 0.76. The parsimonious solution uses all logical remainders and its raw coverage is normally at or above the intermediate. As reported the pair is internally inconsistent."
+     },
+     {
+      "id": "E",
+      "kind": "outcome contradicts the index",
+      "detail": "HIGH_SOV_VULN is 0.99 for DEU, ESP and GBR, identically. Germany's own composite ranks it 34 of 35, among the least vulnerable. The outcome variable is not derived from the index it is meant to explain, and the three narrative cases share one value."
+     }
+    ],
+    "consequence": "The fsQCA chapter must be re-run, not re-cited. Every necessity result, solution statistic and pathway membership in it is withdrawn pending that re-run.",
+    "action": "Supersedes uncertainty ledger entry U-02, which recorded this as affecting only the HYPER condition. U-02 is rewritten in this vintage to carry the full scope.",
+    "status": "CLOSED 2026-08-01 by full re-run against the published axes with every anchor re-derived. All five violations A to E are resolved. No withdrawn figure is recovered: the re-run supersedes them and declines the necessity label. Evidence ops/analysis/D-103_fsqca_rerun.json, reproduce with scripts/rerun_fsqca_d103.py in sovereign-infra"
+   },
+   {
+    "id": "D-104",
+    "severity": "blocking",
+    "scope": "thesis chapters IV, V, VII",
+    "title": "Two headline numbers have no published method",
+    "finding": "The 27% figure is stated as EU AI Act compliance re-scored against three QESIS+ substrate axes, and which three is never specified. The claim that 36% of states face the risk of infrastructure collapse carries no threshold, no axis and no rule. Neither is reproducible.",
+    "consequence": "Both appear in three chapters and both carry rhetorical weight. A reader cannot check either one.",
+    "action": "Publish the rule, or withdraw the figures from the SSRN version. There is no third option that survives review.",
+    "status": "OPEN, author action on the SSRN deposit"
+   },
+   {
+    "id": "D-105",
+    "severity": "medium",
+    "scope": "thesis Figure 4.1",
+    "title": "Figure 4.1 does not match its own caption",
+    "finding": "The caption states composite 17.5 and REE 91.5. The plotted bars are 86 and 12. Inverting on 100 minus x gives 82.5 and 8.5, not 86 and 12. The bars preserve the delta of 74 in the label while misstating both endpoints.",
+    "action": "Redraw or relabel.",
+    "status": "OPEN, author action on the SSRN deposit"
+   },
+   {
+    "id": "D-106",
+    "severity": "medium",
+    "scope": "axis naming across artefacts",
+    "title": "Axis count and naming drift between thesis and index",
+    "finding": "Thesis §3.3 declares six axes: WSE, ESE, CSE, REE, CRD, ODI. The live index declares seven: WSE, CSE, REE, FPE, ODI, RGD, ESE. CRD at weight 0.08 in v6.6 was replaced by RGD at weight 0.08 in v8.3, the same slot carrying a different construct. FPE is the diagnostic descendant of CRD. Thesis Figure 4.4's caption reads Concentration of Resource Dependency while its own axis label reads Foreign Platform Exposure (FPE), so the published figure is already self-contradictory.",
+    "action": "The rename and the slot substitution are recorded here explicitly rather than left to be inferred from two documents that disagree.",
+    "status": "RECORDED"
+   }
+  ],
+  "id_namespace": "D-001 to D-099 are ecosystem decisions. D-101 upward are defects found in the v6.6 to v8.0 lineage. The ranges are kept apart so a citation is unambiguous about whether it names something that was decided or something that was found.",
+  "resolution_bindings": [
+   {
+    "erratum": "D-103",
+    "resolution_path": "fsqca.recalibration_required.status",
+    "resolved_when": [
+     "RESOLVED",
+     "RESOLVED_DECLINED"
+    ],
+    "forbidden_when_resolved": [
+     "pending re-run",
+     "pending the re-run",
+     "OPEN",
+     "blocks the Phase 1 gate"
+    ],
+    "why": "The re-run is the remediation. Once the fsQCA block records it as complete, no concordance row and no erratum status may describe the same figures as waiting for it."
+   }
+  ],
+  "unbound_errata": [
+   {
+    "erratum": "D-101",
+    "reason": "Remediation is the recomputed composite, already served. There is no separate pendency field to contradict."
+   },
+   {
+    "erratum": "D-102",
+    "reason": "Remediation is BIG withholding, already served and asserted by R1.5 and R1.17."
+   },
+   {
+    "erratum": "D-104",
+    "reason": "DELIBERATELY UNBOUND. sovereign-infra/ops/ERRATA_D104.md (2026-08-09) executes the withdraw limb, but it grounds the retraction of the 27% figure on the SFC axis Big Gate of 27 of 35 states, an unrelated quantity that happens to share the digits. Binding D-104 to that document would close the erratum on a coincidence. It stays OPEN until the errata states the clause the figure actually failed. Owner HUMAN."
+   },
+   {
+    "erratum": "D-105",
+    "reason": "Author action on the SSRN deposit. No served field tracks it."
+   },
+   {
+    "erratum": "D-106",
+    "reason": "Recorded, not remediated: the rename and slot substitution are the published position, not a pending fix."
+   }
+  ]
+ },
+ "served_contract": {
+  "note": "Fields each tool must return at this vintage. Declared here so a vintage cannot be announced by a process that implements only part of it. Enforced by scripts/verify_served_contract.py in CI and self-reported under `contract` on qesis_get_integrity.",
+  "authority": "G-01 code/data atomicity clause, 2026-08-01",
+  "tools": {
+   "qesis_get_integrity": [
+    "vintage",
+    "provenance",
+    "composite_model",
+    "lineage",
+    "self_check",
+    "chain",
+    "epis_findings",
+    "withholding_causes",
+    "uncertainty_ledger",
+    "citation_concordance",
+    "coupling_exclusions"
+   ],
+   "qesis_get_country": [
+    "iso3",
+    "vintage",
+    "axes",
+    "composite_exposure",
+    "coverage",
+    "big_flags"
+   ],
+   "qesis_get_methodology": [
+    "framework",
+    "axes",
+    "big_protocol",
+    "composite_model",
+    "vintage",
+    "citation"
+   ]
+  },
+  "conditional": {
+   "qesis_get_country": {
+    "when": "composite is withheld under BIG",
+    "probe_iso3": "TWN",
+    "fields": [
+     "epis_finding",
+     "withholding_cause",
+     "cause_statement"
+    ]
+   }
+  }
+ },
+ "change_log_v8_4": [
+  {
+   "id": "C-01",
+   "change": "Hash chain exposed on the integrity endpoint from an independent verifier run, with the spine committed so the figure is reproducible by a reader. Artefacts: data/chain_attestation.json, data/chain_spine.jsonl."
+  },
+  {
+   "id": "C-02",
+   "change": "BIG withholdings carry withholding_cause and cause_statement. SOURCE_RESOLUTION for HKG and SGP, SOURCE_POLITICAL_COVERAGE for TWN."
+  },
+  {
+   "id": "C-04",
+   "change": "citation_concordance added: publication lineage, 11 concordance rows, errata D-101 to D-106."
+  },
+  {
+   "id": "C-05",
+   "change": "U-06 carries target vintage v9.0, date 2026-12-31 and the contingency, replacing an open-ended claim."
+  },
+  {
+   "id": "D-103",
+   "change": "U-02 rewritten to the full scope of the fsQCA calibration defect. It previously recorded only the HYPER condition."
+  },
+  {
+   "id": "U-01",
+   "change": "Scoped as permanently out of coverage against Aqueduct 4.0 with the C-02 causes attached, replacing a remedy that read as a pending sourcing task."
+  },
+  {
+   "id": "G-01",
+   "change": "served_contract declares the fields each tool must return at this vintage. v8.4 shipped its data ahead of its code and served a vintage it half-implemented; this is what makes that fail a build instead."
+  },
+  {
+   "id": "lineage",
+   "change": "generated_at_utc is regenerated rather than carried from the parent, and derived_from now nests v8.3's own lineage instead of replacing it."
+  },
+  {
+   "id": "scope",
+   "change": "No axis, composite, coverage, coupling or fsQCA value changed. Every v8.3 number survives byte-identical."
+  }
+ ],
+ "agent_reading_contract": {
+  "why": "These are limitations on how the fsQCA block may be used. Carried in a prompt they are advisory and deletable; carried here they are data the agent reads and a gate asserts. Each flag ships with its statement, because a boolean is a pointer to a fact and a reader that receives only the pointer has been told a limitation exists and nothing about what it is. R1.26 fails the build if a flag arrives without its statement.",
+  "read_before": "any evaluation of a country profile or pathway membership",
+  "flags": {
+   "theory_informed_limitation": {
+    "value": true,
+    "statement": "The directional expectations behind the intermediate solution (DE-v9.0, DE-v9.1) were written by an analyst who had already read the served pathways, so they are not a blind prior. The intermediate solution is reported as theory-informed and must never be described as a pre-registered or blind expectation. Under the primary anchors it is identical to the complex solution at 0.8719 and 0.5782: the declared expectations simplify nothing, which is a null result and is reported as one.",
+    "authority": "sovereign-infra/ops/analysis/DIRECTIONAL_EXPECTATIONS_v9.1.json"
+   },
+   "trilemma_status": {
+    "value": "interpretive_overlay_only",
+    "statement": "The Infrastructural Trilemma does not decompose the condition set. HYPER carried both Algorithmic Independence and Hyperscale Efficiency while CABLE and REE mapped to no constraint, and dropping ESC_inv removed the second condition under Ecological Sustainability. It is an interpretive claim in the theory chapter and takes no part in the model, its calibration or its solution. No pathway term, necessity verdict or solution statistic may be described as a trilemma corner.",
+    "vocabulary": [
+     "interpretive_overlay_only",
+     "structural_decomposition"
+    ],
+    "authority": "operator decision 2026-08-12, QT-0007"
+   },
+   "necessity_rule": {
+    "value": "D-109 conjunctive",
+    "statement": "consistency_N >= 0.90 AND RoN >= 0.60 AND coverage_N >= 0.60. No condition or negation clears it. A RoN-only rule labelled GCI_inv necessary at consistency_N 0.0217, because RoN rewards rarity.",
+    "authority": "D-109, CONC-2"
+   }
+  }
+ },
+ "change_log_vintages": [
+  {
+   "vintage": "v9.0 (2026-08-13)",
+   "ticket": "QT-0007",
+   "date": "2026-08-13",
+   "note": "provenance-complete vintage: CONC-2/D-109, LIC-1, AUDIT-1, six quarantines",
+   "supersedes": "v8.9 (2026-08-12)",
+   "kind": "metadata release",
+   "analytical_values_changed": false,
+   "statement": "This vintage publishes work already recorded in the evidence plane. No score, weight or axis value was recomputed. A vintage that changes an analytical value goes through the axis pipeline, not through bump_vintage.py."
+  },
+  {
+   "vintage": "v9.1 (2026-09-17)",
+   "ticket": "QT-0019",
+   "date": "2026-09-17",
+   "note": "fsQCA PRI recomputed under the defined formula (D-134); fit-oriented and case-oriented robustness computed (D-133)",
+   "supersedes": "v9.0 (2026-08-13)",
+   "kind": "analytical release (fsQCA block only)",
+   "analytical_values_changed": true,
+   "changed": {
+    "fsqca.solution.per_path[].pri, pri_flag, consistency_pri_gap": 10,
+    "fsqca.solution.suite.complex.pri and per_term[].pri": 7,
+    "fsqca.solution.suite.parsimonious.pri and per_term[].pri": 5,
+    "fsqca.solution.pri_erratum": "added",
+    "fsqca.robustness": "replaced"
+   },
+   "unchanged": "every axis, composite, coverage, BIG state, weight, coupling, CSovE, withholding, calibration anchor, term, consistency, coverage and necessity value; asserted by diffing every leaf path before the write",
+   "statement": "This vintage changes analytical values in the fsQCA block and nowhere else. It was produced by the axis pipeline (scripts/rerun_fsqca_d103.py under the D-134 engine, scripts/fsqca_robustness.py) and staged by scripts/stage_v91_fsqca.py, not by bump_vintage.py.",
+   "evidence": [
+    "ops/analysis/D-103_fsqca_rerun.json",
+    "ops/analysis/D-134_pri_correction.json",
+    "ops/analysis/D-133_fsqca_robustness.json"
+   ],
+   "approval_gate": "Article 14",
+   "approved_by": "R. Batista Silva"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "@context": "https://schema.org",
+  "@type": "DigitalDocument",
+  "name": "QESIS+ sovereignty observatory: TDM Reservation Policy",
+  "url": "https://twin.qesis.eu/tdm-policy.json",
+  "conformsTo": "W3C TDM Reservation Protocol, CG-FINAL-tdmrep-20240510",
+  "rightsHolder": {
+    "@type": "Person",
+    "name": "Rodrigo Batista Silva",
+    "email": "info@qesis.eu"
+  },
+  "policy": {
+    "tdm-reservation": 1,
+    "text-and-data-mining": "NOT PERMITTED without a separate licence from the rightsholder",
+    "legal-basis": [
+      "Art. 4(3) Directive (EU) 2019/790 on Copyright in the Digital Single Market",
+      "§44b(3) UrhG (Germany)"
+    ]
+  },
+  "licences": {
+    "engine_source_code": "AGPL-3.0-or-later, with a separate commercial licence available on request (dual licence)",
+    "index_data": "CC BY-NC 4.0 (demo vintage); institutional/commercial licence required for commercial use; per-axis attribution required",
+    "database_right": "§87a UrhG / Art. 7 Directive 96/9/EC; Datenbankhersteller: Rodrigo Batista Silva"
+  },
+  "contact": "info@qesis.eu",
+  "note": "This is a rights reservation and licensing notice, not a certification, audit or conformity assessment of any kind. No claim of official status, certification, peer review or EU AI Act conformity is made by this document or by the site it applies to.",
+  "seeAlso": "https://twin.qesis.eu/terms"
+}

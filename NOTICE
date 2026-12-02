@@ -1,0 +1,136 @@
+QESIS+ commons
+Copyright (C) 2026 Rodrigo Batista Silva. Contact: info@qesis.eu
+
+This repository is the L0 commons of QESIS+, a sovereignty observatory with
+live shadows. It publishes the method, the verification gates and a demo
+vintage of the digital sovereignty index. It is not a two-way actuated twin of
+any physical system, and it makes no certification or conformity claim of any
+kind.
+
+
+1. Licence split
+================
+
+Code, documentation, policies and tooling: everything outside data/
+  GNU Affero General Public License, version 3 or (at your option) any later
+  version. SPDX: AGPL-3.0-or-later. Full text in LICENSE.
+
+Demo vintage data: everything under data/
+  Creative Commons Attribution-NonCommercial 4.0 International. SPDX:
+  CC-BY-NC-4.0. Full legal code in LICENSE-DATA.
+
+A separate commercial licence for the code, and an institutional licence for
+commercial use of the index data, are offered by the rightsholder on request
+at info@qesis.eu. The text and data mining reservation in
+.well-known/tdmrep.json applies under Art. 4(3) of Directive (EU) 2019/790 and
+Section 44b(3) UrhG.
+
+
+2. Database-maker statement (EU sui generis right)
+==================================================
+
+Rodrigo Batista Silva is the maker of the QESIS+ index database within the
+meaning of Article 7 of Directive 96/9/EC on the legal protection of databases
+and Sections 87a to 87e of the German Copyright Act (UrhG). The maker made a
+substantial investment in obtaining, verifying and presenting its contents.
+
+The CC BY-NC 4.0 licence in LICENSE-DATA covers the demo vintage published
+here and, by its Section 4, the sui generis database right in it for
+non-commercial use. Any extraction or re-utilisation of a substantial part for
+commercial purposes needs the institutional licence. No right is claimed in
+the underlying facts, or in any upstream dataset listed in Section 3; those
+remain under their providers' own terms. See DATABASE_RIGHT_NOTICE.md for the
+full statement.
+
+
+3. Upstream attribution, per axis
+=================================
+
+The index composes measurements produced by the institutions below. Each
+provider's terms govern its own data. The licence column repeats what the
+method page (public/method.html) records for each source; verify the
+provider's current terms before reuse of the upstream data itself.
+
+Canonical composite weights: WSE 0.30, CSE 0.30, ODI 0.17, RGD 0.08,
+REE 0.15. FPE and ESE carry weight 0 (diagnostic and audit strata).
+
+WSE  Water Stress Exposure
+     WRI Aqueduct 4.0 (baseline and SSP3 projections), CC BY 4.0
+     UN SDG indicator 6.4.2 water stress, FAO AQUASTAT, UN open data terms
+
+CSE  Cable Stress Exposure
+     EMODnet Human Activities, EU waters, open with attribution
+     TeleGeography Submarine Cable Map, proprietary: used as metadata only,
+     no TeleGeography record is redistributed in this repository
+     For EU states CSE composes EMODnet and the cable registry at 0.6 and 0.4;
+     elsewhere it is the cable registry alone (docs/DIMENSIONAL_MAPPING_v8.5.md)
+
+REE  Rare Earth Element Stress
+     USGS Mineral Commodity Summaries, US public domain
+     EU Critical Raw Materials Act list, EU open data terms
+
+FPE  Foreign Platform Exposure (diagnostic, weight 0)
+     ITU DataHub ICT indicators, ITU terms
+     UNCTAD Digital Economy Report 2024, UN terms
+
+ODI  Operator Dependency Index
+     PeeringDB interconnection registry, CC BY 4.0
+     OECD Digital Economy Outlook, OECD terms
+     Operator shares of active cloud regions, compiled by the maker from the
+     providers' public region pages (the compilation itself is not published
+     here)
+
+RGD  Region Density (renamed from CRD under D-049)
+     Normalised count of active cloud regions from the same compilation as
+     ODI, and algebraically coupled to it (data/qesis_v8.json, rgd_method)
+
+ESE  Electricity Stress Exposure (audit stratum, weight 0)
+     Ember Yearly Electricity Data 2024, CC BY 4.0
+     Eurostat nrg_pc_205 industrial electricity prices, Eurostat reuse policy
+     IEA end-use prices, IEA terms
+     World Bank IC.ELC.OUTG (SAIDI), CC BY 4.0, and ENTSO-E ERAA, ENTSO-E
+     terms
+
+fsQCA conditions (CODEBOOK.md)
+     ITU Global Cybersecurity Index 2024, fifth edition, ITU terms
+
+
+4. Modifications made in this cut (AGPL-3.0 Section 5(a))
+=========================================================
+
+This tree was assembled on 2026-12-02 from 82 files of three source
+repositories (allowlist sha256
+e7011f687e30be82d3d41f70e76b62b48d1871e15dcd620f529ac9bcf7fd9b53). The files
+below differ from their source; every other inherited file is byte-identical.
+
+  policy/qesis.rego, policy_tests/qesis_gate_test.rego,
+  qesis_agents/runtime.py
+      deployment project identifier replaced by the neutral value
+      sovereign-boundary-project
+  qesis_agents/config.py
+      operator-specific local paths replaced by paths relative to the
+      repository; QESIS_THESIS_ROOT and QESIS_MCP_ROOT still override them
+  qesis_agents/render_gate.py
+      a local path quoted in a docstring generalised; the em dash constant
+      written as an escape sequence
+  qesis_agents/style.py
+      dash characters in two patterns written as escape sequences (same
+      behaviour)
+  qesis_agents/agents/sentinel.py
+      the doctrine-audit directory walk rewritten from scratch in this cut
+      (_doctrine_markdown); the rest of the file is the source version
+  policy/fabrication_baseline.json
+      regenerated by scripts/detect_fabrication.py --baseline over this tree;
+      the source baseline recorded files that are not part of the commons
+  CODEBOOK.md
+      RGD axis label corrected from the served index; numeric ranges written
+      with "to"
+  DATABASE_RIGHT_NOTICE.md, public/tdm-policy.json,
+  ops/AGENT_ACCEPTANCE_TESTS.md, .claude/agents/architect.md,
+  .claude/agents/herald.md, .claude/agents/sentinel.md
+      em and en dashes replaced (house rule W-1); the TDM policy title uses
+      the observatory label
+
+Added in this cut: README.md, LICENSE, LICENSE-DATA, NOTICE, CITATION.cff,
+SECURITY.md, CONTRIBUTING.md, .well-known/tdmrep.json, MANIFEST.sha256,
+scripts/commons_gate.py, .github/workflows/commons-gate.yml, .gitignore.

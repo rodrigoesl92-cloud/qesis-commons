@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software or the demo vintage, please cite the thesis below and this repository."
+title: "QESIS+ commons: method, verification gates and a demo vintage of the digital sovereignty index"
+type: software
+authors:
+  - family-names: "Batista Silva"
+    given-names: "Rodrigo"
+    email: "info@qesis.eu"
+repository-code: "https://github.com/rodrigoesl92-cloud/qesis-commons"
+url: "https://qesis.eu"
+license: AGPL-3.0-or-later
+version: "v9.1-demo"
+date-released: "2026-12-02"
+keywords:
+  - digital sovereignty
+  - infrastructure dependency
+  - composite index
+  - fsQCA
+  - hash chain
+preferred-citation:
+  type: thesis
+  thesis-type: "Master's thesis"
+  title: "Ontological Blind Spots: The Epistemic Gap of Digital Sovereignty in the 4IR"
+  authors:
+    - family-names: "Batista Silva"
+      given-names: "Rodrigo"
+  institution:
+    name: "ESIC University"
+  notes: "Máster en International Relations and Global Economy (MIRGE), ESIC University."
+  year: 2026

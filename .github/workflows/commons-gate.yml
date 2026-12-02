@@ -28,6 +28,10 @@ jobs:
       - name: Check out with full history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          # On a pull request, judge the head commit itself. The default merge ref is a
+          # synthetic commit GitHub authors with the account's commit e-mail, which is not
+          # part of the history this repository would land.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
 

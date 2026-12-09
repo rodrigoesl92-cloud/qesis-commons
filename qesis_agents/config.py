@@ -85,14 +85,14 @@ EMBED_DIM = int(os.environ.get("QESIS_EMBED_DIM", "768"))
 STRICT_MODE = os.environ.get("EU_AI_ACT_STRICT_MODE", "true").lower() in {"1", "true", "yes"}
 
 # ── Domain constants ───────────────────────────────────────────────────────
-AXES = ["WSE", "CSE", "REE", "FPE", "ODI", "CRD", "ESE"]
+AXES = ["WSE", "CSE", "REE", "FPE", "ODI", "RGD", "ESE"]  # RGD renamed from CRD under D-049 (v8.3)
 AXIS_NAMES = {
     "WSE": "Water Stress Exposure",
     "CSE": "Cable Stress Exposure",
     "REE": "Rare Earth Element Stress",
     "FPE": "Foreign Platform Exposure",
     "ODI": "Operator Dependency Index",
-    "CRD": "Cloud Risk Density",
+    "RGD": "Region Density",
     "ESE": "Electricity Stress Exposure",
 }
 BIG_COVERAGE_GATE = 0.75          # below this a country is not ranked (D-007)

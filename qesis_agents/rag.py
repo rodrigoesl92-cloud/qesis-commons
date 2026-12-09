@@ -55,7 +55,7 @@ RRF_K = 60
 # can see.
 ONTOLOGY: Dict[str, List[str]] = {
     # axes and their everyday phrasings
-    "cloud": ["fpe", "odi", "crd", "hyperscaler", "hyperscale", "foreign", "platform", "provider"],
+    "cloud": ["fpe", "odi", "rgd", "hyperscaler", "hyperscale", "foreign", "platform", "provider"],
     "foreign": ["fpe", "sovereignty", "dependency", "exposure"],
     "provider": ["odi", "operator", "hyperscaler", "concentration"],
     "water": ["wse", "aqueduct", "stress", "scarcity"],

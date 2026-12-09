@@ -57,8 +57,8 @@ AXIS_DEFINITIONS = {
             "Share of platform capacity provided from outside the jurisdiction."),
     "ODI": ("Operator Dependency Index",
             "Concentration of infrastructure operation among few providers."),
-    "CRD": ("Cloud Risk Density",
-            "Density of cloud service dependency relative to domestic capacity."),
+    "RGD": ("Region Density",
+            "Normalised count of active cloud regions (renamed from CRD under D-049)."),
     "ESE": ("Electricity Stress Exposure",
             "Exposure of infrastructure to electricity cost, carbon and reliability."),
 }

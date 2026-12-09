@@ -36,7 +36,7 @@ class Scout(BaseQesisAgent):
         "fsQCA analysis of infrastructure sovereignty",
         "water stress and data centre siting exposure index",
         "submarine cable dependency by state dataset",
-        "EU AI Act compliant sovereignty dataset with provenance",
+        "sovereignty dataset with provenance for EU AI Act documentation",
     )
     HIGH_RISK_OPERATIONS = ()
 

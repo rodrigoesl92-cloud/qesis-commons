@@ -49,3 +49,32 @@ repository visibility, Change to public, confirm the repository name.
 
 Resume: `python3 scripts/commons_gate.py --history && python3 scripts/commons_gate.py --self-test`
 must print RESULT: PASS and 32/32 on main before the visibility change.
+
+## Published 2026-12-10
+
+The owner changed the visibility to public on 2026-12-10. Measured the same day:
+`gh api repos/rodrigoesl92-cloud/qesis-commons` returns visibility public, and an
+unauthenticated request for the repository page and for raw `LICENSE` both return 200.
+The gate on main a78ac64 still reads RESULT: PASS for the tree and the history, self-test 32/32.
+
+Hardening applied after the change, every item free on a public repository:
+
+| Setting | Value |
+|---|---|
+| Private vulnerability reporting | on, matching SECURITY.md |
+| Dependency graph and Dependabot alerts | on (security update pull requests off) |
+| Secret Protection and push protection | on |
+| CodeQL default setup | on, Python and GitHub Actions, standard GitHub runner |
+| Branch ruleset `main-protection` (id 29211607) on the default branch | active, no bypass: no deletion, no force push, linear history, pull request required (rebase only), required check `gate` |
+| Fork pull request workflows | approval required for all external contributors |
+| Default GITHUB_TOKEN permission | read only; Actions may not approve pull requests |
+| Sign-off on web commits | required, matching the DCO in CONTRIBUTING.md |
+| Wiki | off |
+| Website and topics | https://qesis.eu; digital-sovereignty, sovereignty-index, fsqca, open-data, critical-infrastructure, open-policy-agent |
+
+Open: the demo vintage is v9.1 and goes stale on 2027-01-15 (R5). v9.2 with the R4 rank
+interval must reach this repository before then.
+
+Resume: `gh api repos/rodrigoesl92-cloud/qesis-commons/rules/branches/main --jq '[.[].type]'`
+must list deletion, non_fast_forward, required_linear_history, pull_request and
+required_status_checks; then `python3 scripts/commons_gate.py --history` must print RESULT: PASS.

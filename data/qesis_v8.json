@@ -1,6 +1,6 @@
 {
- "vintage": "v9.1 (2026-09-17)",
- "supersedes": "v9.0 (2026-08-13)",
+ "vintage": "v9.2 (2026-12-17)",
+ "supersedes": "v9.1 (2026-09-17)",
  "license": "Demo vintage CC-BY-NC; institutional license required for commercial use",
  "composite_model": {
   "formula_id": "QESIS_THEORY_v3",
@@ -4202,20 +4202,120 @@
   "supersedes_pathways": "The five v8.4 pathways were carried from the v6.6 calibration and are withdrawn. Pathway membership from any vintage at or before v8.4 is not citable."
  },
  "fidelity": {
-  "anchors": {
-   "WSE": 10,
-   "CSE": 10,
-   "REE": 40,
-   "FPE": 30,
-   "ODI": "P10",
-   "ESE": "P10=22.7"
+  "caveat": "Association, not causation: burden scales with observation effort and connectivity.",
+  "dataset": {
+   "coverage_scope": "all_sample_countries",
+   "id": "QESIS-R4-OUTAGES",
+   "input_provenance": "CITED_SNAPSHOT",
+   "sha256": "1c6699cd39d3056d7cf52e9a052ecf28973156f0a446b3e31a10f5efef950a93",
+   "sources": {
+    "cf_radar_api": {
+     "licence": "CC BY-NC 4.0",
+     "name": "Cloudflare Radar Outage Center API",
+     "redistribution_ok": true,
+     "url": "https://api.cloudflare.com/client/v4/radar/annotations/outages"
+    }
+   },
+   "version": "2.0.0",
+   "zero_event_policy": "count_as_zero"
   },
-  "scores": {
-   "DEU": 0.943,
-   "ESP": 0.782,
-   "GBR": 0.833
+  "excluded_no_composite": [
+   "HKG",
+   "SGP",
+   "TWN"
+  ],
+  "gaps": [
+   "Single observer: every row comes from Cloudflare Radar outage annotations. No row has a duration confirmed by an independent observer (IODA or an operator log).",
+   "Curated feed: Radar outage annotations are a selection of notable disruptions, not an exhaustive log, so short or minor single-network events are under-represented.",
+   "Duration filter: 0 annotations without an end date were excluded, never imputed. Ongoing and long events are the ones most likely to lack an end.",
+   "Meaning of zero: a country scored zero had no Radar outage annotation with an end date in the window. Zero does not mean no disruption.",
+   "Location coding: 31 annotations with no location and 778 outside the 35-country sample were dropped; an annotation naming several sample countries is one row per country.",
+   "Network-hours, not country-hours: burden sums the hours of every row, so overlapping annotations in one country are added, not merged. outage_type in the scope sidecar supports a nationwide-only sensitivity run."
+  ],
+  "input_distribution": "public",
+  "interpretation": {
+   "ci95_bootstrap": [
+    -0.4807,
+    0.2531
+   ],
+   "estimate": -0.1209,
+   "headline": "composite.burden.spearman_rho",
+   "permutation_p_two_sided": 0.50565,
+   "rule": "derived from the headline interval; zero inside the interval means not detected",
+   "verdict": "ASSOCIATION_NOT_DETECTED"
   },
-  "method": "Bhattacharyya fidelity between trace-normalised stress distributions; Structural Lack = 1-F"
+  "method": "Spearman and Kendall tau-b between the served composite or CSE and per-country disruption burden (the sum of event hours over every row, so concurrent events in one country add as network-hours, not country-hours); percentile bootstrap over countries; two-sided permutation p.",
+  "n": 32,
+  "n_accounting": "sample countries minus those with no served composite (BIG gate) minus those excluded for no events under the zero_event_policy",
+  "n_excluded_no_events": 0,
+  "provenance": "DERIVED",
+  "rank_correlations": {
+   "CSE.burden.kendall_tau_b": {
+    "ci95_bootstrap": [
+     -0.3178,
+     0.2289
+    ],
+    "estimate": -0.0395,
+    "permutation_p_two_sided": 0.76612
+   },
+   "CSE.burden.spearman_rho": {
+    "ci95_bootstrap": [
+     -0.4319,
+     0.3017
+    ],
+    "estimate": -0.0603,
+    "permutation_p_two_sided": 0.74293
+   },
+   "CSE.event_count.kendall_tau_b": {
+    "ci95_bootstrap": [
+     -0.2193,
+     0.3645
+    ],
+    "estimate": 0.0805,
+    "permutation_p_two_sided": 0.54995
+   },
+   "CSE.event_count.spearman_rho": {
+    "ci95_bootstrap": [
+     -0.28,
+     0.4646
+    ],
+    "estimate": 0.1011,
+    "permutation_p_two_sided": 0.57164
+   },
+   "composite.burden.kendall_tau_b": {
+    "ci95_bootstrap": [
+     -0.3625,
+     0.178
+    ],
+    "estimate": -0.0927,
+    "permutation_p_two_sided": 0.47385
+   },
+   "composite.burden.spearman_rho": {
+    "ci95_bootstrap": [
+     -0.4807,
+     0.2531
+    ],
+    "estimate": -0.1209,
+    "permutation_p_two_sided": 0.50565
+   },
+   "composite.event_count.kendall_tau_b": {
+    "ci95_bootstrap": [
+     -0.3292,
+     0.2636
+    ],
+    "estimate": -0.0332,
+    "permutation_p_two_sided": 0.81382
+   },
+   "composite.event_count.spearman_rho": {
+    "ci95_bootstrap": [
+     -0.458,
+     0.317
+    ],
+    "estimate": -0.0796,
+    "permutation_p_two_sided": 0.66423
+   }
+  },
+  "status": "MEASURED_ASSOCIATION"
  },
  "ese_method": {
   "weights": {
@@ -4887,6 +4987,711 @@
    ],
    "approval_gate": "Article 14",
    "approved_by": "R. Batista Silva"
+  },
+  {
+   "vintage": "v9.2 (2026-12-17)",
+   "ticket": "QT-0027",
+   "date": "2026-12-17",
+   "note": "provenance-and-validation vintage: R4 rank validation folded into fidelity with its gaps, composite rank band bound beside the point composite, per-source editions; detail in change_log_v9_2",
+   "supersedes": "v9.1 (2026-09-17)",
+   "kind": "metadata release",
+   "analytical_values_changed": false,
+   "statement": "This vintage publishes work already recorded in the evidence plane. No score, weight or axis value was recomputed. A vintage that changes an analytical value goes through the axis pipeline, not through bump_vintage.py."
   }
- ]
+ ],
+ "rank_band": {
+  "provenance": "DERIVED",
+  "schema": "qesis.composite_rank_band/1",
+  "meaning": "Sensitivity of each state's composite rank to the choice of weights, holding the axis values fixed. It is not a sampling error and not a measurement error. A narrow band says the ordering of that state does not depend on the exact weights; a wide band says it does.",
+  "rank_convention": "Rank 1 = highest composite stress. Competition ranking: a tie shares the best rank. Scores rounded to 9 decimals before comparison.",
+  "interval_convention": "rank_p5 is the lower 5th percentile (method=lower) and rank_p95 the upper 95th percentile (method=higher) of the draw ranks, so the interval is conservative on integers.",
+  "method": {
+   "algorithm": "numpy.random.default_rng(seed).dirichlet(alpha, size=draws), alpha = k * w",
+   "generator": "scripts/build_rank_band.py",
+   "draws": 1000,
+   "seed": 20261024,
+   "k": 100.0,
+   "canonical_weights": {
+    "CSE": 0.3,
+    "ODI": 0.17,
+    "REE": 0.15,
+    "RGD": 0.08,
+    "WSE": 0.3
+   },
+   "weighted_axes": [
+    "WSE",
+    "CSE",
+    "ODI",
+    "RGD",
+    "REE"
+   ],
+   "zero_weight_axes_never_drawn": [
+    "FPE",
+    "ESE"
+   ],
+   "canonical_composite_unchanged": true
+  },
+  "per_state": {
+   "ARE": {
+    "composite_point": 56.5,
+    "rank_point": 6,
+    "rank_p5": 5,
+    "rank_p95": 6,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.737,
+    "provenance": "DERIVED"
+   },
+   "AUS": {
+    "composite_point": 43.3,
+    "rank_point": 15,
+    "rank_p5": 12,
+    "rank_p95": 18,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.174,
+    "provenance": "DERIVED"
+   },
+   "AUT": {
+    "composite_point": 31.2,
+    "rank_point": 27,
+    "rank_p5": 24,
+    "rank_p95": 29,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.427,
+    "provenance": "DERIVED"
+   },
+   "BEL": {
+    "composite_point": 59.7,
+    "rank_point": 4,
+    "rank_p5": 3,
+    "rank_p95": 4,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.855,
+    "provenance": "DERIVED"
+   },
+   "BHR": {
+    "composite_point": 58.1,
+    "rank_point": 5,
+    "rank_p5": 2,
+    "rank_p95": 6,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.447,
+    "provenance": "DERIVED"
+   },
+   "BRA": {
+    "composite_point": 28.6,
+    "rank_point": 29,
+    "rank_p5": 27,
+    "rank_p95": 29,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.639,
+    "provenance": "DERIVED"
+   },
+   "CAN": {
+    "composite_point": 26.0,
+    "rank_point": 30,
+    "rank_p5": 28,
+    "rank_p95": 30,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.884,
+    "provenance": "DERIVED"
+   },
+   "CHE": {
+    "composite_point": 19.6,
+    "rank_point": 32,
+    "rank_p5": 31,
+    "rank_p95": 32,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.938,
+    "provenance": "DERIVED"
+   },
+   "CHL": {
+    "composite_point": 47.7,
+    "rank_point": 10,
+    "rank_p5": 8,
+    "rank_p95": 14,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.347,
+    "provenance": "DERIVED"
+   },
+   "DEU": {
+    "composite_point": 33.3,
+    "rank_point": 25,
+    "rank_p5": 24,
+    "rank_p95": 28,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.378,
+    "provenance": "DERIVED"
+   },
+   "DNK": {
+    "composite_point": 44.0,
+    "rank_point": 13,
+    "rank_p5": 9,
+    "rank_p95": 20,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.146,
+    "provenance": "DERIVED"
+   },
+   "ESP": {
+    "composite_point": 60.2,
+    "rank_point": 3,
+    "rank_p5": 3,
+    "rank_p95": 6,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.601,
+    "provenance": "DERIVED"
+   },
+   "FIN": {
+    "composite_point": 38.8,
+    "rank_point": 22,
+    "rank_p5": 13,
+    "rank_p95": 23,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.126,
+    "provenance": "DERIVED"
+   },
+   "FRA": {
+    "composite_point": 42.5,
+    "rank_point": 17,
+    "rank_p5": 13,
+    "rank_p95": 19,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.184,
+    "provenance": "DERIVED"
+   },
+   "GBR": {
+    "composite_point": 42.1,
+    "rank_point": 18,
+    "rank_p5": 11,
+    "rank_p95": 20,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.114,
+    "provenance": "DERIVED"
+   },
+   "IDN": {
+    "composite_point": 40.4,
+    "rank_point": 20,
+    "rank_p5": 18,
+    "rank_p95": 22,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.377,
+    "provenance": "DERIVED"
+   },
+   "IND": {
+    "composite_point": 48.7,
+    "rank_point": 9,
+    "rank_p5": 8,
+    "rank_p95": 12,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.342,
+    "provenance": "DERIVED"
+   },
+   "ISR": {
+    "composite_point": 46.8,
+    "rank_point": 11,
+    "rank_p5": 9,
+    "rank_p95": 17,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.206,
+    "provenance": "DERIVED"
+   },
+   "ITA": {
+    "composite_point": 42.8,
+    "rank_point": 16,
+    "rank_p5": 13,
+    "rank_p95": 20,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.144,
+    "provenance": "DERIVED"
+   },
+   "JPN": {
+    "composite_point": 38.7,
+    "rank_point": 23,
+    "rank_p5": 20,
+    "rank_p95": 23,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.359,
+    "provenance": "DERIVED"
+   },
+   "KOR": {
+    "composite_point": 33.7,
+    "rank_point": 24,
+    "rank_p5": 24,
+    "rank_p95": 27,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.395,
+    "provenance": "DERIVED"
+   },
+   "MEX": {
+    "composite_point": 41.7,
+    "rank_point": 19,
+    "rank_p5": 14,
+    "rank_p95": 23,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.141,
+    "provenance": "DERIVED"
+   },
+   "MYS": {
+    "composite_point": 32.5,
+    "rank_point": 26,
+    "rank_p5": 24,
+    "rank_p95": 28,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.482,
+    "provenance": "DERIVED"
+   },
+   "NLD": {
+    "composite_point": 46.1,
+    "rank_point": 12,
+    "rank_p5": 8,
+    "rank_p95": 17,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.222,
+    "provenance": "DERIVED"
+   },
+   "NOR": {
+    "composite_point": 29.7,
+    "rank_point": 28,
+    "rank_p5": 25,
+    "rank_p95": 30,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.427,
+    "provenance": "DERIVED"
+   },
+   "NZL": {
+    "composite_point": 20.8,
+    "rank_point": 31,
+    "rank_p5": 31,
+    "rank_p95": 32,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.936,
+    "provenance": "DERIVED"
+   },
+   "POL": {
+    "composite_point": 49.1,
+    "rank_point": 8,
+    "rank_p5": 7,
+    "rank_p95": 13,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.16,
+    "provenance": "DERIVED"
+   },
+   "QAT": {
+    "composite_point": 50.9,
+    "rank_point": 7,
+    "rank_p5": 7,
+    "rank_p95": 10,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.622,
+    "provenance": "DERIVED"
+   },
+   "SAU": {
+    "composite_point": 75.6,
+    "rank_point": 1,
+    "rank_p5": 1,
+    "rank_p95": 2,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.935,
+    "provenance": "DERIVED"
+   },
+   "SWE": {
+    "composite_point": 39.7,
+    "rank_point": 21,
+    "rank_p5": 15,
+    "rank_p95": 23,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.215,
+    "provenance": "DERIVED"
+   },
+   "USA": {
+    "composite_point": 68.2,
+    "rank_point": 2,
+    "rank_p5": 1,
+    "rank_p95": 3,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.873,
+    "provenance": "DERIVED"
+   },
+   "ZAF": {
+    "composite_point": 43.9,
+    "rank_point": 14,
+    "rank_p5": 11,
+    "rank_p95": 20,
+    "point_inside_p5_p95": true,
+    "share_same_rank": 0.167,
+    "provenance": "DERIVED"
+   }
+  },
+  "withheld": {
+   "HKG": {
+    "absent_axes": [
+     "WSE"
+    ],
+    "name": "Hong Kong",
+    "reason": "Composite withheld under the BIG gate; not ranked, not imputed.",
+    "status": "EPIS"
+   },
+   "SGP": {
+    "absent_axes": [
+     "WSE"
+    ],
+    "name": "Singapore",
+    "reason": "Composite withheld under the BIG gate; not ranked, not imputed.",
+    "status": "EPIS"
+   },
+   "TWN": {
+    "absent_axes": [
+     "WSE"
+    ],
+    "name": "Taiwan",
+    "reason": "Composite withheld under the BIG gate; not ranked, not imputed.",
+    "status": "EPIS"
+   }
+  }
+ },
+ "editions": {
+  "provenance": "CITED_SNAPSHOT",
+  "schema": "qesis.source_editions/1",
+  "db_sha256": "5e8b21b201d5dc8b8064910e0c62d2e1f8d991dfc91369bb32fdc9725c2b6c2f",
+  "edition_rule": "The DB has no edition column: edition is sources.origin_file verbatim and edition_note is sources.lineage_note verbatim; ingest_date is sources.ingested_at. A source with no sources row is UNMEASURED with its cause.",
+  "mapping_rule": "Axis-to-table mapping is declared in scripts/extract_source_editions.py MAPPING, after ops/qa/2026-12-03-v92/SOURCE_FRESHNESS_AUDIT.md and its 2026-12-04 correction. Every served axis value traces to v8_qesis_country_scores.csv (payload lineage.sources); the per-axis rows name the tables that fed it.",
+  "counts": {
+   "MEASURED": 19,
+   "UNMEASURED": 7,
+   "rows": 26
+  },
+  "rows": [
+   {
+    "axis": "WSE",
+    "source_name": "v8_qesis_country_scores.csv",
+    "payload_path": "lineage.sources[\"v8_qesis_country_scores.csv\"]",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 🧮 QESIS+ Country Scores",
+    "ingest_date": "2026-07-27T17:24:04",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_qesis_country_scores'; _lineage.sha256_of_csv where table_name='v8_qesis_country_scores'; edition_table_header is the first column name of table 'v8_qesis_country_scores' (pragma table_info), verbatim",
+    "csv_sha256": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121"
+   },
+   {
+    "axis": "CSE",
+    "source_name": "v8_qesis_country_scores.csv",
+    "payload_path": "lineage.sources[\"v8_qesis_country_scores.csv\"]",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 🧮 QESIS+ Country Scores",
+    "ingest_date": "2026-07-27T17:24:04",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_qesis_country_scores'; _lineage.sha256_of_csv where table_name='v8_qesis_country_scores'; edition_table_header is the first column name of table 'v8_qesis_country_scores' (pragma table_info), verbatim",
+    "csv_sha256": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121"
+   },
+   {
+    "axis": "ODI",
+    "source_name": "v8_qesis_country_scores.csv",
+    "payload_path": "lineage.sources[\"v8_qesis_country_scores.csv\"]",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 🧮 QESIS+ Country Scores",
+    "ingest_date": "2026-07-27T17:24:04",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_qesis_country_scores'; _lineage.sha256_of_csv where table_name='v8_qesis_country_scores'; edition_table_header is the first column name of table 'v8_qesis_country_scores' (pragma table_info), verbatim",
+    "csv_sha256": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121"
+   },
+   {
+    "axis": "RGD",
+    "source_name": "v8_qesis_country_scores.csv",
+    "payload_path": "lineage.sources[\"v8_qesis_country_scores.csv\"]",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 🧮 QESIS+ Country Scores",
+    "ingest_date": "2026-07-27T17:24:04",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_qesis_country_scores'; _lineage.sha256_of_csv where table_name='v8_qesis_country_scores'; edition_table_header is the first column name of table 'v8_qesis_country_scores' (pragma table_info), verbatim",
+    "csv_sha256": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121"
+   },
+   {
+    "axis": "REE",
+    "source_name": "v8_qesis_country_scores.csv",
+    "payload_path": "lineage.sources[\"v8_qesis_country_scores.csv\"]",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 🧮 QESIS+ Country Scores",
+    "ingest_date": "2026-07-27T17:24:04",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_qesis_country_scores'; _lineage.sha256_of_csv where table_name='v8_qesis_country_scores'; edition_table_header is the first column name of table 'v8_qesis_country_scores' (pragma table_info), verbatim",
+    "csv_sha256": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121"
+   },
+   {
+    "axis": "FPE",
+    "source_name": "v8_qesis_country_scores.csv",
+    "payload_path": "lineage.sources[\"v8_qesis_country_scores.csv\"]",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 🧮 QESIS+ Country Scores",
+    "ingest_date": "2026-07-27T17:24:04",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_qesis_country_scores'; _lineage.sha256_of_csv where table_name='v8_qesis_country_scores'; edition_table_header is the first column name of table 'v8_qesis_country_scores' (pragma table_info), verbatim",
+    "csv_sha256": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121"
+   },
+   {
+    "axis": "ESE",
+    "source_name": "v8_qesis_country_scores.csv",
+    "payload_path": "lineage.sources[\"v8_qesis_country_scores.csv\"]",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 🧮 QESIS+ Country Scores",
+    "ingest_date": "2026-07-27T17:24:04",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_qesis_country_scores'; _lineage.sha256_of_csv where table_name='v8_qesis_country_scores'; edition_table_header is the first column name of table 'v8_qesis_country_scores' (pragma table_info), verbatim",
+    "csv_sha256": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121"
+   },
+   {
+    "axis": "WSE",
+    "source_name": "WRI Aqueduct 4.0",
+    "payload_path": "uncertainty_ledger U-01 (no wse_method block)",
+    "edition": "aqueduct40_country_overlay_from_rankings.csv",
+    "edition_note": "WRI Aqueduct 4.0 country rankings, CC-BY 4.0; feeds WSE; refresh per WRI release",
+    "ingest_date": "2026-07-27T19:34:58",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='aqueduct40_country_rankings'; _lineage.sha256_of_csv where table_name='aqueduct40_country_rankings'",
+    "csv_sha256": "813c5a2310ad4b5d378fa9a0612b711b1b12bf128812472eec51bf4334969a20",
+    "refresh_schedule": {
+     "cadence": "per release",
+     "next_refresh_due": "2027-06-30",
+     "status": "ACTIVE"
+    }
+   },
+   {
+    "axis": "WSE",
+    "source_name": "FAO AQUASTAT SDG 6.4.2",
+    "payload_path": "not in payload",
+    "edition": "UNMEASURED",
+    "ingest_date": "UNMEASURED",
+    "provenance": "UNMEASURED",
+    "basis": "No sources row in the thesis DB and no payload lineage entry."
+   },
+   {
+    "axis": "CSE",
+    "source_name": "EMODnet HA Telecommunication Cables",
+    "payload_path": "countries[*].audit.cse_components.EMODnet",
+    "edition": "UNMEASURED",
+    "ingest_date": "UNMEASURED",
+    "provenance": "UNMEASURED",
+    "basis": "No sources row in the thesis DB (refresh_schedule row emodnet_cables_eu is PLANNED, not ingested). The release used is recorded in data/axes/emodnet_cse_evidence.json."
+   },
+   {
+    "axis": "CSE",
+    "source_name": "SubmarineMap (TeleGeography / cable registry)",
+    "payload_path": "countries[*].audit.cse_components.SubmarineMap",
+    "edition": "MASTER_CLOUD_TABLE_v2_CSE.xlsx",
+    "edition_note": "v2_CSE canonical; replaces 12-row placeholder and v1 (v1 archived, superseded)",
+    "ingest_date": "2026-07-27T19:00:00",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='cse_country_metrics'; _lineage.sha256_of_csv where table_name='cse_country_metrics'",
+    "csv_sha256": "3537cb5e1d1318572bc4b109acd4fb8970df34385087e194192a8c8927b925d0"
+   },
+   {
+    "axis": "CSE",
+    "source_name": "SubmarineMap (TeleGeography / cable registry)",
+    "payload_path": "countries[*].audit.cse_components.SubmarineMap",
+    "edition": "MASTER_CLOUD_TABLE_v2_CSE.xlsx",
+    "edition_note": "v2_CSE canonical; replaces 12-row placeholder and v1 (v1 archived, superseded)",
+    "ingest_date": "2026-07-27T19:00:00",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='cse_landings_inferred'; _lineage.sha256_of_csv where table_name='cse_landings_inferred'",
+    "csv_sha256": "15e66334b4dc498b8992540248b1b583f1fe793b952f3bf75d421d9190a6f195"
+   },
+   {
+    "axis": "CSE",
+    "source_name": "SubmarineMap (TeleGeography / cable registry)",
+    "payload_path": "countries[*].audit.cse_components.SubmarineMap",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 📡 Cable Registry (343)",
+    "ingest_date": "2026-07-27T17:24:04",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_cable_registry_343'; _lineage.sha256_of_csv where table_name='v8_cable_registry_343'; edition_table_header is the first column name of table 'v8_cable_registry_343' (pragma table_info), verbatim",
+    "csv_sha256": "2ac0135d12fe54003284c65fd478b184eada21dca040e64e51810e08b543fecc"
+   },
+   {
+    "axis": "CSE",
+    "source_name": "SubmarineMap (TeleGeography / cable registry)",
+    "payload_path": "countries[*].audit.cse_components.SubmarineMap",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 📡 TeleGeography Corridors 2025",
+    "ingest_date": "2026-07-27T17:24:04",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_telegeography_corridors_2025'; _lineage.sha256_of_csv where table_name='v8_telegeography_corridors_2025'; edition_table_header is the first column name of table 'v8_telegeography_corridors_2025' (pragma table_info), verbatim",
+    "csv_sha256": "ab946f4da2e7789d90c42b7ecee1d26e91c8aef8644c2a77ab32c85968d6e548"
+   },
+   {
+    "axis": "CSE",
+    "source_name": "ITU Submarine Cable Map, SAU proxy (D-108)",
+    "payload_path": "change_log, D-108 relabel",
+    "edition": "UNMEASURED",
+    "ingest_date": "UNMEASURED",
+    "provenance": "UNMEASURED",
+    "basis": "No sources row in the thesis DB for the ITU SAU proxy."
+   },
+   {
+    "axis": "ODI",
+    "source_name": "cloud_regions_master.csv",
+    "payload_path": "odi_method.source",
+    "edition": "MASTER_CLOUD_TABLE_v2_CSE.xlsx",
+    "edition_note": "v2_CSE canonical; replaces 12-row placeholder and v1 (v1 archived, superseded)",
+    "ingest_date": "2026-07-27T19:00:00",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='cloud_regions_master'; _lineage.sha256_of_csv where table_name='cloud_regions_master'",
+    "csv_sha256": "44d203ae4322b829f7a13e00abc5c722d87b008ffd9fd437d8b7b5cc54a8a423"
+   },
+   {
+    "axis": "RGD",
+    "source_name": "cloud_regions_master.csv",
+    "payload_path": "rgd_method.source",
+    "edition": "MASTER_CLOUD_TABLE_v2_CSE.xlsx",
+    "edition_note": "v2_CSE canonical; replaces 12-row placeholder and v1 (v1 archived, superseded)",
+    "ingest_date": "2026-07-27T19:00:00",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='cloud_regions_master'; _lineage.sha256_of_csv where table_name='cloud_regions_master'",
+    "csv_sha256": "44d203ae4322b829f7a13e00abc5c722d87b008ffd9fd437d8b7b5cc54a8a423"
+   },
+   {
+    "axis": "ODI",
+    "source_name": "hyperscale_operators",
+    "payload_path": "not named in payload; same origin workbook",
+    "edition": "MASTER_CLOUD_TABLE_v2_CSE.xlsx",
+    "edition_note": "v2_CSE canonical; replaces 12-row placeholder and v1 (v1 archived, superseded)",
+    "ingest_date": "2026-07-27T19:00:00",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='hyperscale_operators'; _lineage.sha256_of_csv where table_name='hyperscale_operators'",
+    "csv_sha256": "8169f6652cc7399c2e99e61403c1d5d10c5d2a1458a7f347a61be8a0512e0f1b"
+   },
+   {
+    "axis": "REE",
+    "source_name": "REE scenario dashboard (USGS MCS, EU CRMA)",
+    "payload_path": "countries[*].audit.ree_base_2026 (no ree_method block)",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 🌿 Rare Earths (REE)",
+    "ingest_date": "2026-07-27T17:24:04",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_rare_earths_ree'; _lineage.sha256_of_csv where table_name='v8_rare_earths_ree'; edition_table_header is the first column name of table 'v8_rare_earths_ree' (pragma table_info), verbatim",
+    "csv_sha256": "b7d7744bf7c99c357820a7277f39579caf281fa7e19b8bbd7df59b57a9db7ea2"
+   },
+   {
+    "axis": "FPE",
+    "source_name": "CTPI_Auditability_SSI_fzQCA_Aligned_v2 :: fpe_country_inputs",
+    "payload_path": "fpe_method.source",
+    "edition": "UNMEASURED",
+    "ingest_date": "UNMEASURED",
+    "provenance": "UNMEASURED",
+    "basis": "No sources row in the thesis DB for the CTPI workbook."
+   },
+   {
+    "axis": "FPE",
+    "source_name": "OECD TiVA 2025",
+    "payload_path": "not in payload; SOURCE_PRECEDENCE.json",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 📈 OECD TiVA 2025",
+    "ingest_date": "2026-07-27T17:24:05",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_oecd_tiva_2025'; _lineage.sha256_of_csv where table_name='v8_oecd_tiva_2025'; edition_table_header is the first column name of table 'v8_oecd_tiva_2025' (pragma table_info), verbatim",
+    "csv_sha256": "f2d892dcbf98bd54c9a48c8ef910eb82cfa89a00f4d235562901657a2b3ea9cf"
+   },
+   {
+    "axis": "ESE",
+    "source_name": "Ember Yearly Electricity Data 2024",
+    "payload_path": "ese_method.sources[0]",
+    "edition": "UNMEASURED",
+    "ingest_date": "UNMEASURED",
+    "provenance": "UNMEASURED",
+    "basis": "No sources row in the thesis DB (refresh_schedule row ember_carbon_intensity is PLANNED). The Ember files are pinned by sha256 in data/axes/ember_ese_evidence.json."
+   },
+   {
+    "axis": "ESE",
+    "source_name": "IEA End-use Prices / Eurostat nrg_pc_205",
+    "payload_path": "ese_method.sources[1]",
+    "edition": "Eurostat API nrg_pc_205 (DOI 10.2908/NRG_PC_205), pulled 2026-07-27",
+    "edition_note": "LIVE PULL 2025-S2, EUR/kWh excl. taxes; data vintage 2026-05-19; feeds ESE cost; refresh semi-annual",
+    "ingest_date": "2026-07-27T19:34:58",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='eurostat_industrial_electricity'; _lineage.sha256_of_csv where table_name='eurostat_industrial_electricity'",
+    "csv_sha256": "4fed0fc55386b74127aa8c82f91ab8b28149be6754643bcbe9a0fa0e92e144d6",
+    "refresh_schedule": {
+     "cadence": "semi-annual",
+     "next_refresh_due": "2026-12-15",
+     "status": "ACTIVE"
+    }
+   },
+   {
+    "axis": "ESE",
+    "source_name": "IEA End-use Prices",
+    "payload_path": "ese_method.sources[1]",
+    "edition": "UNMEASURED",
+    "ingest_date": "UNMEASURED",
+    "provenance": "UNMEASURED",
+    "basis": "No sources row in the thesis DB for IEA End-use Prices."
+   },
+   {
+    "axis": "ESE",
+    "source_name": "World Bank IC.ELC.OUTG SAIDI + ENTSO-E ERAA",
+    "payload_path": "ese_method.sources[2]",
+    "edition": "UNMEASURED",
+    "ingest_date": "UNMEASURED",
+    "provenance": "UNMEASURED",
+    "basis": "No sources row in the thesis DB (refresh_schedule row entsoe_grid_load exists but no ingest is recorded). Source identity defect recorded in the audit: IC.ELC.OUTG.ZS is percent of firms, not SAIDI (finding 4)."
+   },
+   {
+    "axis": "ESE",
+    "source_name": "ESE v8 component audit (workbook)",
+    "payload_path": "countries[*].ese_components",
+    "edition": "Sovereign_Infra_Intelligence_v8_0_FINAL.xlsx",
+    "edition_note": "QESIS v8.0 CANONICAL sheet: 🔌 ESE v8 Component Audit",
+    "ingest_date": "2026-07-27T17:24:03",
+    "provenance": "MEASURED",
+    "basis": "qesis.sqlite sources.origin_file, sources.lineage_note, sources.ingested_at where table_name='v8_ese_v8_component_audit'; _lineage.sha256_of_csv where table_name='v8_ese_v8_component_audit'; edition_table_header is the first column name of table 'v8_ese_v8_component_audit' (pragma table_info), verbatim",
+    "csv_sha256": "3a93d1312b80f566dd95e90550817d5f5c55e5339b5c96a96b8762696472f560"
+   }
+  ]
+ },
+ "validation_binding": {
+  "digest_rule": "sha256 of json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=True)",
+  "fidelity": {
+   "path": "data/axes/rank_validation.json",
+   "object": "fidelity",
+   "content_sha256": "5ec2711e9b458a4dd7d493b97f4ab1d3230aa83a5a8cc90ca7969337e99ea3dd"
+  },
+  "rank_band": {
+   "path": "data/axes/composite_rank_band.json",
+   "content_sha256": "14fff8cc364f41fcb7b79769a80f0407258a9cbb66c25f15f21475744e554c68",
+   "excluded_from_digest": [
+    "vintage",
+    "method.input",
+    "method.library_versions"
+   ],
+   "why_not_file_sha256": "the band records method.input.sha256 = the sha256 of this payload, so citing the band's file hash would make the payload chase its own hash; library_versions records the build host, not the band"
+  },
+  "editions": {
+   "path": "data/axes/source_editions.json",
+   "file_sha256": "364f4509385e8db7977e62406481df23ee75030ae2f482d72bd686cd925db5c2"
+  }
+ },
+ "change_log_v9_2": {
+  "kind": "provenance-and-validation release",
+  "analytical_values_changed": false,
+  "changed": {
+   "fidelity": "replaced: the v8 three-state Bhattacharyya object (DEU, ESP, GBR) is withdrawn from the payload and replaced by the measured R4 rank-validation object; the full-sample Bhattacharyya computation remains in data/axes/fidelity_full_sample.json",
+   "rank_band": "added: per-state composite rank interval bound beside the point composite",
+   "editions": "added: per-source edition and ingest date; unknown editions served as UNMEASURED",
+   "validation_binding": "added: content digests binding the three blocks to their files"
+  },
+  "unchanged": "every weighted axis value (WSE .30, CSE .30, ODI .17, RGD .08, REE .15), every unweighted axis value (FPE, ESE weight 0), every composite, coverage, BIG flag, coupling, CSovE, withholding cause and fsQCA value; asserted by leaf diff against the v9.1 artefact before the write",
+  "r4_wording_limit": "R4 is a weak test, not a validation. Headline composite.burden.spearman_rho -0.1209, 95 percent bootstrap interval [-0.4807, 0.2531], n 32, verdict ASSOCIATION_NOT_DETECTED: an association between composite stress and outage burden was not detected. Never worded as validated, confirmed or predictive.",
+  "ese_ember_2025": "not promoted in this vintage: promotion also moves the coupling matrices (ESE is a coupling axis) and the ESE P10 fidelity anchor, which is beyond the provenance-and-validation scope; held for the operator's decision",
+  "u06": "PENDING, bound to 2026-12-31 (D-132 item 2): retire the semiconductor axis roadmap item on or after that date if no 35-state fabrication-capacity source exists. Not retired by this vintage.",
+  "not_in_scope": [
+   "UN Comtrade SDI (D-111)",
+   "coverage extension candidates (7 states)",
+   "weights",
+   "the composite"
+  ],
+  "generator": "scripts/stage_v92_cut.py, then scripts/bump_vintage.py",
+  "evidence": [
+   "data/axes/rank_validation.json",
+   "data/axes/composite_rank_band.json",
+   "data/axes/source_editions.json",
+   "ops/qa/2026-12-03-v92/SOURCE_FRESHNESS_AUDIT.md",
+   "ops/qa/2026-12-02-r4/"
+  ]
+ }
 }

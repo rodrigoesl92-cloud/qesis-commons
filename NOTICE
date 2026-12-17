@@ -91,6 +91,15 @@ ESE  Electricity Stress Exposure (audit stratum, weight 0)
      World Bank IC.ELC.OUTG (SAIDI), CC BY 4.0, and ENTSO-E ERAA, ENTSO-E
      terms
 
+Rank validation (data/qesis_v8.json, fidelity; from v9.2)
+     Outage data: Cloudflare Radar Outage Center (radar.cloudflare.com),
+     CC BY-NC 4.0. Selection and coding: QESIS+. Not endorsed by
+     Cloudflare. Only derived statistics (rank correlations, their
+     intervals and the dataset hash) are published here; the event table
+     is not redistributed. Attribution is required on reuse, and the
+     non-commercial term of the upstream licence applies to these
+     statistics.
+
 fsQCA conditions (CODEBOOK.md)
      ITU Global Cybersecurity Index 2024, fifth edition, ITU terms
 
@@ -134,3 +143,12 @@ below differ from their source; every other inherited file is byte-identical.
 Added in this cut: README.md, LICENSE, LICENSE-DATA, NOTICE, CITATION.cff,
 SECURITY.md, CONTRIBUTING.md, .well-known/tdmrep.json, MANIFEST.sha256,
 scripts/commons_gate.py, .github/workflows/commons-gate.yml, .gitignore.
+
+Re-cut on v9.2 (2026-12-17). The demo vintage was rebuilt from the same
+allowlist with the qesis-mcp v9.2 artefact (data/qesis_v8.json sha256
+88204af35aef8e0eb60b34c4fd3dace40a6fd819b36838ceed0a1757cbe0948f). Taken
+byte-identical from their source: data/qesis_v8.json, data/RELEASES.json,
+data/vintage_lineage.json, data/chain_spine.jsonl,
+data/chain_attestation.json, data/axes/fidelity_full_sample.json,
+public/method.html and public/gaps.html. No other inherited file changed.
+Added in the re-cut: CHANGELOG.md.

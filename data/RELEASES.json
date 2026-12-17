@@ -145,7 +145,9 @@
   "artifact_sha": "e94b1a03b81d2a0926950fdc9e78f479fb96e748a1aaa4de9951aed6fa50dc45",
   "bound_at": "2026-09-17T10:06:34Z",
   "provenance": "Analytical release limited to the fsQCA block. D-134: PRI recomputed under the defined formula min(X, Y, 1-Y); complex solution PRI 0.836 to 0.8537, parsimonious 0.6759 to 0.7254, one path flag class changes; the withdrawn values are carried under fsqca.solution.pri_erratum. D-133: fit-oriented and case-oriented robustness (Oana and Schneider 2021) computed for the first time over 111 test solutions and served under fsqca.robustness. No axis, composite, coverage, coupling, CSovE, withholding, necessity or solution-term value changed; 385 country values byte-identical to v9.0. Cut by scripts/stage_v91_fsqca.py (sovereign-infra), which asserts the blast radius by path before writing. Approved under Article 14 by the named human, ops/DECISION_LOG.md (sovereign-infra), 2026-09-17.",
-  "status": "bound",
+  "status": "superseded",
+  "superseded_by": "v9.2 (2026-12-17)",
+  "superseded_at": "2026-12-17T12:51:52Z",
   "supersedes": [
    "v9.0 (2026-08-13)"
   ],
@@ -161,6 +163,33 @@
   "release_date_basis": "supersedes[-1].superseded_at",
   "release_date": "2026-09-17",
   "chain_head": "778fd288a7aeb0ab0711d0174ec41895ff9d2e71e952fac175d863b9089185af",
+  "chain_head_basis": "entry_hash of the spine entry that binds artifact_sha (data/chain_spine.jsonl)",
+  "source_hashes": {
+   "v8_qesis_country_scores.csv": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121",
+   "cloud_regions_master.csv": "44d203ae4322b829f7a13e00abc5c722d87b008ffd9fd437d8b7b5cc54a8a423"
+  },
+  "source_hashes_basis": "DERIVED: lineage.sources of the committed index at this artifact_sha"
+ },
+ "v9.2 (2026-12-17)": {
+  "artifact_sha": "88204af35aef8e0eb60b34c4fd3dace40a6fd819b36838ceed0a1757cbe0948f",
+  "bound_at": "2026-12-17T12:51:52Z",
+  "provenance": "Provenance-and-validation release. fidelity replaced by the measured R4 rank-validation object (QESIS-R4-OUTAGES v2.0.0, Cloudflare Radar, Spearman rho -0.1209, CI95 [-0.4807, 0.2531], ASSOCIATION_NOT_DETECTED, six gaps; a weak test, not a validation); composite rank band bound beside the point composite; per-source editions from the thesis DB (26 rows, 19 MEASURED, 7 UNMEASURED). No axis, weight, composite, coverage, coupling, CSovE, withholding or fsQCA value changed. Ember 2025 for ESE not promoted; U-06 pending to 2026-12-31. Cut by scripts/stage_v92_cut.py, which asserts the blast radius before writing. Ticket QT-0027. Approved under Article 14 by the named human, ops/DECISION_LOG.md (sovereign-infra), 2026-12-17.",
+  "status": "bound",
+  "supersedes": [
+   "v9.1 (2026-09-17)"
+  ],
+  "approval": {
+   "gate": "Article 14",
+   "approved_by": "R. Batista Silva",
+   "record": "sovereign-infra ops/DECISION_LOG.md 2026-12-17"
+  },
+  "chain_seq": 839,
+  "chain_entry": "3d430c3086f8ae45533c14a3306d3ea49c07fb88769614a7dc9bb96b28f535f5",
+  "vintage_id": "v9.2",
+  "released_at": "2026-12-17T12:51:52Z",
+  "release_date_basis": "supersedes[-1].superseded_at",
+  "release_date": "2026-12-17",
+  "chain_head": "3d430c3086f8ae45533c14a3306d3ea49c07fb88769614a7dc9bb96b28f535f5",
   "chain_head_basis": "entry_hash of the spine entry that binds artifact_sha (data/chain_spine.jsonl)",
   "source_hashes": {
    "v8_qesis_country_scores.csv": "022e4f0bfbb5e064f49d6203107bdf6729b718854ec26fa3c648a68eb518a121",

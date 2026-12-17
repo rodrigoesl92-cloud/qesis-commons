@@ -88,6 +88,13 @@
    "sovereign_infra_commit": "f51e506287e257d3472b12045320451630e97a81",
    "single_repo_reason": null,
    "summary": "fsQCA PRI recomputed under the defined formula (D-134): complex solution PRI 0.836 to 0.8537, parsimonious 0.6759 to 0.7254; flag class changes on 1 path. Fit-oriented and case-oriented robustness computed (D-133): RF_cov 0.0993, RF_cons 0.9893, RCC_typ 0.0, RCC_Rank 4 over 111 test solutions. Consistency 0.9048, coverage 0.5807, terms and n=32 unchanged. No axis, composite, coverage, coupling, CSovE, withholding or necessity value changed. Artifact e94b1a03b81d2a0926950fdc9e78f479fb96e748a1aaa4de9951aed6fa50dc45."
+  },
+  {
+   "vintage": "v9.2 (2026-12-17)",
+   "qesis_mcp_commit": "pending",
+   "sovereign_infra_commit": "pending",
+   "single_repo_reason": null,
+   "summary": "Provenance-and-validation vintage. R4 folded into the payload: fidelity is the measured rank-validation object (Cloudflare Radar outage dataset v2.0.0, n 32), headline Spearman rho -0.1209, 95 percent bootstrap interval [-0.4807, 0.2531], verdict ASSOCIATION_NOT_DETECTED; a weak test, not a validation; gaps served with it. The v8 three-state Bhattacharyya fidelity object is withdrawn from the payload. The composite rank band (1,000 Dirichlet draws, k 100) is bound beside the point composite. Per-source editions added from the thesis DB, 19 MEASURED and 7 UNMEASURED with cause. No axis value, weight, composite, coverage, coupling, CSovE, withholding or fsQCA value changed. Ember 2025 for ESE not promoted. U-06 pending to 2026-12-31. Artifact 88204af35aef8e0eb60b34c4fd3dace40a6fd819b36838ceed0a1757cbe0948f."
   }
  ]
 }

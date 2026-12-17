@@ -8,7 +8,8 @@ every gate can be re-run by someone who is not the author.
 The index scores 35 states on seven axes of infrastructure dependency. The
 composite uses five of them with canonical weights WSE 0.30, CSE 0.30,
 ODI 0.17, RGD 0.08 and REE 0.15; FPE and ESE carry weight 0 and are kept as
-diagnostic and audit strata. The demo vintage here is **v9.1 (2026-09-17)**.
+diagnostic and audit strata. The demo vintage here is **v9.2 (2026-12-17)**;
+what changed from v9.1 is in [CHANGELOG.md](CHANGELOG.md).
 
 ## What is in this repository
 
@@ -56,12 +57,15 @@ dependency with live digital shadows in the hosted service. Data does not flow
 back to any physical system. The repository makes no certification, audit or
 conformity claim of any kind.
 
-## Next release
+## Rank validation in this vintage
 
-The demo vintage will be re-cut on **v9.2** once the rank validation against a
-documented outage and cable-cut dataset lands upstream. The v9.1 vintage here
-carries no rank validation and no per-country rank interval; v9.2 adds both,
-with the validation dataset's sources and hashes.
+v9.2 carries a rank validation against a documented outage dataset and a
+per-country rank interval beside each composite. The validation is a weak
+test, not a validation of the index: Spearman rho between the composite and
+per-country outage burden is -0.1209, 95 percent bootstrap interval -0.4807 to
+0.2531, n 32, so an association was not detected. The outage data come from
+Cloudflare Radar (CC BY-NC 4.0); only derived statistics are published here,
+not the event table. See [NOTICE](NOTICE) for attribution.
 
 ## Citing
 

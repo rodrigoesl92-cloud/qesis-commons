@@ -9,8 +9,8 @@ authors:
 repository-code: "https://github.com/rodrigoesl92-cloud/qesis-commons"
 url: "https://qesis.eu"
 license: AGPL-3.0-or-later
-version: "v9.1-demo"
-date-released: "2026-12-02"
+version: "v9.2-demo"
+date-released: "2026-12-17"
 keywords:
   - digital sovereignty
   - infrastructure dependency

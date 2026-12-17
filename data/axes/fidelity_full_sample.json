@@ -1,5 +1,5 @@
 {
- "vintage": "v9.0 (2026-08-13)",
+ "vintage": "v9.2 (2026-12-17)",
  "generator": "scripts/compute_fidelity.py",
  "closes": "U-03",
  "method": "Bhattacharyya fidelity between trace-normalised stress distributions over WSE, CSE, REE, FPE, ODI, ESE. F = [Tr sqrt(sqrt(rho) sigma sqrt(rho))]^2, which on diagonal operators reduces exactly to the squared Bhattacharyya coefficient. Structural Lack = 1 - F.",
